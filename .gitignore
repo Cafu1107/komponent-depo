@@ -3,3 +3,6 @@
 .impeccable/mocks/
 .impeccable/build/
 .impeccable/surfaces/
+node_modules/
+test-results/
+playwright-report/

@@ -12,6 +12,9 @@ All notable changes to Komponent Depo. Dates are YYYY-MM-DD.
 - **No more 5 MB limit.** Parts and projects are stored in IndexedDB instead of `localStorage`, so an inventory with hundreds of photos fits. Existing inventories move over by themselves on first load: they are copied, read back, and only then removed from `localStorage`. Browsers without IndexedDB keep using `localStorage`.
 - Settings show the real storage use and how much the browser allows, and whether the data is protected from automatic clean-up. Saving your first part asks the browser to keep the data (`navigator.storage.persist()`).
 
+### Development
+- Playwright tests (`npm test`): storage, migration from `localStorage`, a 12 MB inventory, the `localStorage` fallback, a change made just before leaving, adding a part, languages and themes, the backup reminder and offline start. They run in CI on every push; Dependabot keeps the test tooling and Actions current.
+
 ### Fixed
 - A change made right before closing the tab is no longer lost: unconfirmed writes are kept in `localStorage` on the way out and applied on the next visit.
 - When a save fails, the warning now offers to download a backup right away.

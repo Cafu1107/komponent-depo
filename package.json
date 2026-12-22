@@ -1,0 +1,11 @@
+{
+  "name": "komponent-depo",
+  "private": true,
+  "description": "Test tooling only. The app itself is index.html and has no dependencies.",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}
