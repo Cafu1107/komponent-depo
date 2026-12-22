@@ -73,3 +73,15 @@ test('the Turkish download opens in Turkish', async ({ page }) => {
   expect(await page.evaluate(() => lang)).toBe('en');
   noErrors();
 });
+
+test('stock state is written out in the list view, not only shown by colour', async ({ page }) => {
+  await page.goto('/?lang=en');
+  await ready(page);
+  await page.evaluate(() => setView('list'));
+  await expect(page.locator('.sti.st-low').first()).toHaveText('Low stock');
+  await expect(page.locator('.sti.st-out').first()).toHaveText('Out of stock');
+  await expect(page.locator('h1#partsH')).toHaveText('Parts');
+  await page.evaluate(() => detail(items[0].id));
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#sheet')).not.toHaveClass(/open/);
+});

@@ -20,6 +20,7 @@ All notable changes to Komponent Depo. Dates are YYYY-MM-DD.
 ### Fixed
 - A change made right before closing the tab is no longer lost: unconfirmed writes are kept in `localStorage` on the way out and applied on the next visit.
 - When a save fails, the warning now offers to download a backup right away.
+- Accessibility: the list view now writes out “Low stock” / “Out of stock” next to the coloured light, and the stock state is announced in projects and the command palette. The parts page has a real (visually hidden) main heading, project cards use the right heading level, the part sheet is a proper dialog element, and the photo tools are fully disabled until a photo is added. axe reports no problems in either theme.
 
 ## [2.0.0] - 2026-09-29
 

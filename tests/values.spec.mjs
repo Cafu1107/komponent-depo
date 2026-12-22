@@ -44,7 +44,8 @@ test('the part sheet shows the value, colour bands and capacitor code', async ({
   });
   await page.evaluate((id) => detail(id), res);
   await expect(page.locator('.val')).toContainText('4.7 kΩ');
-  await expect(page.locator('.bands')).toHaveAttribute('aria-label', 'Colour bands: yellow · violet · red · gold');
+  await expect(page.locator('.val')).toContainText('Colour bands');
+  await expect(page.locator('.bands small')).toHaveText('yellow · violet · red · gold');
   await expect(page.locator('.rbody i')).toHaveCount(4);
   await page.evaluate((id) => detail(id), cap);
   await expect(page.locator('.val')).toContainText('100 nF = 0.1 µF');

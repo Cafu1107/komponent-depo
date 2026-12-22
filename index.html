@@ -225,6 +225,7 @@ mark{background:rgba(242,169,59,.28);color:inherit;border-radius:3px;padding:0 1
 .grid.list .cb{flex-direction:row;align-items:center;padding:0;gap:16px}
 .grid.list .inf{flex:1}
 .grid.list .sti{display:inline-flex}
+.sti>span{font-size:12px;font-weight:600;color:var(--tx)}
 .grid.list .lvl{width:84px;flex:none;margin:0}
 .grid.list .ft{margin:0;padding:0}
 .grid.list .meta .price{margin-left:0}
@@ -245,7 +246,7 @@ mark{background:rgba(242,169,59,.28);color:inherit;border-radius:3px;padding:0 1
   animation:rise .28s var(--ease-out) both;animation-delay:calc(var(--i,0)*30ms);transition:border-color .15s ease,box-shadow .2s ease,transform .2s var(--ease-out)}
 .pcard:active{transform:scale(.99)}
 .pcard .pt{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.pcard h3{font-size:15px;font-weight:600;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pcard h2{font-size:15px;font-weight:600;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pcard .pt span{font-size:12px;color:var(--tx3);white-space:nowrap}
 .pcard p{color:var(--tx2);font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pcard.new{border-style:dashed;align-items:center;justify-content:center;flex-direction:row;color:var(--tx2);font-weight:550}
@@ -326,11 +327,12 @@ mark{background:rgba(242,169,59,.28);color:inherit;border-radius:3px;padding:0 1
 .val dt{font-size:11.5px;color:var(--tx3);margin-bottom:2px}
 .val dd{font-weight:550;font-variant-numeric:tabular-nums}
 .val dd small{color:var(--tx3);font-weight:450;margin-left:4px}
-.bands{display:flex;flex-direction:column;gap:5px}
+.val .bands{display:flex;align-items:center;gap:10px;font-weight:450}
 .bands small{font-size:11.5px;color:var(--tx2)}
 .rbody{display:inline-flex;gap:5px;align-items:stretch;height:20px;padding:0 12px;border-radius:7px;background:#e3cfa3;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12);width:max-content}
 .rbody i{width:7px;border-radius:1px;box-shadow:0 0 0 .5px rgba(0,0,0,.25)}
 .rbody i.tol{margin-left:9px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .desc{color:var(--tx2);line-height:1.6;max-width:65ch;white-space:pre-wrap;margin-top:14px}
 .hist .hr{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px;font-variant-numeric:tabular-nums}
 .hist .hr:last-child{border-bottom:0}
@@ -633,7 +635,7 @@ button,a,.chip,.tab,.seg button{-webkit-touch-callout:none}
 
 <main id="main" class="wrap" tabindex="-1">
   <section id="v-parts" class="view" aria-labelledby="partsH">
-    <h1 id="partsH" class="sr" hidden data-i="parts"></h1>
+    <h1 id="partsH" class="sr" data-i="parts"></h1>
     <div class="status" id="status" role="group"></div>
     <div class="cats" id="chips"></div>
     <div id="catbar"></div>
@@ -670,7 +672,7 @@ button,a,.chip,.tab,.seg button{-webkit-touch-callout:none}
 </div>
 
 <div class="scrim" id="scrim" onclick="closeSheet()"></div>
-<aside class="sheet" id="sheet" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="shTitle"></aside>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="shTitle"></div>
 
 <div class="pal-ov" id="pal" hidden onmousedown="if(event.target===this)closePalette()">
   <div class="pal" role="dialog" aria-modal="true" aria-label="Command palette">
@@ -926,12 +928,12 @@ function valueHTML(i){
   if(r.kind==='res'){
     const b=bands(r.v),tol=b&&b.length===5?'±1%':'±5%';
     const names=b?b.map(x=>t('col_'+x[0])).join(' · '):'';
-    return `<div class="val"><div><dt>${t('valueL')}</dt><dd>${siFmt(r.v,'Ω')}${b?` <small>${tol}</small>`:''}</dd></div>
-     ${b?`<div class="bands" role="img" aria-label="${esc(t('bandsL')+': '+names)}"><span class="rbody">${b.map((x,k)=>`<i style="background:${x[1]}"${k===b.length-1?' class="tol"':''}></i>`).join('')}</span><small>${esc(names)}</small></div>`:''}</div>`;
+    return `<dl class="val"><div><dt>${t('valueL')}</dt><dd>${siFmt(r.v,'Ω')}${b?` <small>${tol}</small>`:''}</dd></div>
+     ${b?`<div><dt>${t('bandsL')}</dt><dd class="bands"><span class="rbody" aria-hidden="true">${b.map((x,k)=>`<i style="background:${x[1]}"${k===b.length-1?' class="tol"':''}></i>`).join('')}</span><small>${esc(names)}</small></dd></div>`:''}</dl>`;
   }
   const code=r.code||capCode(r.v),alt=[siFmt(r.v,'F')];
   for(const[m,p]of[[1e-6,'µ'],[1e-9,'n'],[1e-12,'p']]){const x=clean(r.v/m);if(x>=0.001&&x<1e6){const s=`${num(x)} ${p}F`;if(!alt.includes(s))alt.push(s)}}
-  return `<div class="val"><div><dt>${t('valueL')}</dt><dd>${alt.slice(0,3).join(' = ')}</dd></div>${code?`<div><dt>${t('capCodeL')}</dt><dd><span class="code">${code}</span></dd></div>`:''}</div>`;
+  return `<dl class="val"><div><dt>${t('valueL')}</dt><dd>${alt.slice(0,3).join(' = ')}</dd></div>${code?`<div><dt>${t('capCodeL')}</dt><dd><span class="code">${code}</span></dd></div>`:''}</dl>`;
 }
 function cropCss(c){c={...DEFCROP,...c};return `object-fit:${c.fit};transform:translate(${c.x}%,${c.y}%) rotate(${c.r}deg) scale(${c.z})`}
 function hl(s,q){s=String(s??'');if(!q)return esc(s);const lo=s.toLowerCase();if(lo.length!==s.length)return esc(s);let o='',i=0,j;while((j=lo.indexOf(q,i))>-1){o+=esc(s.slice(i,j))+'<mark>'+esc(s.slice(j,j+q.length))+'</mark>';i=j+q.length}return o+esc(s.slice(i))}
@@ -1100,7 +1102,7 @@ function card(i,q,k){
   <div class="ph${phClass(i)}">${ic(icn,'ci')}${imgHTML(i,'loading="lazy"')}<span class="chk" aria-hidden="true">${ic('check')}</span><span class="stag"><i class="led ${s}"></i><span>${t('st_'+s)}</span></span>
    <button class="fav${i.fav?' on':''}" title="${t('fav')}" aria-label="${t('fav')}" aria-pressed="${i.fav}" onclick="event.stopPropagation();togFav(${i.id},this)">${ic('star')}</button></div>
   <div class="cb"><div class="inf"><div class="nm" title="${esc(i.name)}">${hl(i.name,q)}</div>
-   <div class="meta"><span class="sti"><i class="led ${s}"></i></span><span class="cat"><i class="sw"></i>${esc(cn(i.cat))}</span>${i.loc?`<span class="code">${hl(i.loc,q)}</span>`:''}${i.pkg?`<span>${hl(i.pkg,q)}</span>`:''}${i.price?`<span class="price">${money(i.price)}</span>`:''}</div>
+   <div class="meta"><span class="sti st-${s}"><i class="led ${s}"></i><span${s==='ok'?' class="sr"':''}>${t('st_'+s)}</span></span><span class="cat"><i class="sw"></i>${esc(cn(i.cat))}</span>${i.loc?`<span class="code">${hl(i.loc,q)}</span>`:''}${i.pkg?`<span>${hl(i.pkg,q)}</span>`:''}${i.price?`<span class="price">${money(i.price)}</span>`:''}</div>
    <div class="ds">${i.desc?hl(i.desc,q):t('noDesc')}</div></div>
    ${lvlHTML(i)}
    <div class="ft">${qCtl(i)}
@@ -1417,7 +1419,7 @@ function drawCrop(){
   const im=$('cimg'),m=$('cmsg');
   if(F.img){if(im.getAttribute('src')!==F.img){im.classList.remove('ld');m.hidden=false;m.innerHTML='<span class="spin"></span>';im.src=F.img}im.hidden=false}
   else{im.removeAttribute('src');im.hidden=true;m.hidden=false;m.innerHTML=ic(ci($('f_cat')?.value||'oth')[0])+esc(t('photoHint'))}
-  $('ctrl').classList.toggle('off',!F.img);
+  $('ctrl').classList.toggle('off',!F.img);$('ctrl').inert=!F.img;
   $('bgB').innerHTML=`<i class="sw" style="--c:${F.crop.bg==='d'?'#0b0b0d':F.crop.bg==='n'?ci($('f_cat')?.value||'oth')[1]:'#fff'};width:12px;height:12px;border-radius:3px;box-shadow:0 0 0 1px var(--line3)"></i>${t('bg'+F.crop.bg)}`;
   applyCrop();
 }
@@ -1679,7 +1681,7 @@ function renderProjects(){
   counts();const g=$('pgrid');
   if(!projects.length){g.innerHTML=`<div class="empty">${ILL_PROJ}<h3>${t('projEmpty')}</h3><p>${t('projEmptyD')}</p><div class="btns"><button class="btn pri" onclick="newProject()">${ic('plus')}${t('newProject')}</button></div></div>`;return}
   g.innerHTML=projects.slice().sort((a,b)=>b.upd-a.upd).map((p,k)=>{const I=pInfo(p);
-    return `<button class="pcard" style="--i:${k}" onclick="openProject(${p.id})"><div class="pt"><h3>${esc(p.name)}</h3><span>${t('partsN',{n:I.rows.length},I.rows.length)}</span></div>
+    return `<button class="pcard" style="--i:${k}" onclick="openProject(${p.id})"><div class="pt"><h2>${esc(p.name)}</h2><span>${t('partsN',{n:I.rows.length},I.rows.length)}</span></div>
     ${p.note?`<p>${esc(p.note)}</p>`:''}${cellsHTML(I.st)}<div class="pmeta"><span>${t('inStockOf',{a:I.ok,b:I.rows.length},I.rows.length)}</span>${pSummary(I)}</div></button>`}).join('')+
     `<button class="pcard new" style="--i:${projects.length}" onclick="newProject()">${ic('plus')}${t('newProject')}</button>`;
 }
@@ -1690,7 +1692,7 @@ function bomHTML(p){
   return `<div class="bom-row hd"><span></span><span></span><span>${t('need')}</span><span>${t('haveL')}</span><span></span></div>`+rows.map(({r,it})=>{const s=it.qty>=r.qty?'ok':it.qty>0?'low':'out';
     return `<div class="bom-row">${thumb(it)}<div class="bn"><button class="lnk2" onclick="detail(${it.id})">${esc(it.name)}</button><small>${esc(it.loc||cn(it.cat))}</small></div>
     <div class="q"><button class="qb2" onclick="projQty(${p.id},${it.id},-1)" aria-label="−1">${ic('minus')}</button><input class="qn" type="number" min="1" inputmode="numeric" value="${r.qty}" onchange="projQty(${p.id},${it.id},0,this.value)" aria-label="${t('need')}: ${esc(it.name)}"><button class="qb2" onclick="projQty(${p.id},${it.id},1)" aria-label="+1">${ic('plus')}</button></div>
-    <span class="have"><i class="led ${s}"></i>${num(it.qty)}</span><button class="ibtn sm" onclick="projRemove(${p.id},${it.id})" title="${t('removeFromProj')}" aria-label="${t('removeFromProj')}">${ic('x')}</button></div>`}).join('');
+    <span class="have"><i class="led ${s}" title="${t('st_'+s)}"></i><span class="sr">${t('st_'+s)}:</span> ${num(it.qty)}</span><button class="ibtn sm" onclick="projRemove(${p.id},${it.id})" title="${t('removeFromProj')}" aria-label="${t('removeFromProj')}">${ic('x')}</button></div>`}).join('');
 }
 function openProject(id,focusName){
   const p=projects.find(x=>x.id===id);if(!p)return;const I=pInfo(p);
@@ -1803,7 +1805,7 @@ function palRender(){
   PAL.list=[...parts,...projs,...acts];PAL.idx=0;
   if(!PAL.list.length){$('palList').innerHTML=`<div class="pal-empty">${t('palEmpty',{q:esc(raw)})}</div>`;return}
   let html='',k=0;const sec=(title,arr,fn)=>{if(!arr.length)return;html+=`<div class="pal-sec">${title}</div>`;arr.forEach(a=>{html+=`<button class="pal-it" role="option" id="pi${k}" data-k="${k}" aria-selected="${k===0}" onclick="palRun(${k})" onmousemove="palSel(${k})">${fn(a)}</button>`;k++})};
-  sec(t('palParts'),parts,a=>`${thumb(a.it)}<span class="lb">${hl(a.it.name,raw.toLowerCase())}</span><span class="sub"><i class="led ${stock(a.it)}"></i>${num(a.it.qty)}${a.it.loc?` · <span class="code">${esc(a.it.loc)}</span>`:''}</span>`);
+  sec(t('palParts'),parts,a=>`${thumb(a.it)}<span class="lb">${hl(a.it.name,raw.toLowerCase())}</span><span class="sub"><i class="led ${stock(a.it)}"></i><span class="sr">${t('st_'+stock(a.it))}:</span> ${num(a.it.qty)}${a.it.loc?` · <span class="code">${esc(a.it.loc)}</span>`:''}</span>`);
   sec(t('palProjects'),projs,a=>{const I=pInfo(a.p);return `${ic('folder')}<span class="lb">${esc(a.p.name)}</span><span class="sub">${t('inStockOf',{a:I.ok,b:I.rows.length},I.rows.length)}</span>`});
   sec(t('palActions'),acts,a=>`${ic(a.ic)}<span class="lb">${esc(a.l)}</span>${a.k?`<kbd>${a.k}</kbd>`:''}`);
   $('palList').innerHTML=html;$('palQ').setAttribute('aria-activedescendant','pi0');
