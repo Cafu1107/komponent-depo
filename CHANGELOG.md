@@ -4,6 +4,9 @@ All notable changes to Komponent Depo. Dates are YYYY-MM-DD.
 
 ## [Unreleased]
 
+### Added
+- **Backup reminder.** After 25 saves and 14 days without a backup (or with none at all), a small notice offers a one-click backup, at most once a day. Settings show when the last backup was made.
+
 ### Changed
 - **No more 5 MB limit.** Parts and projects are stored in IndexedDB instead of `localStorage`, so an inventory with hundreds of photos fits. Existing inventories move over by themselves on first load: they are copied, read back, and only then removed from `localStorage`. Browsers without IndexedDB keep using `localStorage`.
 - Settings show the real storage use and how much the browser allows, and whether the data is protected from automatic clean-up. Saving your first part asks the browser to keep the data (`navigator.storage.persist()`).

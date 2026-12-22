@@ -703,7 +703,7 @@ cancel:'Cancel',save:'Save',add:'Add part',nameReq:'Give the part a name',saved:
 exists:'“{n}” is already in your vault ({q} pcs).',openIt:'Open it',duplicated:'Duplicate created',copySuffix:' (copy)',
 settings:'Settings',language:'Language',currency:'Currency',theme:'Theme',dark:'Dark',light:'Light',data:'Data',
 backup:'Back up (JSON)',restore:'Restore backup',csv:'Export for Excel (CSV)',clearAll:'Delete all parts',clearQ:'Delete every part? You can undo right after.',cleared:'All parts deleted',
-backupDone:'Backup downloaded',importQ:'Load {n} parts and replace the current list?',imported:'Backup restored',badFile:'That file isn’t a Komponent Depo backup',
+backupDone:'Backup downloaded',backupNudge:'Last backup {ago}. If the browser clears its data, a backup is the only copy.',backupNever:'This inventory has never been backed up. If the browser clears its data, a backup is the only copy.',lastBackup:'Last backup: {ago}',importQ:'Load {n} parts and replace the current list?',imported:'Backup restored',badFile:'That file isn’t a Komponent Depo backup',
 storageFull:'Browser storage is full. Remove some uploaded photos or back up and clear old parts.',usage:'Storage used: {u}',saveFailed:'Could not save your last change. Download a backup now so nothing is lost.',persistOn:'Protected: the browser will not clear this data on its own.',persistOff:'Not protected: the browser may clear this data when the disk is low on space. Keep a backup.',storageOf:'{u} of {q} available',
 gridView:'Card view',listView:'List view',
 select:'Select',selected:'{n} selected',selAll:'Select all',moveTo:'Move to…',setCat:'Set category…',apply:'Move',done:'Done',
@@ -749,7 +749,7 @@ cancel:'Vazgeç',save:'Kaydet',add:'Parçayı ekle',nameReq:'Parçaya bir ad ver
 exists:'“{n}” zaten depoda ({q} adet).',openIt:'Onu aç',duplicated:'Kopya oluşturuldu',copySuffix:' (kopya)',
 settings:'Ayarlar',language:'Dil',currency:'Para birimi',theme:'Tema',dark:'Koyu',light:'Açık',data:'Veri',
 backup:'Yedekle (JSON)',restore:'Yedeği geri yükle',csv:'Excel için dışa aktar (CSV)',clearAll:'Tüm parçaları sil',clearQ:'Tüm parçalar silinsin mi? Hemen ardından geri alabilirsin.',cleared:'Tüm parçalar silindi',
-backupDone:'Yedek indirildi',importQ:'{n} parça yüklenip mevcut liste değiştirilsin mi?',imported:'Yedek geri yüklendi',badFile:'Bu dosya bir Komponent Depo yedeği değil',
+backupDone:'Yedek indirildi',backupNudge:'Son yedek {ago}. Tarayıcı verileri silerse elindeki tek kopya yedek olur.',backupNever:'Bu envanterin hiç yedeği yok. Tarayıcı verileri silerse elindeki tek kopya yedek olur.',lastBackup:'Son yedek: {ago}',importQ:'{n} parça yüklenip mevcut liste değiştirilsin mi?',imported:'Yedek geri yüklendi',badFile:'Bu dosya bir Komponent Depo yedeği değil',
 storageFull:'Tarayıcı depolaması dolu. Yüklediğin bazı fotoğrafları kaldır ya da yedek alıp eski parçaları temizle.',usage:'Kullanılan alan: {u}',saveFailed:'Son değişiklik kaydedilemedi. Hiçbir şey kaybolmasın diye şimdi yedek indir.',persistOn:'Korumalı: tarayıcı bu verileri kendiliğinden silmez.',persistOff:'Korumasız: disk dolarsa tarayıcı bu verileri silebilir. Yedek almayı unutma.',storageOf:'{u} / kullanılabilir {q}',
 gridView:'Kart görünümü',listView:'Liste görünümü',
 select:'Seç',selected:'{n} seçili',selAll:'Tümünü seç',moveTo:'Konuma taşı…',setCat:'Kategori ata…',apply:'Taşı',done:'Bitti',
@@ -795,7 +795,7 @@ cancel:'Abbrechen',save:'Speichern',add:'Teil hinzufügen',nameReq:'Gib dem Teil
 exists:'„{n}“ ist schon im Lager ({q} Stk.).',openIt:'Öffnen',duplicated:'Duplikat erstellt',copySuffix:' (Kopie)',
 settings:'Einstellungen',language:'Sprache',currency:'Währung',theme:'Design',dark:'Dunkel',light:'Hell',data:'Daten',
 backup:'Sichern (JSON)',restore:'Backup wiederherstellen',csv:'Für Excel exportieren (CSV)',clearAll:'Alle Teile löschen',clearQ:'Alle Teile löschen? Du kannst es direkt danach rückgängig machen.',cleared:'Alle Teile gelöscht',
-backupDone:'Backup heruntergeladen',importQ:'{n} Teile laden und die aktuelle Liste ersetzen?',imported:'Backup wiederhergestellt',badFile:'Diese Datei ist kein Bauteil-Lager-Backup',
+backupDone:'Backup heruntergeladen',backupNudge:'Letzte Sicherung {ago}. Wenn der Browser seine Daten löscht, ist eine Sicherung die einzige Kopie.',backupNever:'Dieses Inventar wurde noch nie gesichert. Wenn der Browser seine Daten löscht, ist eine Sicherung die einzige Kopie.',lastBackup:'Letzte Sicherung: {ago}',importQ:'{n} Teile laden und die aktuelle Liste ersetzen?',imported:'Backup wiederhergestellt',badFile:'Diese Datei ist kein Bauteil-Lager-Backup',
 storageFull:'Der Browserspeicher ist voll. Entferne hochgeladene Fotos oder sichere und räume alte Teile auf.',usage:'Belegter Speicher: {u}',saveFailed:'Die letzte Änderung konnte nicht gespeichert werden. Lade jetzt eine Sicherung herunter, damit nichts verloren geht.',persistOn:'Geschützt: Der Browser löscht diese Daten nicht von selbst.',persistOff:'Nicht geschützt: Bei knappem Speicherplatz kann der Browser diese Daten löschen. Lege eine Sicherung an.',storageOf:'{u} von {q} verfügbar',
 gridView:'Kartenansicht',listView:'Listenansicht',
 select:'Auswählen',selected:'{n} ausgewählt',selAll:'Alle auswählen',moveTo:'Verschieben nach…',setCat:'Kategorie setzen…',apply:'Verschieben',done:'Fertig',
@@ -888,7 +888,7 @@ const DB={db:null,
   open(){return new Promise(res=>{try{const r=indexedDB.open('komponent-depo',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{DB.db=r.result;res(true)};r.onerror=r.onblocked=()=>res(false)}catch(e){res(false)}})},
   get(k){return new Promise(res=>{try{const q=DB.db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result??null);q.onerror=()=>res(null)}catch(e){res(null)}})},
   put(k,v){return new Promise(res=>{try{const tx=DB.db.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=()=>res(true);tx.onerror=tx.onabort=()=>res(false)}catch(e){res(false)}})}};
-let _failT=0,_ready=false;
+let _failT=0,_ready=false,_changes=0;
 function saveFailed(full){if(Date.now()-_failT<5000)return;_failT=Date.now();toast(t(full?'storageFull':'saveFailed'),t('backup'),exportData)}
 /* Returns false only when the write is known to have failed (localStorage mode). */
 /* IndexedDB writes finish after the page may already be gone. Until a write is
@@ -900,13 +900,13 @@ function write(k,v){if(!_ready)return true;/* nothing is loaded yet: never overw
 function clearPending(k){try{const p=JSON.parse(localStorage.getItem(K_PENDING)||'null');if(p&&k in p){delete p[k];Object.keys(p).length?localStorage.setItem(K_PENDING,JSON.stringify(p)):localStorage.removeItem(K_PENDING)}}catch(e){}}
 function keepPending(){if(Object.keys(_unconfirmed).length)ls.set(K_PENDING,JSON.stringify(_unconfirmed))}
 let _st,_sp;
-function save(){clearTimeout(_st);return write(K_DATA,JSON.stringify(items))}
+function save(){clearTimeout(_st);if(_ready)_changes++;return write(K_DATA,JSON.stringify(items))}
 function saveSoon(){clearTimeout(_st);_st=setTimeout(save,300)}
 function saveProj(){clearTimeout(_sp);write(K_PROJ,JSON.stringify(projects))}
 function saveProjSoon(){clearTimeout(_sp);_sp=setTimeout(saveProj,300)}
 /* Flush pending writes when the tab is hidden: IndexedDB is asynchronous and
    pagehide alone can be too late for it. */
-const flush=()=>{if(_ready){save();saveProj();keepPending()}};
+const flush=()=>{if(_ready){clearTimeout(_st);write(K_DATA,JSON.stringify(items));saveProj();keepPending();noteChanges()}};
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
 addEventListener('pagehide',flush);
 let _askedPersist=false;
@@ -1221,11 +1221,21 @@ function openSettings(){
     <button class="btn sm" onclick="exportData()">${ic('download')}${t('backup')}</button><button class="btn sm" onclick="$('imp').click()">${ic('upload')}${t('restore')}</button>
     <button class="btn sm" onclick="exportCSV()">${ic('file')}${t('csv')}</button><button class="btn sm" onclick="loadDemo()">${ic('sparkle')}${t('loadDemo')}</button>
     <button class="btn sm danger" onclick="clearAll()">${ic('trash')}${t('clearAll')}</button></div>
+    ${backupInfo().at?`<div class="muted" style="margin-top:10px;font-size:12px">${t('lastBackup',{ago:ago(backupInfo().at)})}</div>`:''}
     <div class="muted" id="usage" style="margin-top:14px;font-size:12px">${DB.db?t('usage',{u:fmtBytes(sz)}):t('usage',{u:fmtBytes(sz)+' / ~5 MB'})}<div class="meter"><i style="transform:scaleX(${DB.db?0:Math.min(1,sz/lim).toFixed(3)})"></i></div><div id="persist"></div></div></div>
    </div>`,foot:`<span class="sp"></span><button class="btn" onclick="closeSheet()">${t('close')}</button>`});
   fillUsage();
 }
 const fmtBytes=b=>b>=1073741824?(b/1073741824).toFixed(1)+' GB':b>=1048576?(b/1048576).toFixed(b>=104857600?0:1)+' MB':Math.ceil(b/1024)+' KB';
+/* Backup reminder: after 25 saves and 14 days without a backup (or never), at most once a day. */
+const K_BACKUP='kd_backup',K_NUDGED='kd_nudged';
+function backupInfo(){try{return JSON.parse(ls.get(K_BACKUP)||'null')||{at:0,changes:0}}catch(e){return{at:0,changes:0}}}
+function noteChanges(){if(!_changes)return;const b=backupInfo();b.changes=(b.changes||0)+_changes;_changes=0;ls.set(K_BACKUP,JSON.stringify(b))}
+function backupNudge(){
+  const b=backupInfo(),day=today();
+  if((b.changes||0)<25||Date.now()-(b.at||0)<14*864e5||ls.get(K_NUDGED)===day)return;
+  ls.set(K_NUDGED,day);toast(b.at?t('backupNudge',{ago:ago(b.at)}):t('backupNever'),t('backup'),exportData);
+}
 /* Real numbers from the browser once the sheet is open (IndexedDB mode only). */
 async function fillUsage(){
   const u=$('usage');if(!u||!DB.db||!navigator.storage?.estimate)return;
@@ -1236,7 +1246,7 @@ async function fillUsage(){
 }
 function download(name,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 const today=()=>new Date().toISOString().slice(0,10);
-function exportData(){save();saveProj();download(`komponent-depo-${today()}.json`,JSON.stringify({app:'komponent-depo',version:2,exported:new Date().toISOString(),items,projects},null,2),'application/json');toast(t('backupDone'))}
+function exportData(){save();saveProj();ls.set(K_BACKUP,JSON.stringify({at:Date.now(),changes:0}));_changes=0;download(`komponent-depo-${today()}.json`,JSON.stringify({app:'komponent-depo',version:2,exported:new Date().toISOString(),items,projects},null,2),'application/json');toast(t('backupDone'))}
 function exportCSV(){
   const sep=lang==='en'?',':';',q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
   const head=[t('f_name'),t('category'),t('qty'),t('lowL'),t('location'),t('package'),t('unitPrice'),t('stockVal'),t('descL'),'Link'];
@@ -1791,6 +1801,7 @@ async function load(){
   if(P.get('q')){$('q').value=P.get('q');$('sw').classList.add('has')}
   tab=P.get('tab')||(P.get('q')?'parts':ls.get(K_TAB))||'parts';
   applyStatic();render(true);setTab(tab);autoFill();
+  setTimeout(backupNudge,4000);
   if(P.get('add'))openForm(null,P.get('add'));
 }
 load();
