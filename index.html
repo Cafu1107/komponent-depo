@@ -322,6 +322,15 @@ mark{background:rgba(242,169,59,.28);color:inherit;border-radius:3px;padding:0 1
 .dl>div:nth-last-child(-n+2){border-bottom:0}
 .dl dt{font-size:11.5px;color:var(--tx3);margin-bottom:2px}
 .dl dd{font-weight:550;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis}
+.val{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r)}
+.val dt{font-size:11.5px;color:var(--tx3);margin-bottom:2px}
+.val dd{font-weight:550;font-variant-numeric:tabular-nums}
+.val dd small{color:var(--tx3);font-weight:450;margin-left:4px}
+.bands{display:flex;flex-direction:column;gap:5px}
+.bands small{font-size:11.5px;color:var(--tx2)}
+.rbody{display:inline-flex;gap:5px;align-items:stretch;height:20px;padding:0 12px;border-radius:7px;background:#e3cfa3;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12);width:max-content}
+.rbody i{width:7px;border-radius:1px;box-shadow:0 0 0 .5px rgba(0,0,0,.25)}
+.rbody i.tol{margin-left:9px}
 .desc{color:var(--tx2);line-height:1.6;max-width:65ch;white-space:pre-wrap;margin-top:14px}
 .hist .hr{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px;font-variant-numeric:tabular-nums}
 .hist .hr:last-child{border-bottom:0}
@@ -699,7 +708,7 @@ noNet:'You are offline. Photo search comes back when you reconnect; you can stil
 photoFail:'Couldn’t load this photo',nPhotos:'{n} photos found. Pick the one that matches.',upload:'Upload',urlPh:'or paste an image URL: https://…',webSearch:'Search Google Images',
 dragHint:'Drag to center · scroll or slider to zoom · double-click to reset · Ctrl+V to paste',
 fitCover:'Fill',fitContain:'Fit',bgw:'White backdrop',bgd:'Dark backdrop',bgn:'Tinted backdrop',reset:'Center',rotate:'Rotate 90°',removePhoto:'Remove photo',dropHere:'Drop the photo here',
-uploaded:'Photo added. Drag to adjust it.',lowL:'Alert at',locPh:'e.g. Drawer A',priceL:'Unit price ({c})',pkgPh:'e.g. DIP-8, SMD 0805',
+uploaded:'Photo added. Drag to adjust it.',lowL:'Alert at',valueL:'Value',bandsL:'Colour bands',capCodeL:'Code',col_black:'black',col_brown:'brown',col_red:'red',col_orange:'orange',col_yellow:'yellow',col_green:'green',col_blue:'blue',col_violet:'violet',col_grey:'grey',col_white:'white',col_gold:'gold',col_silver:'silver',locPh:'e.g. Drawer A',priceL:'Unit price ({c})',pkgPh:'e.g. DIP-8, SMD 0805',
 link:'Link (shop or datasheet)',descL:'Notes',descPh:'Specs, where you bought it, which project…',
 cancel:'Cancel',save:'Save',add:'Add part',nameReq:'Give the part a name',saved:'Saved',added:'{n} added',auto:'auto',
 exists:'“{n}” is already in your vault ({q} pcs).',openIt:'Open it',duplicated:'Duplicate created',copySuffix:' (copy)',
@@ -745,7 +754,7 @@ noNet:'İnternet bağlantısı yok. Fotoğraf araması bağlanınca geri gelir; 
 photoFail:'Bu fotoğraf yüklenemedi',nPhotos:'{n} fotoğraf bulundu. Parçaya uyanı seç.',upload:'Yükle',urlPh:'veya fotoğraf adresi yapıştır: https://…',webSearch:'Google Görseller’de ara',
 dragHint:'Sürükleyerek ortala · tekerlek veya kaydırıcıyla yakınlaştır · çift tık sıfırlar · Ctrl+V ile yapıştır',
 fitCover:'Doldur',fitContain:'Sığdır',bgw:'Beyaz zemin',bgd:'Koyu zemin',bgn:'Renkli zemin',reset:'Ortala',rotate:'90° döndür',removePhoto:'Fotoğrafı kaldır',dropHere:'Fotoğrafı buraya bırak',
-uploaded:'Fotoğraf eklendi. Sürükleyerek ayarlayabilirsin.',lowL:'Uyarı eşiği',locPh:'örn. Çekmece A',priceL:'Birim fiyat ({c})',pkgPh:'örn. DIP-8, SMD 0805',
+uploaded:'Fotoğraf eklendi. Sürükleyerek ayarlayabilirsin.',lowL:'Uyarı eşiği',valueL:'Değer',bandsL:'Renk bantları',capCodeL:'Kod',col_black:'siyah',col_brown:'kahverengi',col_red:'kırmızı',col_orange:'turuncu',col_yellow:'sarı',col_green:'yeşil',col_blue:'mavi',col_violet:'mor',col_grey:'gri',col_white:'beyaz',col_gold:'altın',col_silver:'gümüş',locPh:'örn. Çekmece A',priceL:'Birim fiyat ({c})',pkgPh:'örn. DIP-8, SMD 0805',
 link:'Bağlantı (satıcı veya datasheet)',descL:'Notlar',descPh:'Teknik özellikler, nereden aldın, hangi projede…',
 cancel:'Vazgeç',save:'Kaydet',add:'Parçayı ekle',nameReq:'Parçaya bir ad ver',saved:'Kaydedildi',added:'{n} eklendi',auto:'otomatik',
 exists:'“{n}” zaten depoda ({q} adet).',openIt:'Onu aç',duplicated:'Kopya oluşturuldu',copySuffix:' (kopya)',
@@ -791,7 +800,7 @@ noNet:'Du bist offline. Die Fotosuche funktioniert wieder, sobald du verbunden b
 photoFail:'Dieses Foto konnte nicht geladen werden',nPhotos:'{n} Fotos gefunden. Wähle das passende.',upload:'Hochladen',urlPh:'oder Bild-URL einfügen: https://…',webSearch:'In Google Bilder suchen',
 dragHint:'Ziehen zum Zentrieren · Mausrad oder Regler zum Zoomen · Doppelklick setzt zurück · Strg+V zum Einfügen',
 fitCover:'Füllen',fitContain:'Einpassen',bgw:'Weißer Hintergrund',bgd:'Dunkler Hintergrund',bgn:'Getönter Hintergrund',reset:'Zentrieren',rotate:'90° drehen',removePhoto:'Foto entfernen',dropHere:'Foto hier ablegen',
-uploaded:'Foto hinzugefügt. Zum Anpassen ziehen.',lowL:'Warnschwelle',locPh:'z. B. Schublade A',priceL:'Stückpreis ({c})',pkgPh:'z. B. DIP-8, SMD 0805',
+uploaded:'Foto hinzugefügt. Zum Anpassen ziehen.',lowL:'Warnschwelle',valueL:'Wert',bandsL:'Farbringe',capCodeL:'Code',col_black:'schwarz',col_brown:'braun',col_red:'rot',col_orange:'orange',col_yellow:'gelb',col_green:'grün',col_blue:'blau',col_violet:'violett',col_grey:'grau',col_white:'weiß',col_gold:'gold',col_silver:'silber',locPh:'z. B. Schublade A',priceL:'Stückpreis ({c})',pkgPh:'z. B. DIP-8, SMD 0805',
 link:'Link (Shop oder Datenblatt)',descL:'Notizen',descPh:'Technische Daten, Bezugsquelle, Projekt…',
 cancel:'Abbrechen',save:'Speichern',add:'Teil hinzufügen',nameReq:'Gib dem Teil einen Namen',saved:'Gespeichert',added:'{n} hinzugefügt',auto:'auto',
 exists:'„{n}“ ist schon im Lager ({q} Stk.).',openIt:'Öffnen',duplicated:'Duplikat erstellt',copySuffix:' (Kopie)',
@@ -826,6 +835,8 @@ const CATS={cap:['c-cap','#5fb3c9'],res:['c-res','#c9955f'],tr:['c-tr','#d16d7a'
 const OLDCAT={'Kapasitör':'cap','Resistor':'res','Transistor':'tr','Entegre (IC)':'ic','LED / Ekran':'led','Sensör':'sen','Modül':'mod','Kablo / Konnektör':'cab','Güç':'pwr','Alet / Ekipman':'tool','Diğer':'oth'};
 const GUESS=[
  [/resist|direnç|widerstand|\bohm|Ω|potans|potent|trimpot/i,'res'],
+ [/^\s*\d+(?:[.,]\d+)?\s*[rkm]\d*\s*(?:Ω|ohm)?\s*$/i,'res'],
+ [/^\s*\d+[pnuµ]\d\s*$/i,'cap'],
  [/capac|kapasit|konden|\d\s?(µ|u|n|p)f\b|elektrolit/i,'cap'],
  [/transist|mosfet|\bbc\d{3}|\b2n\d{4}|\birf\w*|\btip\d{2,3}|igbt/i,'tr'],
  [/sens|dht\d|hc-?sr|bmp\d|bme\d|mpu|\bldr\b|\bpir\b|ds18b20|hall|ultrason|gyro|accel|ivme/i,'sen'],
@@ -862,6 +873,66 @@ function stock(i){return i.qty===0?'out':i.qty<=(i.low||0)?'low':'ok'}
 const needBuy=i=>Math.max(1,(i.low||1)*2-i.qty);
 const pct=i=>Math.min(100,Math.round(i.qty/Math.max(1,(i.low||1)*3)*100));
 const guess=n=>{for(const[r,k]of GUESS)if(r.test(n))return k;return ''};
+
+/* ===================== Değer okuma (direnç / kondansatör) ===================== */
+const BANDS=[['black','#16181b'],['brown','#7b4a26'],['red','#cf3b2c'],['orange','#e5822b'],['yellow','#efd03c'],['green','#2f9a4c'],['blue','#2f66c8'],['violet','#8a52c2'],['grey','#8d9096'],['white','#f2f2ef']];
+const GOLD=['gold','#c8a23c'],SILVER=['silver','#b9bdc3'];
+const SIPRE=[[1e9,'G'],[1e6,'M'],[1e3,'k'],[1,''],[1e-3,'m'],[1e-6,'µ'],[1e-9,'n'],[1e-12,'p']];
+const nf=x=>+x.replace(',','.');
+const clean=x=>+x.toPrecision(6);
+function siFmt(v,unit){
+  for(const[m,p]of SIPRE)if(Math.abs(v)>=m*0.9999)return `${num(clean(v/m))} ${p}${unit}`;
+  return `${num(clean(v))} ${unit}`;
+}
+function readValue(name,cat){
+  const n=String(name||'');if(!n)return null;
+  const MUL={r:1,'':1,k:1e3,m:1e6,g:1e9},CMUL={p:1e-12,n:1e-9,u:1e-6,'µ':1e-6,m:1e-3};
+  if(cat==='res'){
+    let m=n.match(/(\d+(?:[.,]\d+)?)\s?([rkmg])(\d+)?(?![a-z])/i)||n.match(/(\d+(?:[.,]\d+)?)\s*([kmg]?)\s*(?:Ω|ohm)/i);
+    if(m){
+      const mul=MUL[m[2].toLowerCase()];
+      const v=m[3]!=null&&!/[.,]/.test(m[1])?nf(m[1]+'.'+m[3])*mul:nf(m[1])*mul;
+      if(v>0&&v<1e10)return{kind:'res',v:clean(v)};
+    }
+  }
+  if(cat==='cap'){
+    let m=n.match(/(\d+(?:[.,]\d+)?)\s*([pnuµm])\s*f\b/i);
+    if(m)return{kind:'cap',v:nf(m[1])*CMUL[m[2].toLowerCase()]};
+    m=n.match(/(?:^|[^\d.,])(\d+)([pnuµ])(\d)(?!\d)/i);
+    if(m)return{kind:'cap',v:nf(m[1]+'.'+m[3])*CMUL[m[2].toLowerCase()]};
+    m=n.match(/(?:^|\s)(\d{2})([0-9])(?=\s|$)/);
+    if(m&&+m[2]<=6)return{kind:'cap',v:+m[1]*10**+m[2]*1e-12,code:m[1]+m[2]};
+  }
+  return null;
+}
+/* EIA renk bantları: 2 anlamlı basamak + çarpan + %5 altın; tam ifade edilemezse 3 basamak + %1 kahverengi */
+function bands(ohm){
+  for(const sig of[2,3]){
+    const e=Math.floor(Math.log10(ohm))-(sig-1),d=Math.round(ohm/10**e);
+    if(d<10**(sig-1)||Math.abs(d*10**e-ohm)>ohm*1e-9)continue;
+    const mul=e>=0&&e<=9?BANDS[e]:e===-1?GOLD:e===-2?SILVER:null;
+    if(!mul)return null;
+    return[...String(d).split('').map(x=>BANDS[+x]),mul,sig===2?GOLD:BANDS[1]];
+  }
+  return null;
+}
+function capCode(f){
+  const pf=Math.round(f*1e12*1e6)/1e6;if(pf<10)return '';
+  for(let e=0;e<=6;e++){const d=pf/10**e;if(d>=10&&d<100&&Number.isInteger(d))return `${d}${e}`}
+  return '';
+}
+function valueHTML(i){
+  const r=readValue(i.name,i.cat);if(!r)return '';
+  if(r.kind==='res'){
+    const b=bands(r.v),tol=b&&b.length===5?'±1%':'±5%';
+    const names=b?b.map(x=>t('col_'+x[0])).join(' · '):'';
+    return `<div class="val"><div><dt>${t('valueL')}</dt><dd>${siFmt(r.v,'Ω')}${b?` <small>${tol}</small>`:''}</dd></div>
+     ${b?`<div class="bands" role="img" aria-label="${esc(t('bandsL')+': '+names)}"><span class="rbody">${b.map((x,k)=>`<i style="background:${x[1]}"${k===b.length-1?' class="tol"':''}></i>`).join('')}</span><small>${esc(names)}</small></div>`:''}</div>`;
+  }
+  const code=r.code||capCode(r.v),alt=[siFmt(r.v,'F')];
+  for(const[m,p]of[[1e-6,'µ'],[1e-9,'n'],[1e-12,'p']]){const x=clean(r.v/m);if(x>=0.001&&x<1e6){const s=`${num(x)} ${p}F`;if(!alt.includes(s))alt.push(s)}}
+  return `<div class="val"><div><dt>${t('valueL')}</dt><dd>${alt.slice(0,3).join(' = ')}</dd></div>${code?`<div><dt>${t('capCodeL')}</dt><dd><span class="code">${code}</span></dd></div>`:''}</div>`;
+}
 function cropCss(c){c={...DEFCROP,...c};return `object-fit:${c.fit};transform:translate(${c.x}%,${c.y}%) rotate(${c.r}deg) scale(${c.z})`}
 function hl(s,q){s=String(s??'');if(!q)return esc(s);const lo=s.toLowerCase();if(lo.length!==s.length)return esc(s);let o='',i=0,j;while((j=lo.indexOf(q,i))>-1){o+=esc(s.slice(i,j))+'<mark>'+esc(s.slice(j,j+q.length))+'</mark>';i=j+q.length}return o+esc(s.slice(i))}
 function ago(ts){const rtf=new Intl.RelativeTimeFormat(LOC[lang],{numeric:'auto'}),s=(ts-Date.now())/1000;for(const[u,n]of[['year',31536000],['month',2592000],['day',86400],['hour',3600],['minute',60]])if(Math.abs(s)>=n)return rtf.format(Math.round(s/n),u);return rtf.format(0,'second')}
@@ -1168,6 +1239,7 @@ function detail(id){
     <div><dt>${t('stockVal')}</dt><dd id="dval">${i.price?money(i.price*i.qty):'—'}</dd></div>
     <div><dt>${t('lowL')}</dt><dd>${num(i.low||0)}</dd></div>
    </dl>
+   ${valueHTML(i)}
    ${i.desc?`<p class="desc">${esc(i.desc)}</p>`:''}
    <div class="sec">${ic('link')}${t('openLink')}</div>
    <div class="links">${u?`<a class="btn sm" target="_blank" rel="noopener" href="${esc(u)}">${ic('ext')}${t('openLink')}</a>`:''}

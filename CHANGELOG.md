@@ -6,6 +6,7 @@ All notable changes to Komponent Depo. Dates are YYYY-MM-DD.
 
 ### Added
 - **Works offline and installs as an app.** A small service worker keeps the page for offline use (network first, so updates still arrive), with a web app manifest and icons. Photo search says plainly when you are offline.
+- **Reads resistor and capacitor values.** A part named `4k7`, `220R`, `2M2` or `10 kΩ` shows its value and the matching colour bands (4 bands at 5%, 5 bands at 1%), with the colours also written out. Capacitors named `100nF`, `4n7` or `104` show the value in µF / nF / pF and the three-digit code. Short names like `4k7` or `4n7` now pick the right category by themselves; `1N4148` is no longer mistaken for a capacitor.
 - **Backup reminder.** After 25 saves and 14 days without a backup (or with none at all), a small notice offers a one-click backup, at most once a day. Settings show when the last backup was made.
 
 ### Changed
