@@ -29,7 +29,7 @@ A zero-install, zero-account, single-file inventory that finds real photos of el
 ## Capabilities and Constraints
 
 - Single `index.html` (HTML + CSS + vanilla JS), no dependencies, frameworks, CDNs or build step. Served from GitHub Pages on `main`.
-- Data lives in `localStorage` (`komponent_depo`); users have real inventories saved, so any data-shape change needs a migration (`migrate()`).
+- Data lives in IndexedDB (moved from `localStorage` automatically on first load; keys `komponent_depo`, `kd_projects`); users have real inventories saved, so any data-shape change needs a migration (`migrate()`).
 - UI text in English (default on the public site), Turkish and German via `I18N`; all three kept in sync.
 - Photo search uses public APIs only: Wikimedia Commons, Wikipedia, Openverse. No API keys.
 - Features: parts with category, quantity, alert threshold, location, package, price, link, notes, photo with crop/zoom/rotate editor; stock history; favorites; shopping list; search/filter/sort; grid/list views; dark/light theme; currencies TRY/USD/EUR/GBP.

@@ -704,7 +704,7 @@ exists:'“{n}” is already in your vault ({q} pcs).',openIt:'Open it',duplicat
 settings:'Settings',language:'Language',currency:'Currency',theme:'Theme',dark:'Dark',light:'Light',data:'Data',
 backup:'Back up (JSON)',restore:'Restore backup',csv:'Export for Excel (CSV)',clearAll:'Delete all parts',clearQ:'Delete every part? You can undo right after.',cleared:'All parts deleted',
 backupDone:'Backup downloaded',importQ:'Load {n} parts and replace the current list?',imported:'Backup restored',badFile:'That file isn’t a Komponent Depo backup',
-storageFull:'Browser storage is full. Remove some uploaded photos or back up and clear old parts.',usage:'Storage used: {u}',
+storageFull:'Browser storage is full. Remove some uploaded photos or back up and clear old parts.',usage:'Storage used: {u}',saveFailed:'Could not save your last change. Download a backup now so nothing is lost.',persistOn:'Protected: the browser will not clear this data on its own.',persistOff:'Not protected: the browser may clear this data when the disk is low on space. Keep a backup.',storageOf:'{u} of {q} available',
 gridView:'Card view',listView:'List view',
 select:'Select',selected:'{n} selected',selAll:'Select all',moveTo:'Move to…',setCat:'Set category…',apply:'Move',done:'Done',
 bulkDeleted:'{n} parts deleted',bulkUpdated:'{n} parts updated',
@@ -750,7 +750,7 @@ exists:'“{n}” zaten depoda ({q} adet).',openIt:'Onu aç',duplicated:'Kopya o
 settings:'Ayarlar',language:'Dil',currency:'Para birimi',theme:'Tema',dark:'Koyu',light:'Açık',data:'Veri',
 backup:'Yedekle (JSON)',restore:'Yedeği geri yükle',csv:'Excel için dışa aktar (CSV)',clearAll:'Tüm parçaları sil',clearQ:'Tüm parçalar silinsin mi? Hemen ardından geri alabilirsin.',cleared:'Tüm parçalar silindi',
 backupDone:'Yedek indirildi',importQ:'{n} parça yüklenip mevcut liste değiştirilsin mi?',imported:'Yedek geri yüklendi',badFile:'Bu dosya bir Komponent Depo yedeği değil',
-storageFull:'Tarayıcı depolaması dolu. Yüklediğin bazı fotoğrafları kaldır ya da yedek alıp eski parçaları temizle.',usage:'Kullanılan alan: {u}',
+storageFull:'Tarayıcı depolaması dolu. Yüklediğin bazı fotoğrafları kaldır ya da yedek alıp eski parçaları temizle.',usage:'Kullanılan alan: {u}',saveFailed:'Son değişiklik kaydedilemedi. Hiçbir şey kaybolmasın diye şimdi yedek indir.',persistOn:'Korumalı: tarayıcı bu verileri kendiliğinden silmez.',persistOff:'Korumasız: disk dolarsa tarayıcı bu verileri silebilir. Yedek almayı unutma.',storageOf:'{u} / kullanılabilir {q}',
 gridView:'Kart görünümü',listView:'Liste görünümü',
 select:'Seç',selected:'{n} seçili',selAll:'Tümünü seç',moveTo:'Konuma taşı…',setCat:'Kategori ata…',apply:'Taşı',done:'Bitti',
 bulkDeleted:'{n} parça silindi',bulkUpdated:'{n} parça güncellendi',
@@ -796,7 +796,7 @@ exists:'„{n}“ ist schon im Lager ({q} Stk.).',openIt:'Öffnen',duplicated:'D
 settings:'Einstellungen',language:'Sprache',currency:'Währung',theme:'Design',dark:'Dunkel',light:'Hell',data:'Daten',
 backup:'Sichern (JSON)',restore:'Backup wiederherstellen',csv:'Für Excel exportieren (CSV)',clearAll:'Alle Teile löschen',clearQ:'Alle Teile löschen? Du kannst es direkt danach rückgängig machen.',cleared:'Alle Teile gelöscht',
 backupDone:'Backup heruntergeladen',importQ:'{n} Teile laden und die aktuelle Liste ersetzen?',imported:'Backup wiederhergestellt',badFile:'Diese Datei ist kein Bauteil-Lager-Backup',
-storageFull:'Der Browserspeicher ist voll. Entferne hochgeladene Fotos oder sichere und räume alte Teile auf.',usage:'Belegter Speicher: {u}',
+storageFull:'Der Browserspeicher ist voll. Entferne hochgeladene Fotos oder sichere und räume alte Teile auf.',usage:'Belegter Speicher: {u}',saveFailed:'Die letzte Änderung konnte nicht gespeichert werden. Lade jetzt eine Sicherung herunter, damit nichts verloren geht.',persistOn:'Geschützt: Der Browser löscht diese Daten nicht von selbst.',persistOff:'Nicht geschützt: Bei knappem Speicherplatz kann der Browser diese Daten löschen. Lege eine Sicherung an.',storageOf:'{u} von {q} verfügbar',
 gridView:'Kartenansicht',listView:'Listenansicht',
 select:'Auswählen',selected:'{n} ausgewählt',selAll:'Alle auswählen',moveTo:'Verschieben nach…',setCat:'Kategorie setzen…',apply:'Verschieben',done:'Fertig',
 bulkDeleted:'{n} Teile gelöscht',bulkUpdated:'{n} Teile aktualisiert',
@@ -881,12 +881,36 @@ function demoProject(){
   const by=n=>items.find(i=>i.name===n);const parts=[['Arduino Uno R3',1],['HC-SR04',1],['5mm LED',2],['10kΩ Resistor',2]].map(([n,q])=>by(n)&&{id:by(n).id,qty:q}).filter(Boolean);
   return migProj({id:Date.now()+7,name:t('demoProj'),note:t('demoProjNote'),parts,upd:Date.now()},0);
 }
+/* Parts and projects live in IndexedDB (no 5 MB limit), stored as the same JSON
+   text localStorage used to hold. Without IndexedDB (rare) they stay in localStorage.
+   Small settings (language, theme…) stay in localStorage. */
+const DB={db:null,
+  open(){return new Promise(res=>{try{const r=indexedDB.open('komponent-depo',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{DB.db=r.result;res(true)};r.onerror=r.onblocked=()=>res(false)}catch(e){res(false)}})},
+  get(k){return new Promise(res=>{try{const q=DB.db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result??null);q.onerror=()=>res(null)}catch(e){res(null)}})},
+  put(k,v){return new Promise(res=>{try{const tx=DB.db.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=()=>res(true);tx.onerror=tx.onabort=()=>res(false)}catch(e){res(false)}})}};
+let _failT=0,_ready=false;
+function saveFailed(full){if(Date.now()-_failT<5000)return;_failT=Date.now();toast(t(full?'storageFull':'saveFailed'),t('backup'),exportData)}
+/* Returns false only when the write is known to have failed (localStorage mode). */
+/* IndexedDB writes finish after the page may already be gone. Until a write is
+   confirmed, the newest text is also kept here, and on leaving the page it is
+   written to localStorage synchronously (K_PENDING); load() applies it. */
+const K_PENDING='kd_pending',_unconfirmed={};
+function write(k,v){if(!_ready)return true;/* nothing is loaded yet: never overwrite saved data */if(!DB.db){if(ls.set(k,v))return true;saveFailed(true);return false}
+  _unconfirmed[k]=v;DB.put(k,v).then(ok=>{if(!ok)return saveFailed();if(_unconfirmed[k]===v){delete _unconfirmed[k];clearPending(k)}});return true}
+function clearPending(k){try{const p=JSON.parse(localStorage.getItem(K_PENDING)||'null');if(p&&k in p){delete p[k];Object.keys(p).length?localStorage.setItem(K_PENDING,JSON.stringify(p)):localStorage.removeItem(K_PENDING)}}catch(e){}}
+function keepPending(){if(Object.keys(_unconfirmed).length)ls.set(K_PENDING,JSON.stringify(_unconfirmed))}
 let _st,_sp;
-function save(){clearTimeout(_st);if(!ls.set(K_DATA,JSON.stringify(items))){toast(t('storageFull'));return false}return true}
+function save(){clearTimeout(_st);return write(K_DATA,JSON.stringify(items))}
 function saveSoon(){clearTimeout(_st);_st=setTimeout(save,300)}
-function saveProj(){clearTimeout(_sp);if(!ls.set(K_PROJ,JSON.stringify(projects)))toast(t('storageFull'))}
+function saveProj(){clearTimeout(_sp);write(K_PROJ,JSON.stringify(projects))}
 function saveProjSoon(){clearTimeout(_sp);_sp=setTimeout(saveProj,300)}
-addEventListener('pagehide',()=>{save();saveProj()});
+/* Flush pending writes when the tab is hidden: IndexedDB is asynchronous and
+   pagehide alone can be too late for it. */
+const flush=()=>{if(_ready){save();saveProj();keepPending()}};
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
+addEventListener('pagehide',flush);
+let _askedPersist=false;
+function askPersist(){if(_askedPersist||!navigator.storage?.persist)return;_askedPersist=true;navigator.storage.persisted().then(p=>p||navigator.storage.persist()).catch(()=>{})}
 
 /* ===================== Dil / tema / görünüm ===================== */
 function applyStatic(){
@@ -1187,8 +1211,7 @@ function copyList(){
 
 /* ===================== Ayarlar + yedek ===================== */
 function openSettings(){
-  const th=document.documentElement.dataset.theme,sz=((ls.get(K_DATA)||'').length+(ls.get(K_PROJ)||'').length)*2,lim=5*1024*1024;
-  const fmt=b=>b>1048576?(b/1048576).toFixed(2)+' MB':Math.ceil(b/1024)+' KB';
+  const th=document.documentElement.dataset.theme,sz=(JSON.stringify(items).length+JSON.stringify(projects).length)*2,lim=5*1024*1024;
   showSheet({kind:'settings',title:`${ic('sliders')}<span>${t('settings')}</span>`,
    body:`<div class="set">
    <div class="grp"><div class="lbl">${ic('globe')}${t('language')}</div><div class="seg">${Object.entries(LANGS).map(([v,l])=>`<button aria-pressed="${v===lang}" onclick="setLang('${v}')">${l}</button>`).join('')}</div></div>
@@ -1198,8 +1221,18 @@ function openSettings(){
     <button class="btn sm" onclick="exportData()">${ic('download')}${t('backup')}</button><button class="btn sm" onclick="$('imp').click()">${ic('upload')}${t('restore')}</button>
     <button class="btn sm" onclick="exportCSV()">${ic('file')}${t('csv')}</button><button class="btn sm" onclick="loadDemo()">${ic('sparkle')}${t('loadDemo')}</button>
     <button class="btn sm danger" onclick="clearAll()">${ic('trash')}${t('clearAll')}</button></div>
-    <div class="muted" style="margin-top:14px;font-size:12px">${t('usage',{u:fmt(sz)+' / ~5 MB'})}<div class="meter"><i style="transform:scaleX(${Math.min(1,sz/lim).toFixed(3)})"></i></div></div></div>
+    <div class="muted" id="usage" style="margin-top:14px;font-size:12px">${DB.db?t('usage',{u:fmtBytes(sz)}):t('usage',{u:fmtBytes(sz)+' / ~5 MB'})}<div class="meter"><i style="transform:scaleX(${DB.db?0:Math.min(1,sz/lim).toFixed(3)})"></i></div><div id="persist"></div></div></div>
    </div>`,foot:`<span class="sp"></span><button class="btn" onclick="closeSheet()">${t('close')}</button>`});
+  fillUsage();
+}
+const fmtBytes=b=>b>=1073741824?(b/1073741824).toFixed(1)+' GB':b>=1048576?(b/1048576).toFixed(b>=104857600?0:1)+' MB':Math.ceil(b/1024)+' KB';
+/* Real numbers from the browser once the sheet is open (IndexedDB mode only). */
+async function fillUsage(){
+  const u=$('usage');if(!u||!DB.db||!navigator.storage?.estimate)return;
+  try{const e=await navigator.storage.estimate(),p=await navigator.storage.persisted?.();if(!$('usage'))return;
+   const used=e.usage||0,q=e.quota||0;u.firstChild.textContent=t('usage',{u:q?t('storageOf',{u:fmtBytes(used),q:fmtBytes(q)}):fmtBytes(used)});
+   u.querySelector('.meter i').style.transform=`scaleX(${q?Math.min(1,used/q).toFixed(3):0})`;
+   if(p!==undefined)$('persist').innerHTML=`<p style="margin:8px 0 0">${ic(p?'check':'alert')} ${t(p?'persistOn':'persistOff')}</p>`}catch(e){}
 }
 function download(name,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 const today=()=>new Date().toISOString().slice(0,10);
@@ -1358,7 +1391,7 @@ function saveForm(){
   }else{
     items.push(migrate({...o,id:Date.now(),upd:Date.now(),noimg:F.cleared&&F.noAuto?1:0},0));
   }
-  if(!save())return;closeSheet();render(!id);toast(id?t('saved'):t('added',{n:name}));autoFill();
+  if(!save())return;askPersist();closeSheet();render(!id);toast(id?t('saved'):t('added',{n:name}));autoFill();
 }
 
 /* ===================== Otomatik fotoğraf bulma ===================== */
@@ -1722,14 +1755,36 @@ document.addEventListener('keydown',e=>{
 });
 
 /* ===================== Başlangıç ===================== */
-function load(){
+/* One-time move from localStorage: copy, read back, and only then remove the old keys. */
+async function moveFromLocalStorage(raw,rawP){
+  if(raw!==null&&!await DB.put(K_DATA,raw))return;
+  if(rawP!==null&&!await DB.put(K_PROJ,rawP))return;
+  if(await DB.get(K_DATA)===raw&&await DB.get(K_PROJ)===rawP){try{localStorage.removeItem(K_DATA);localStorage.removeItem(K_PROJ)}catch(e){}}
+}
+async function load(){
   /* adres ile ayar: ?lang=tr&theme=light&tab=projects&q=esp32&add=ESP32 */
   const P=new URLSearchParams(location.search);
   lang=I18N[P.get('lang')]?P.get('lang'):I18N[ls.get(K_LANG)]?ls.get(K_LANG):'en';
   cur=ls.get(K_CUR)||'TRY';view=ls.get(K_VIEW)==='list'?'list':'grid';
-  const raw=ls.get(K_DATA),rawP=ls.get(K_PROJ);
+  await DB.open();
+  let raw=null,rawP=null;
+  if(DB.db){
+    raw=await DB.get(K_DATA);rawP=await DB.get(K_PROJ);
+    /* Changes made just before the page closed, see keepPending(). */
+    let pend=null;try{pend=JSON.parse(ls.get(K_PENDING)||'null')}catch(e){}
+    if(pend){
+      if(typeof pend[K_DATA]==='string'&&await DB.put(K_DATA,pend[K_DATA]))raw=pend[K_DATA];
+      if(typeof pend[K_PROJ]==='string'&&await DB.put(K_PROJ,pend[K_PROJ]))rawP=pend[K_PROJ];
+      try{localStorage.removeItem(K_PENDING)}catch(e){}
+    }
+  }
+  if(raw===null&&rawP===null){
+    raw=ls.get(K_DATA);rawP=ls.get(K_PROJ);
+    if(DB.db&&(raw!==null||rawP!==null))await moveFromLocalStorage(raw,rawP);
+  }
   try{items=raw?JSON.parse(raw).map(migrate):demo()}catch(e){items=demo()}
   try{projects=rawP?JSON.parse(rawP).map(migProj):raw?[]:[demoProject()]}catch(e){projects=[]}
+  _ready=true;
   if(!raw){save();saveProj()}
   const th=['dark','light'].includes(P.get('theme'))?P.get('theme'):ls.get(K_THEME)||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
   setTheme(th,true);
