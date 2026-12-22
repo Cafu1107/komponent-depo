@@ -116,7 +116,7 @@ No server, no account. Everything is saved in your browser. Back up to **JSON**,
 2. Press **New part** and type a name. The photo and category are filled in for you.
 3. Back up now and then from **Settings → Back up (JSON)**.
 
-Prefer it offline? Download [`index.html`](index.html) (or the file attached to the [latest release](https://github.com/Cafu1107/komponent-depo/releases/latest)) and double-click it. Internet is only needed for the photo search.
+The site works offline after your first visit, and you can install it as an app (Chrome/Edge: the install icon in the address bar; phone: *Add to Home screen*). Or download [`index.html`](index.html) (or the file attached to the [latest release](https://github.com/Cafu1107/komponent-depo/releases/latest)) and double-click it. Internet is only needed for the photo search.
 
 ### 🔗 Link parameters
 
@@ -196,6 +196,7 @@ Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBU
 - 🛒 **Alışveriş listesi.** Azalan ve tükenen parçalar önerilen miktar ve tutarla, planlanan projelerin eksikleriyle birlikte listelenir. **Aldım** stoğa ekler.
 - 🟢 **Stok ışıkları ve seviye çubuğu**, 📈 **stok geçmişi**, 🧠 **otomatik kategori**, ⚡ **hızlı sayma** (basılı tut, <kbd>Shift</kbd> ile 10’ar).
 - 🌐 **3 dil, 4 para birimi**, 🌗 **koyu ve açık tema**, 📱 **telefonda rahat kullanım**.
+- 📴 **İnternetsiz çalışır.** İlk ziyaretten sonra site çevrimdışı da açılır; uygulama olarak kurabilirsin (Chrome/Edge adres çubuğundaki kur simgesi, telefonda *Ana ekrana ekle*).
 - 🔒 **Verin sende kalır.** Sunucu yok, hesap yok; her şey tarayıcında saklanır. JSON yedek, başka cihaza geri yükleme ve Excel (CSV) dışa aktarma var.
 
 ### 🚀 Kullanım

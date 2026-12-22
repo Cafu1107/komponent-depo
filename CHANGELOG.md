@@ -5,6 +5,7 @@ All notable changes to Komponent Depo. Dates are YYYY-MM-DD.
 ## [Unreleased]
 
 ### Added
+- **Works offline and installs as an app.** A small service worker keeps the page for offline use (network first, so updates still arrive), with a web app manifest and icons. Photo search says plainly when you are offline.
 - **Backup reminder.** After 25 saves and 14 days without a backup (or with none at all), a small notice offers a one-click backup, at most once a day. Settings show when the last backup was made.
 
 ### Changed

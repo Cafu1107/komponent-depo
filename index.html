@@ -13,6 +13,8 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1012'/%3E%3Crect x='9' y='9' width='14' height='14' rx='3' fill='none' stroke='%23ececee' stroke-width='2'/%3E%3Cpath d='M13 5v4M19 5v4M13 23v4M19 23v4M5 13h4M5 19h4M23 13h4M23 19h4' stroke='%23ececee' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23f2a93b'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Komponent Depo</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -693,7 +695,7 @@ lowStockSec:'Low and out of stock',forProjects:'Needed for projects',
 have:'{n} in stock',pcs:'{n} pcs',bought:'Bought',boughtToast:'{n} added to stock',estTotal:'Estimated total',close:'Close',copyList:'Copy list',copied:'Copied to clipboard',
 editTitle:'Edit part',f_name:'Part name',f_namePh:'e.g. ESP32, BC547, HC-SR04…',photo:'Photo',
 photoHint:'Type the part name and a photo is found online. You can also drop or paste an image here.',searching:'Searching photos…',
-offline:'Can’t reach the photo sources right now. Retype the name in a few seconds, or upload a photo / paste a URL.',noPhoto:'No photo found. Try the English name (e.g. “soil moisture sensor”).',
+noNet:'You are offline. Photo search comes back when you reconnect; you can still upload a photo.',offline:'Can’t reach the photo sources right now. Retype the name in a few seconds, or upload a photo / paste a URL.',noPhoto:'No photo found. Try the English name (e.g. “soil moisture sensor”).',
 photoFail:'Couldn’t load this photo',nPhotos:'{n} photos found. Pick the one that matches.',upload:'Upload',urlPh:'or paste an image URL: https://…',webSearch:'Search Google Images',
 dragHint:'Drag to center · scroll or slider to zoom · double-click to reset · Ctrl+V to paste',
 fitCover:'Fill',fitContain:'Fit',bgw:'White backdrop',bgd:'Dark backdrop',bgn:'Tinted backdrop',reset:'Center',rotate:'Rotate 90°',removePhoto:'Remove photo',dropHere:'Drop the photo here',
@@ -739,7 +741,7 @@ lowStockSec:'Azalan ve tükenen',forProjects:'Projeler için gerekenler',
 have:'stokta {n}',pcs:'{n} adet',bought:'Aldım',boughtToast:'{n} stoğa eklendi',estTotal:'Tahmini tutar',close:'Kapat',copyList:'Listeyi kopyala',copied:'Panoya kopyalandı',
 editTitle:'Parçayı düzenle',f_name:'Parça adı',f_namePh:'örn. ESP32, BC547, HC-SR04…',photo:'Fotoğraf',
 photoHint:'Parçanın adını yaz, fotoğrafı internetten bulunur. Buraya fotoğraf sürükleyip bırakabilir ya da yapıştırabilirsin.',searching:'Fotoğraf aranıyor…',
-offline:'Fotoğraf kaynaklarına şu an ulaşılamadı. Birkaç saniye sonra adı tekrar yaz, ya da fotoğraf yükle / adres yapıştır.',noPhoto:'Fotoğraf bulunamadı. İngilizce adıyla dene (örn. “soil moisture sensor”).',
+noNet:'İnternet bağlantısı yok. Fotoğraf araması bağlanınca geri gelir; yine de fotoğraf yükleyebilirsin.',offline:'Fotoğraf kaynaklarına şu an ulaşılamadı. Birkaç saniye sonra adı tekrar yaz, ya da fotoğraf yükle / adres yapıştır.',noPhoto:'Fotoğraf bulunamadı. İngilizce adıyla dene (örn. “soil moisture sensor”).',
 photoFail:'Bu fotoğraf yüklenemedi',nPhotos:'{n} fotoğraf bulundu. Parçaya uyanı seç.',upload:'Yükle',urlPh:'veya fotoğraf adresi yapıştır: https://…',webSearch:'Google Görseller’de ara',
 dragHint:'Sürükleyerek ortala · tekerlek veya kaydırıcıyla yakınlaştır · çift tık sıfırlar · Ctrl+V ile yapıştır',
 fitCover:'Doldur',fitContain:'Sığdır',bgw:'Beyaz zemin',bgd:'Koyu zemin',bgn:'Renkli zemin',reset:'Ortala',rotate:'90° döndür',removePhoto:'Fotoğrafı kaldır',dropHere:'Fotoğrafı buraya bırak',
@@ -785,7 +787,7 @@ lowStockSec:'Knapp und leer',forProjects:'Für Projekte benötigt',
 have:'{n} auf Lager',pcs:'{n} Stk.',bought:'Gekauft',boughtToast:'{n} zum Bestand hinzugefügt',estTotal:'Geschätzte Summe',close:'Schließen',copyList:'Liste kopieren',copied:'In die Zwischenablage kopiert',
 editTitle:'Teil bearbeiten',f_name:'Teilename',f_namePh:'z. B. ESP32, BC547, HC-SR04…',photo:'Foto',
 photoHint:'Teilenamen eingeben, das Foto wird online gesucht. Du kannst auch ein Bild hierher ziehen oder einfügen.',searching:'Suche Fotos…',
-offline:'Fotoquellen gerade nicht erreichbar. Namen gleich erneut eingeben oder Foto hochladen / URL einfügen.',noPhoto:'Kein Foto gefunden. Versuch den englischen Namen (z. B. „soil moisture sensor“).',
+noNet:'Du bist offline. Die Fotosuche funktioniert wieder, sobald du verbunden bist; ein Foto hochladen geht trotzdem.',offline:'Fotoquellen gerade nicht erreichbar. Namen gleich erneut eingeben oder Foto hochladen / URL einfügen.',noPhoto:'Kein Foto gefunden. Versuch den englischen Namen (z. B. „soil moisture sensor“).',
 photoFail:'Dieses Foto konnte nicht geladen werden',nPhotos:'{n} Fotos gefunden. Wähle das passende.',upload:'Hochladen',urlPh:'oder Bild-URL einfügen: https://…',webSearch:'In Google Bilder suchen',
 dragHint:'Ziehen zum Zentrieren · Mausrad oder Regler zum Zoomen · Doppelklick setzt zurück · Strg+V zum Einfügen',
 fitCover:'Füllen',fitContain:'Einpassen',bgw:'Weißer Hintergrund',bgd:'Dunkler Hintergrund',bgn:'Getönter Hintergrund',reset:'Zentrieren',rotate:'90° drehen',removePhoto:'Foto entfernen',dropHere:'Foto hier ablegen',
@@ -1314,7 +1316,7 @@ async function searchImgs(){
   sug.innerHTML=`<div class="smsg"><span class="spin"></span>${t('searching')}</div>`+'<span class="skel"></span>'.repeat(12);
   const r=await findImgs(q);
   if(!$('f_name')||$('f_name').value.trim()!==q)return;
-  if(r===null){sug.innerHTML=`<div class="smsg">${ic('alert')}${t('offline')}</div>`;return}
+  if(r===null){sug.innerHTML=`<div class="smsg">${ic('alert')}${t(navigator.onLine?'offline':'noNet')}</div>`;return}
   if(!r.length){sug.innerHTML=`<div class="smsg">${t('noPhoto')}</div>`;return}
   sug.innerHTML=`<div class="smsg">${t('nPhotos',{n:r.length})}</div>`+r.map((u,k)=>`<button type="button" class="th" data-u="${esc(u)}" aria-label="${t('photo')} ${k+1}" onclick="pick(this.dataset.u)"><img src="${esc(u)}" referrerpolicy="no-referrer" alt="" onload="this.parentElement.classList.add('ld')" onerror="this.parentElement.remove()"></button>`).join('');
   markSel();
@@ -1464,6 +1466,7 @@ function tierOf(text,K,ctxTry){
 }
 async function findImgs(q){
   q=q.trim();const key='v4|'+q.toLowerCase();if(IC[key])return IC[key];
+  if(!navigator.onLine)return null;
   const P=parseQ(q);if(!P.parts.length&&!P.nouns.length)return IC[key]=[];
   const K=keysOf(P),pn=P.parts.map(p=>p.raw).join(' '),en=[pn,...P.nouns].filter(Boolean).join(' ');
   const vs=P.vals.length?P.vals.join(' ')+' '+en:'',single=!P.parts.length&&K.length===1;
@@ -1805,6 +1808,8 @@ async function load(){
   if(P.get('add'))openForm(null,P.get('add'));
 }
 load();
+/* Offline support on the hosted site (sw.js). A saved copy opened from disk works without it. */
+if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
 </html>

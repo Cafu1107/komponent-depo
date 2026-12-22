@@ -4,7 +4,7 @@ Electronic-parts inventory app. Everything lives in one `index.html` (HTML + CSS
 
 ## Rules
 
-- Keep it a single file with no dependencies, frameworks or CDNs.
+- Keep it a single file with no dependencies, frameworks or CDNs. `index.html` must keep working on its own (opened from disk). `sw.js`, `manifest.webmanifest` and `icons/` only add offline/install support on the hosted site; bump `CACHE` in `sw.js` when the shell file list changes.
 - Never change the stored data shape without a migration: users have real inventories saved. Old category names are mapped via `OLDCAT`.
 - UI text goes in `const I18N={tr,en,de}` in all three languages, with identical `{placeholders}`. Category labels also need `CAT_EN`. Check with the `i18n-check` skill (`node ~/.claude/skills/i18n-check/check-komponent.mjs index.html`).
 - Test by opening `index.html` in a browser at desktop and phone widths, in both themes.
