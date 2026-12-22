@@ -3,7 +3,8 @@
   "private": true,
   "description": "Test tooling only. The app itself is index.html and has no dependencies.",
   "scripts": {
-    "test": "playwright test"
+    "test": "playwright test",
+    "build:tr": "node tools/build-tr.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1"

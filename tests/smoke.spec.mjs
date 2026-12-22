@@ -60,3 +60,16 @@ test('opens offline once the service worker has the page', async ({ page, contex
   expect(await page.evaluate(() => items.length)).toBe(6);
   await context.setOffline(false);
 });
+
+test('the Turkish download opens in Turkish', async ({ page }) => {
+  const { execFileSync } = await import('node:child_process');
+  execFileSync(process.execPath, ['tools/build-tr.mjs']);
+  const noErrors = trackErrors(page);
+  await page.goto('/dist/komponent-depo-tr.html');
+  await ready(page);
+  expect(await page.evaluate(() => [lang, document.documentElement.lang])).toEqual(['tr', 'tr']);
+  await page.goto('/dist/komponent-depo-tr.html?lang=en');
+  await ready(page);
+  expect(await page.evaluate(() => lang)).toBe('en');
+  noErrors();
+});

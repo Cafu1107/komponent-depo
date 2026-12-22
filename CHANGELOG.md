@@ -13,6 +13,7 @@ All notable changes to Komponent Depo. Dates are YYYY-MM-DD.
 - Settings show the real storage use and how much the browser allows, and whether the data is protected from automatic clean-up. Saving your first part asks the browser to keep the data (`navigator.storage.persist()`).
 
 ### Development
+- `npm run build:tr` writes `dist/komponent-depo-tr.html`, a copy that opens in Turkish by default, for the offline download. It replaces the hand-edited copy.
 - Playwright tests (`npm test`): storage, migration from `localStorage`, a 12 MB inventory, the `localStorage` fallback, a change made just before leaving, adding a part, languages and themes, the backup reminder and offline start. They run in CI on every push; Dependabot keeps the test tooling and Actions current.
 
 ### Fixed

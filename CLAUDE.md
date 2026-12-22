@@ -10,3 +10,5 @@ Electronic-parts inventory app. Everything lives in one `index.html` (HTML + CSS
 - Test by opening `index.html` in a browser at desktop and phone widths, in both themes.
 - README is English first with a Turkish section. Screenshots live in `docs/`.
 - The owner reads Turkish, so explain changes to them in Turkish. Commit identity: `Cafu1107 <179776180+Cafu1107@users.noreply.github.com>`.
+- Turkish-default download: `npm run build:tr` → `dist/komponent-depo-tr.html` (gitignored). Attach it to releases next to `index.html`.
+- Tests: `npm test` (Playwright, Chromium). With `CI` unset an already running server on port 8931 is reused, so stop other servers on that port first.
