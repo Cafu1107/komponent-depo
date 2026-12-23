@@ -54,8 +54,8 @@ All notable changes to Komponent Depo. Dates are YYYY-MM-DD.
 
 First public version: parts with photos found by name, photo editor, shopping list, stock history, three languages.
 
-[Unreleased]: https://github.com/Cafu1107/komponent-depo/compare/v2.2.0...HEAD
-[2.2.0]: https://github.com/Cafu1107/komponent-depo/compare/v2.1.0...v2.2.0
-[2.1.0]: https://github.com/Cafu1107/komponent-depo/compare/v2.0.0...v2.1.0
-[2.0.0]: https://github.com/Cafu1107/komponent-depo/releases/tag/v2.0.0
-[1.0.0]: https://github.com/Cafu1107/komponent-depo/commits/549b6d7
+[Unreleased]: https://github.com/cankaragoz11/komponent-depo/compare/v2.2.0...HEAD
+[2.2.0]: https://github.com/cankaragoz11/komponent-depo/compare/v2.1.0...v2.2.0
+[2.1.0]: https://github.com/cankaragoz11/komponent-depo/compare/v2.0.0...v2.1.0
+[2.0.0]: https://github.com/cankaragoz11/komponent-depo/releases/tag/v2.0.0
+[1.0.0]: https://github.com/cankaragoz11/komponent-depo/commits/549b6d7

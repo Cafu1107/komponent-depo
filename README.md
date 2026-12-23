@@ -5,8 +5,8 @@
 <h3>A free inventory for your electronic parts. Type a part’s name and a real photo is found for you.</h3>
 
 <p>
-  <a href="https://cafu1107.github.io/komponent-depo/"><img src="https://img.shields.io/badge/▶_Open_the_app-f2a93b?style=for-the-badge&labelColor=17181b" alt="Open the app"></a>
-  <a href="https://github.com/Cafu1107/komponent-depo/releases/latest"><img src="https://img.shields.io/github/v/release/Cafu1107/komponent-depo?style=for-the-badge&labelColor=17181b&color=3ecf8e&label=release" alt="Latest release"></a>
+  <a href="https://cankaragoz11.github.io/komponent-depo/"><img src="https://img.shields.io/badge/▶_Open_the_app-f2a93b?style=for-the-badge&labelColor=17181b" alt="Open the app"></a>
+  <a href="https://github.com/cankaragoz11/komponent-depo/releases/latest"><img src="https://img.shields.io/github/v/release/cankaragoz11/komponent-depo?style=for-the-badge&labelColor=17181b&color=3ecf8e&label=release" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-a8a8b0?style=for-the-badge&labelColor=17181b" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/Dependencies-0-a8a8b0?style=for-the-badge&labelColor=17181b" alt="Zero dependencies">
   <img src="https://img.shields.io/badge/Single_file-HTML-a8a8b0?style=for-the-badge&labelColor=17181b&logo=html5&logoColor=white" alt="Single HTML file">
@@ -134,11 +134,11 @@ No server, no account. Everything is saved in your browser. Back up to **JSON**,
 
 ## 🚀 Getting started
 
-1. Open **[cafu1107.github.io/komponent-depo](https://cafu1107.github.io/komponent-depo/)**. Sample parts and a sample project are loaded so you can look around.
+1. Open **[cankaragoz11.github.io/komponent-depo](https://cankaragoz11.github.io/komponent-depo/)**. Sample parts and a sample project are loaded so you can look around.
 2. Press **New part** and type a name. The photo and category are filled in for you.
 3. Back up now and then from **Settings → Back up (JSON)**.
 
-The site works offline after your first visit, and you can install it as an app (Chrome/Edge: the install icon in the address bar; phone: *Add to Home screen*). Or download [`index.html`](index.html) (or the file attached to the [latest release](https://github.com/Cafu1107/komponent-depo/releases/latest)) and double-click it. Internet is only needed for the photo search.
+The site works offline after your first visit, and you can install it as an app (Chrome/Edge: the install icon in the address bar; phone: *Add to Home screen*). Or download [`index.html`](index.html) (or the file attached to the [latest release](https://github.com/cankaragoz11/komponent-depo/releases/latest)) and double-click it. Internet is only needed for the photo search.
 
 ### 🔗 Link parameters
 
@@ -205,7 +205,7 @@ Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBU
 
 **Komponent Depo**, elektronik parçaların için ücretsiz bir depo uygulaması. Parçanın adını yazarsın, gerçek fotoğrafı senin için bulunur. Tek bir HTML dosyasıdır; kurulum ve hesap gerekmez.
 
-**[Uygulamayı Türkçe aç →](https://cafu1107.github.io/komponent-depo/?lang=tr)**
+**[Uygulamayı Türkçe aç →](https://cankaragoz11.github.io/komponent-depo/?lang=tr)**
 
 ### ✨ Özellikler
 
@@ -226,7 +226,7 @@ Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBU
 
 ### 🚀 Kullanım
 
-1. **[Uygulamayı aç](https://cafu1107.github.io/komponent-depo/?lang=tr).** Etrafa bakabilmen için örnek parçalar ve örnek bir proje yüklü gelir.
+1. **[Uygulamayı aç](https://cankaragoz11.github.io/komponent-depo/?lang=tr).** Etrafa bakabilmen için örnek parçalar ve örnek bir proje yüklü gelir.
 2. **Yeni parça**’ya bas ve adını yaz. Fotoğraf ve kategori senin için doldurulur.
 3. Ara sıra **Ayarlar → Yedekle (JSON)** ile yedek al.
 

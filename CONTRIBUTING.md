@@ -4,7 +4,7 @@ Thanks for helping. The app is one file, so contributing is simple.
 
 ## Reporting a bug or idea
 
-Open an [issue](https://github.com/Cafu1107/komponent-depo/issues). For a bug, include:
+Open an [issue](https://github.com/cankaragoz11/komponent-depo/issues). For a bug, include:
 
 - what you did, what you expected, what happened;
 - browser and device (e.g. Chrome 130 on Windows, Safari on iPhone);
