@@ -70,6 +70,9 @@ Switch to **Select**, click or <kbd>Shift</kbd>-click parts, then move them to a
 <tr>
 <td valign="top">
 
+### 📥 Import an order
+Bought a bag of parts? Open the CSV of your **LCSC, DigiKey or Mouser** order, or paste the rows from Excel. Known parts are topped up, new ones are added with description, package and price. Check every row first, undo it all with one click.
+
 ### 🛒 Shopping list
 Low and out-of-stock parts are listed with a suggested amount and estimated cost, plus whatever your planned projects are still missing. **Bought** adds them to stock.
 
@@ -197,6 +200,7 @@ Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBU
 - 🟢 **Stok ışıkları ve seviye çubuğu**, 📈 **stok geçmişi**, 🧠 **otomatik kategori**, ⚡ **hızlı sayma** (basılı tut, <kbd>Shift</kbd> ile 10’ar).
 - 🌐 **3 dil, 4 para birimi**, 🌗 **koyu ve açık tema**, 📱 **telefonda rahat kullanım**.
 - 📴 **İnternetsiz çalışır.** İlk ziyaretten sonra site çevrimdışı da açılır; uygulama olarak kurabilirsin (Chrome/Edge adres çubuğundaki kur simgesi, telefonda *Ana ekrana ekle*).
+- 📥 **Siparişten parça ekleme.** LCSC, DigiKey veya Mouser siparişinin CSV dosyasını aç ya da satırları Excel’den yapıştır; adetler stoğa eklenir, yeni parçalar kendiliğinden oluşur.
 - 🔒 **Verin sende kalır.** Sunucu yok, hesap yok; her şey tarayıcında saklanır. JSON yedek, başka cihaza geri yükleme ve Excel (CSV) dışa aktarma var.
 
 ### 🚀 Kullanım

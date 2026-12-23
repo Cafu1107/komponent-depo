@@ -400,6 +400,18 @@ mark{background:rgba(242,169,59,.28);color:inherit;border-radius:3px;padding:0 1
 .buy .bn b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .buy .bn small{font-size:12px;color:var(--tx3);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .buy .bq{text-align:right;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.oline{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(110px,150px);align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.oline input{width:18px;height:18px;accent-color:var(--acc)}
+.oline .bn b,.oline .bn small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oline .bn small{font-size:12px;color:var(--tx3)}
+.oline .bq{text-align:right;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.oline .bq small{display:block;font-weight:500;color:var(--tx3);font-size:11.5px}
+.oline select{width:100%;min-width:0}
+.oline.off>:not(input){opacity:.45}
+.ocols{margin-bottom:14px}.ocols summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--tx2);margin-bottom:10px}
+.ocur .f{max-width:220px}
+textarea.mono{font-family:var(--mono);font-size:12.5px;white-space:pre}
+@media (max-width:560px){.oline{grid-template-columns:auto minmax(0,1fr) auto}.oline select{grid-column:2/-1}}
 .buy .bq small{display:block;font-weight:500;color:var(--tx3);font-size:11.5px}
 .total{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 0;margin-top:6px;border-top:1px solid var(--line2);font-weight:600}
 .total b{font-size:18px;font-variant-numeric:tabular-nums}
@@ -685,6 +697,7 @@ button,a,.chip,.tab,.seg button{-webkit-touch-callout:none}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="printArea" aria-hidden="true"></div>
 <input type="file" id="imp" accept=".json,application/json" hidden onchange="importData(this)">
+<input type="file" id="ordF" accept=".csv,.tsv,.txt,.xls,.xlsx,text/csv" hidden onchange="orderFile(this)">
 <input type="file" id="imgFile" accept="image/*" hidden onchange="readImg(this.files[0]);this.value=''">
 <script>
 /* ===================== Diller ===================== */
@@ -714,6 +727,7 @@ uploaded:'Photo added. Drag to adjust it.',lowL:'Alert at',valueL:'Value',bandsL
 link:'Link (shop or datasheet)',descL:'Notes',descPh:'Specs, where you bought it, which project…',
 cancel:'Cancel',save:'Save',add:'Add part',nameReq:'Give the part a name',saved:'Saved',added:'{n} added',auto:'auto',
 exists:'“{n}” is already in your vault ({q} pcs).',openIt:'Open it',duplicated:'Duplicate created',copySuffix:' (copy)',
+orderT:'Import an order',orderIn:'Export your order as CSV from the shop (LCSC, DigiKey, Mouser and others), or copy the rows from Excel and paste them here. Quantities are added to your stock.',orderFile:'Choose a CSV file',orderPaste:'Or paste the rows, column names included',orderRead:'Read the rows',orderNone:'No parts found. The rows need a column with part numbers and one with quantities.',orderXls:'This is an Excel file. Save it as CSV, or copy the cells and paste them here.',orderCols:'Columns',orderSkip:'(none)',orderCur:'Prices are in',orderRate:'1 {a} in {b}',orderNoRate:'Without a rate, prices are left out.',orderNew:'New part',orderPick:'Add to',orderAll:'{n} rows, {a} new, {b} already in your vault',orderGo:'Add {n} parts to stock',orderGo_1:'Add 1 part to stock',orderDone:'{n} parts added to stock',orderDone_1:'1 part added to stock',orderBack:'Other file',skuL:'Shop part no.',skuPh:'e.g. C25804','r_name':'Part number','r_qty':'Quantity','r_price':'Unit price','r_desc':'Description','r_sku':'Shop part no.','r_pkg':'Package',
 settings:'Settings',language:'Language',currency:'Currency',theme:'Theme',dark:'Dark',light:'Light',data:'Data',
 backup:'Back up (JSON)',restore:'Restore backup',csv:'Export for Excel (CSV)',clearAll:'Delete all parts',clearQ:'Delete every part? You can undo right after.',cleared:'All parts deleted',
 backupDone:'Backup downloaded',backupNudge:'Last backup {ago}. If the browser clears its data, a backup is the only copy.',backupNever:'This inventory has never been backed up. If the browser clears its data, a backup is the only copy.',lastBackup:'Last backup: {ago}',importQ:'Load {n} parts and replace the current list?',imported:'Backup restored',badFile:'That file isn’t a Komponent Depo backup',
@@ -760,6 +774,7 @@ uploaded:'Fotoğraf eklendi. Sürükleyerek ayarlayabilirsin.',lowL:'Uyarı eşi
 link:'Bağlantı (satıcı veya datasheet)',descL:'Notlar',descPh:'Teknik özellikler, nereden aldın, hangi projede…',
 cancel:'Vazgeç',save:'Kaydet',add:'Parçayı ekle',nameReq:'Parçaya bir ad ver',saved:'Kaydedildi',added:'{n} eklendi',auto:'otomatik',
 exists:'“{n}” zaten depoda ({q} adet).',openIt:'Onu aç',duplicated:'Kopya oluşturuldu',copySuffix:' (kopya)',
+orderT:'Siparişten parça ekle',orderIn:'Mağazadan siparişini CSV olarak indir (LCSC, DigiKey, Mouser ve diğerleri) ya da Excel’den satırları kopyalayıp buraya yapıştır. Adetler stoğuna eklenir.',orderFile:'CSV dosyası seç',orderPaste:'Ya da satırları sütun adlarıyla birlikte yapıştır',orderRead:'Satırları oku',orderNone:'Parça bulunamadı. Satırlarda parça numarası ve adet sütunu olmalı.',orderXls:'Bu bir Excel dosyası. CSV olarak kaydet ya da hücreleri kopyalayıp buraya yapıştır.',orderCols:'Sütunlar',orderSkip:'(yok)',orderCur:'Fiyatların para birimi',orderRate:'1 {a} kaç {b}',orderNoRate:'Kur yazmazsan fiyatlar alınmaz.',orderNew:'Yeni parça',orderPick:'Nereye eklensin',orderAll:'{n} satır, {a} yeni, {b} zaten depoda',orderGo:'{n} parçayı stoğa ekle',orderGo_1:'1 parçayı stoğa ekle',orderDone:'{n} parça stoğa eklendi',orderDone_1:'1 parça stoğa eklendi',orderBack:'Başka dosya',skuL:'Mağaza parça no',skuPh:'ör. C25804','r_name':'Parça numarası','r_qty':'Adet','r_price':'Birim fiyat','r_desc':'Açıklama','r_sku':'Mağaza parça no','r_pkg':'Kılıf',
 settings:'Ayarlar',language:'Dil',currency:'Para birimi',theme:'Tema',dark:'Koyu',light:'Açık',data:'Veri',
 backup:'Yedekle (JSON)',restore:'Yedeği geri yükle',csv:'Excel için dışa aktar (CSV)',clearAll:'Tüm parçaları sil',clearQ:'Tüm parçalar silinsin mi? Hemen ardından geri alabilirsin.',cleared:'Tüm parçalar silindi',
 backupDone:'Yedek indirildi',backupNudge:'Son yedek {ago}. Tarayıcı verileri silerse elindeki tek kopya yedek olur.',backupNever:'Bu envanterin hiç yedeği yok. Tarayıcı verileri silerse elindeki tek kopya yedek olur.',lastBackup:'Son yedek: {ago}',importQ:'{n} parça yüklenip mevcut liste değiştirilsin mi?',imported:'Yedek geri yüklendi',badFile:'Bu dosya bir Komponent Depo yedeği değil',
@@ -806,6 +821,7 @@ uploaded:'Foto hinzugefügt. Zum Anpassen ziehen.',lowL:'Warnschwelle',valueL:'W
 link:'Link (Shop oder Datenblatt)',descL:'Notizen',descPh:'Technische Daten, Bezugsquelle, Projekt…',
 cancel:'Abbrechen',save:'Speichern',add:'Teil hinzufügen',nameReq:'Gib dem Teil einen Namen',saved:'Gespeichert',added:'{n} hinzugefügt',auto:'auto',
 exists:'„{n}“ ist schon im Lager ({q} Stk.).',openIt:'Öffnen',duplicated:'Duplikat erstellt',copySuffix:' (Kopie)',
+orderT:'Bestellung importieren',orderIn:'Exportiere deine Bestellung im Shop als CSV (LCSC, DigiKey, Mouser und andere) oder kopiere die Zeilen aus Excel und füge sie hier ein. Die Mengen kommen zu deinem Bestand dazu.',orderFile:'CSV-Datei wählen',orderPaste:'Oder die Zeilen samt Spaltennamen einfügen',orderRead:'Zeilen lesen',orderNone:'Keine Teile gefunden. Die Zeilen brauchen eine Spalte mit Teilenummern und eine mit Mengen.',orderXls:'Das ist eine Excel-Datei. Speichere sie als CSV oder kopiere die Zellen und füge sie hier ein.',orderCols:'Spalten',orderSkip:'(keine)',orderCur:'Preise sind in',orderRate:'1 {a} in {b}',orderNoRate:'Ohne Kurs werden die Preise weggelassen.',orderNew:'Neues Teil',orderPick:'Hinzufügen zu',orderAll:'{n} Zeilen, {a} neu, {b} schon im Lager',orderGo:'{n} Teile einbuchen',orderGo_1:'1 Teil einbuchen',orderDone:'{n} Teile eingebucht',orderDone_1:'1 Teil eingebucht',orderBack:'Andere Datei',skuL:'Shop-Teilenr.',skuPh:'z. B. C25804','r_name':'Teilenummer','r_qty':'Menge','r_price':'Stückpreis','r_desc':'Beschreibung','r_sku':'Shop-Teilenr.','r_pkg':'Gehäuse',
 settings:'Einstellungen',language:'Sprache',currency:'Währung',theme:'Design',dark:'Dunkel',light:'Hell',data:'Daten',
 backup:'Sichern (JSON)',restore:'Backup wiederherstellen',csv:'Für Excel exportieren (CSV)',clearAll:'Alle Teile löschen',clearQ:'Alle Teile löschen? Du kannst es direkt danach rückgängig machen.',cleared:'Alle Teile gelöscht',
 backupDone:'Backup heruntergeladen',backupNudge:'Letzte Sicherung {ago}. Wenn der Browser seine Daten löscht, ist eine Sicherung die einzige Kopie.',backupNever:'Dieses Inventar wurde noch nie gesichert. Wenn der Browser seine Daten löscht, ist eine Sicherung die einzige Kopie.',lastBackup:'Letzte Sicherung: {ago}',importQ:'{n} Teile laden und die aktuelle Liste ersetzen?',imported:'Backup wiederhergestellt',badFile:'Diese Datei ist kein Bauteil-Lager-Backup',
@@ -943,7 +959,7 @@ const isMac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent);
 /* ===================== Kayıt ===================== */
 function migrate(i,n){
   return{id:+i.id||Date.now()+n,name:String(i.name||'?'),cat:CATS[i.cat]?i.cat:(OLDCAT[i.cat]||'oth'),qty:Math.max(0,parseInt(i.qty)||0),low:Math.max(0,parseInt(i.low)||0),
-    loc:i.loc||'',price:parseFloat(i.price)||0,desc:i.desc||'',img:/^https?:.*(logo|\.svg)/i.test(i.img||'')?'':safeImg(i.img),crop:{...DEFCROP,...(i.crop||{})},pkg:i.pkg||'',url:i.url||'',fav:!!i.fav,
+    loc:i.loc||'',price:parseFloat(i.price)||0,desc:i.desc||'',img:/^https?:.*(logo|\.svg)/i.test(i.img||'')?'':safeImg(i.img),crop:{...DEFCROP,...(i.crop||{})},pkg:i.pkg||'',sku:String(i.sku||''),url:i.url||'',fav:!!i.fav,
     noimg:i.noimg?1:0,hist:Array.isArray(i.hist)?i.hist.slice(0,25):[],upd:+i.upd||+i.id||0};
 }
 function migProj(p,n){return{id:+p.id||Date.now()+n,name:String(p.name||t('newProjectName')),note:String(p.note||''),
@@ -1067,7 +1083,7 @@ const curQ=()=>$('q').value.trim().toLowerCase();
 function filtered(){
   const q=curQ(),sf=$('stf').value,so=$('srt').value;
   const f=items.filter(i=>(!catSel||i.cat===catSel)&&(!sf||(sf==='fav'?i.fav:stock(i)===sf))&&
-    (!q||[i.name,cn(i.cat),i.loc,i.desc,i.pkg].some(x=>(x||'').toLowerCase().includes(q))));
+    (!q||[i.name,cn(i.cat),i.loc,i.desc,i.pkg,i.sku].some(x=>(x||'').toLowerCase().includes(q))));
   const v=i=>i.qty*(i.price||0);
   return f.sort((a,b)=>so==='az'?a.name.localeCompare(b.name,LOC[lang]):so==='qa'?a.qty-b.qty:so==='qd'?b.qty-a.qty:so==='val'?v(b)-v(a):so==='upd'?(b.upd||0)-(a.upd||0):b.id-a.id);
 }
@@ -1240,6 +1256,7 @@ function detail(id){
     <div><dt>${t('unitPrice')}</dt><dd>${i.price?money(i.price):'—'}</dd></div>
     <div><dt>${t('stockVal')}</dt><dd id="dval">${i.price?money(i.price*i.qty):'—'}</dd></div>
     <div><dt>${t('lowL')}</dt><dd>${num(i.low||0)}</dd></div>
+    ${i.sku?`<div><dt>${t('skuL')}</dt><dd>${esc(i.sku)}</dd></div>`:''}
    </dl>
    ${valueHTML(i)}
    ${i.desc?`<p class="desc">${esc(i.desc)}</p>`:''}
@@ -1264,14 +1281,14 @@ function buyRow(i,n,sub,k){return `<div class="buy" style="--c:${ci(i.cat)[1]}" 
 function shopList(){
   const l=items.filter(i=>stock(i)!=='ok').sort((a,b)=>a.qty-b.qty),ps=projShort();
   const title=`${ic('cart')}<span>${t('shop')}</span>`;
-  if(!l.length&&!ps.length)return showSheet({kind:'shop',title,body:`<div class="empty">${ILL_VAULT}<h3>${t('noMissing')}</h3><p>${t('noMissingD')}</p></div>`,foot:`<span class="sp"></span><button class="btn" onclick="closeSheet()">${t('close')}</button>`});
+  if(!l.length&&!ps.length)return showSheet({kind:'shop',title,body:`<div class="empty">${ILL_VAULT}<h3>${t('noMissing')}</h3><p>${t('noMissingD')}</p></div>`,foot:`<button class="btn ghost" onclick="openOrder()" title="${t('orderT')}">${ic('download')}<span class="bl">${t('orderT')}</span></button><span class="sp"></span><button class="btn" onclick="closeSheet()">${t('close')}</button>`});
   const tot=l.reduce((s,i)=>s+needBuy(i)*(i.price||0),0)+ps.reduce((s,x)=>s+x.short*(x.it.price||0),0);
   showSheet({kind:'shop',title,
    body:`<p class="muted">${t('shopHint')}</p>
    ${l.length?`<div class="sec">${ic('alert')}${t('lowStockSec')}</div>${l.map(i=>buyRow(i,needBuy(i),`${stLine(i)} · ${t('have',{n:num(i.qty)})}${i.loc?` · <span class="code">${esc(i.loc)}</span>`:''}`)).join('')}`:''}
    ${ps.length?`<div class="sec">${ic('folder')}${t('forProjects')}</div>${ps.map(x=>buyRow(x.it,x.short,`${esc(x.ps.join(', '))} · ${t('have',{n:num(x.it.qty)})}`)).join('')}`:''}
    ${tot?`<div class="total"><span>${t('estTotal')}</span><b>${money(tot)}</b></div>`:''}`,
-   foot:`<span class="sp"></span><button class="btn" onclick="closeSheet()">${t('close')}</button><button class="btn pri" onclick="copyList()">${ic('copy')}${t('copyList')}</button>`});
+   foot:`<button class="btn ghost" onclick="openOrder()" title="${t('orderT')}">${ic('download')}<span class="bl">${t('orderT')}</span></button><span class="sp"></span><button class="btn" onclick="closeSheet()">${t('close')}</button><button class="btn pri" onclick="copyList()">${ic('copy')}${t('copyList')}</button>`});
 }
 function bought(id,n,btn){
   const i=items.find(x=>x.id===id);if(!i)return;applyQty(i,i.qty+n);save();
@@ -1295,7 +1312,7 @@ function openSettings(){
    <div class="grp"><div class="lbl">${ic('tag')}<label for="curSel">${t('currency')}</label></div><select id="curSel" onchange="cur=this.value;ls.set(K_CUR,cur);render();openSettings()">${Object.entries(CURS).map(([c,s])=>`<option value="${c}"${c===cur?' selected':''}>${s} ${c}</option>`).join('')}</select></div>
    <div class="grp"><div class="lbl">${ic('layers')}${t('data')}</div><div class="btns">
     <button class="btn sm" onclick="exportData()">${ic('download')}${t('backup')}</button><button class="btn sm" onclick="$('imp').click()">${ic('upload')}${t('restore')}</button>
-    <button class="btn sm" onclick="exportCSV()">${ic('file')}${t('csv')}</button><button class="btn sm" onclick="loadDemo()">${ic('sparkle')}${t('loadDemo')}</button>
+    <button class="btn sm" onclick="openOrder()">${ic('cart')}${t('orderT')}</button><button class="btn sm" onclick="exportCSV()">${ic('file')}${t('csv')}</button><button class="btn sm" onclick="loadDemo()">${ic('sparkle')}${t('loadDemo')}</button>
     <button class="btn sm danger" onclick="clearAll()">${ic('trash')}${t('clearAll')}</button></div>
     ${backupInfo().at?`<div class="muted" style="margin-top:10px;font-size:12px">${t('lastBackup',{ago:ago(backupInfo().at)})}</div>`:''}
     <div class="muted" id="usage" style="margin-top:14px;font-size:12px">${DB.db?t('usage',{u:fmtBytes(sz)}):t('usage',{u:fmtBytes(sz)+' / ~5 MB'})}<div class="meter"><i style="transform:scaleX(${DB.db?0:Math.min(1,sz/lim).toFixed(3)})"></i></div><div id="persist"></div></div></div>
@@ -1325,8 +1342,8 @@ const today=()=>new Date().toISOString().slice(0,10);
 function exportData(){save();saveProj();ls.set(K_BACKUP,JSON.stringify({at:Date.now(),changes:0}));_changes=0;download(`komponent-depo-${today()}.json`,JSON.stringify({app:'komponent-depo',version:2,exported:new Date().toISOString(),items,projects},null,2),'application/json');toast(t('backupDone'))}
 function exportCSV(){
   const sep=lang==='en'?',':';',q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
-  const head=[t('f_name'),t('category'),t('qty'),t('lowL'),t('location'),t('package'),t('unitPrice'),t('stockVal'),t('descL'),'Link'];
-  const rows=items.map(i=>[i.name,cn(i.cat),i.qty,i.low,i.loc,i.pkg,i.price||'',i.price?+(i.price*i.qty).toFixed(2):'',i.desc,i.url]);
+  const head=[t('f_name'),t('category'),t('qty'),t('lowL'),t('location'),t('package'),t('unitPrice'),t('stockVal'),t('descL'),'Link',t('skuL')];
+  const rows=items.map(i=>[i.name,cn(i.cat),i.qty,i.low,i.loc,i.pkg,i.price||'',i.price?+(i.price*i.qty).toFixed(2):'',i.desc,i.url,i.sku]);
   download(`komponent-depo-${today()}.csv`,'﻿'+[head,...rows].map(r=>r.map(q).join(sep)).join('\r\n'),'text/csv');
 }
 function importData(inp){
@@ -1337,11 +1354,132 @@ function importData(inp){
 }
 function clearAll(){if(!confirm(t('clearQ')))return;const bak=items;items=[];save();render();closeSheet();toast(t('cleared'),t('undo'),()=>{items=bak;save();render(true);toast(t('restored'))})}
 
+/* ===================== Siparişten parça ekleme (CSV) =====================
+   Written against real exports. DigiKey: "Index,DigiKey Part #,Manufacturer Part Number,…" and a Subtotal row.
+   LCSC: "LCSC Part Number,Manufacture Part Number,…,Order Qty.,…,Unit Price($)". Mouser: a few title rows, then
+   "Mouser No,Mfr. No,…,Order Qty.,Price (GBP)". Other files work when the column names are recognisable. */
+const O_ROLES={
+  name:[/manufactur\w*\s*(part|p\/?n)/i,/^(mfr|mfg)\.?\s*(#|no|part|p\/?n)/i,/^mpn/i,/hersteller.*(nr|nummer)/i,/üretici.*(kod|parça|no)/i,/^(part|item|product|component|bauteil|teile?|artikel|parça|ürün|malzeme)\s*(name|adı|bezeichnung|no|nr|number|nummer)?\.?$/i,/^(name|adı?|value)$/i],
+  qty:[/^(order(ed)?|requested)?\s*(qty|quantity)\b(?!.*avail)/i,/^(sipariş\s*)?(adet|miktar)/i,/^(menge|anzahl|stückzahl)/i],
+  price:[/unit\s*price|birim\s*fiyat|stückpreis|einzelpreis/i,/^(price|fiyat|preis)/i],
+  desc:[/descr|açıklama|beschreibung/i,/^(notes|notlar|notizen)$/i],
+  sku:[/(lcsc|digi-?key|mouser|supplier|farnell|tme|jlcpcb)\s*(part|p\/?n|no|#|code|symbol)/i,/^(sku|order code|stok kodu|bestellnummer)$/i],
+  pkg:[/^(package|footprint|kılıf|gehäuse|paket)/i],loc:[/^(location|konum|lagerort)/i],url:[/^(product\s*)?(link|url)$/i]
+};
+let O=null;
+function csvRows(text,sep){
+  const out=[];let row=[],c='',q=false;
+  for(let i=0;i<text.length;i++){const ch=text[i];
+    if(q){if(ch==='"'){if(text[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+    else if(ch==='"'&&!c.trim()){q=true;c=''}
+    else if(ch===sep){row.push(c.trim());c=''}
+    else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&text[i+1]==='\n')i++;row.push(c.trim());c='';if(row.some(x=>x))out.push(row);row=[]}
+    else c+=ch}
+  row.push(c.trim());if(row.some(x=>x))out.push(row);return out;
+}
+function orderCols(head){
+  const own={name:'f_name',qty:'qty',price:'unitPrice',desc:'descL',pkg:'package',loc:'location',sku:'skuL'},col={},used=new Set();
+  for(const r of['sku','name','qty','price','desc','pkg','loc','url']){
+    const tests=[...(own[r]?[h=>Object.values(I18N).some(L=>L[own[r]].toLowerCase()===h.toLowerCase())]:[]),...O_ROLES[r].map(re=>h=>re.test(h))];
+    col[r]=-1;for(const f of tests){const k=head.findIndex((h,i)=>h&&!used.has(i)&&f(h));if(k>=0){col[r]=k;used.add(k);break}}
+  }
+  return col;
+}
+/* Separator and header row: whichever reading recognises the most columns. */
+function readOrder(text){
+  text=text.replace(/^\uFEFF/,'').replace(/^sep=.\r?\n/i,'');let best=null;
+  for(const sep of[',',';','\t']){const rows=csvRows(text,sep);
+    rows.slice(0,20).forEach((h,k)=>{const col=orderCols(h),n=Object.values(col).filter(x=>x>=0).length;
+      if(col.qty>=0&&(col.name>=0||col.sku>=0)&&(!best||n>best.n))best={n,sep,head:h,rows:rows.slice(k+1),col}})}
+  return best;
+}
+/* "1,234.50", "1.234,50", "$0.0107", "0,35 €". A lone separator before exactly three digits is a thousands mark
+   in a quantity, and in a price only when it is a comma in a comma-separated file. */
+function readNum(s,whole,sep){
+  s=String(s??'').replace(/[^\d.,-]/g,'');if(!/\d/.test(s))return NaN;
+  const c=s.lastIndexOf(','),d=s.lastIndexOf('.');let dec='';
+  if(c>=0&&d>=0)dec=c>d?',':'.';
+  else if(c>=0||d>=0){const m=c>=0?',':'.',groups=/^-?[1-9]\d{0,2}([.,]\d{3})+$/.test(s);dec=groups&&(whole||(m===','&&sep===',')||s.split(m).length>2)?'':m}
+  s=[...s].filter(x=>x===dec||!/[.,]/.test(x)).join('').replace(dec||'.','.');return parseFloat(s);
+}
+function orderCur(head,rows,col){
+  const s=(head[col.price]||'')+' '+rows.slice(0,5).map(r=>r[col.price]||'').join(' ');
+  return /€|\bEUR\b/i.test(s)?'EUR':/£|\bGBP\b/i.test(s)?'GBP':/₺|\bTRY\b|\bTL\b/i.test(s)?'TRY':/\$|\bUSD\b/i.test(s)?'USD':/lcsc/i.test(head.join())?'USD':cur;
+}
+const findPart=(sku,name)=>(sku&&items.find(i=>i.sku&&i.sku.toLowerCase()===sku.toLowerCase()))||(name&&flat(name)&&items.find(i=>flat(i.name)===flat(name)))||null;
+function orderLines(){
+  const{rows,col,sep}=O,get=(r,k)=>col[k]>=0?r[col[k]]||'':'',map=new Map();
+  for(const r of rows){
+    const sku=get(r,'sku'),name=get(r,'name')||sku,qty=Math.round(readNum(get(r,'qty'),true,sep)),p=readNum(get(r,'price'),false,sep);
+    if(!name||!(qty>0)||qty>1e7)continue;
+    const key=(sku||name).toLowerCase(),was=map.get(key);if(was){was.qty+=qty;continue}
+    const desc=get(r,'desc').replace(/\s+/g,' '),link=safeUrl(get(r,'url')),pkg=get(r,'pkg'),to=findPart(sku,name);
+    map.set(key,{on:true,to:to?to.id:0,name:name.slice(0,120),sku:sku.slice(0,60),qty,price:p>0?p:0,desc:desc.slice(0,300),pkg:pkg==='-'?'':pkg.slice(0,60),loc:get(r,'loc'),
+      url:link&&!/\.(jpe?g|png|webp)$/i.test(link)?link:/^C\d+$/.test(sku)?'https://www.lcsc.com/search?q='+sku:'',cat:guess(name)||guess(desc)||'oth'});
+  }
+  O.lines=[...map.values()];
+}
+function openOrder(err){
+  O=null;
+  showSheet({kind:'order',wide:true,title:`${ic('download')}<span>${t('orderT')}</span>`,
+   body:`<p class="muted">${t('orderIn')}</p><div class="hint" id="oErr" role="alert">${err?ic('alert')+esc(err):''}</div>
+   <button class="btn" style="margin:14px 0 18px" onclick="$('ordF').click()">${ic('file')}${t('orderFile')}</button>
+   <div class="f"><label for="oTxt">${t('orderPaste')}</label><textarea id="oTxt" rows="7" class="mono" spellcheck="false" placeholder="Manufacturer Part Number&#9;Quantity&#9;Unit Price"></textarea></div>`,
+   foot:`<span class="sp"></span><button class="btn" onclick="closeSheet()">${t('cancel')}</button><button class="btn pri" onclick="loadOrder($('oTxt').value)">${t('orderRead')}</button>`});
+}
+async function orderFile(inp){
+  const f=inp.files[0];inp.value='';if(!f)return;
+  const b=new Uint8Array(await f.arrayBuffer());let s;
+  if((b[0]===0x50&&b[1]===0x4B)||(b[0]===0xD0&&b[1]===0xCF))return openOrder(t('orderXls'));
+  if(b[0]===0xFF&&b[1]===0xFE)s=new TextDecoder('utf-16le').decode(b);
+  else try{s=new TextDecoder('utf-8',{fatal:true}).decode(b)}catch(e){s=new TextDecoder('windows-1254').decode(b)}
+  loadOrder(s);
+}
+function loadOrder(text){
+  const r=readOrder(text||'');if(!r){const e=$('oErr');if(e)e.innerHTML=ic('alert')+esc(t('orderNone'));else openOrder(t('orderNone'));return}
+  O={...r,cur:orderCur(r.head,r.rows,r.col),rate:'',lines:[]};orderLines();
+  if(!O.lines.length)return openOrder(t('orderNone'));
+  renderOrder();
+}
+const orderOk=()=>O.lines.filter(l=>l.on);
+function renderOrder(){
+  const has=O.lines.filter(l=>l.to).length,n=orderOk().length;
+  const sel=r=>`<div class="f"><label for="oc_${r}">${t('r_'+r)}</label><select id="oc_${r}" onchange="O.col.${r}=+this.value;orderLines();renderOrder()"><option value="-1">${t('orderSkip')}</option>${O.head.map((h,k)=>h?`<option value="${k}"${O.col[r]===k?' selected':''}>${esc(h)}</option>`:'').join('')}</select></div>`;
+  const y=$('shBody')&&SH.kind==='order'?$('shBody').scrollTop:0,open=document.querySelector('.ocols')?.open;
+  showSheet({kind:'order',wide:true,title:`${ic('download')}<span>${t('orderT')}</span>`,
+   body:`<details class="ocols"${open?' open':''}><summary>${t('orderCols')}</summary><div class="row">${['name','qty','price','desc','sku','pkg'].map(sel).join('')}</div></details>
+   ${O.col.price>=0?`<div class="row ocur"><div class="f"><label for="oCur">${t('orderCur')}</label><select id="oCur" onchange="O.cur=this.value;renderOrder()">${Object.keys(CURS).map(c=>`<option${c===O.cur?' selected':''}>${c}</option>`).join('')}</select></div>
+    ${O.cur!==cur?`<div class="f"><label for="oRate">${t('orderRate',{a:O.cur,b:cur})}</label><input id="oRate" inputmode="decimal" value="${esc(O.rate)}" oninput="O.rate=this.value" aria-describedby="oRateH"><div class="hint" id="oRateH">${t('orderNoRate')}</div></div>`:''}</div>`:''}
+   <p class="muted" id="oSum">${t('orderAll',{n:num(O.lines.length),a:num(O.lines.length-has),b:num(has)})}</p>
+   <div class="olist">${O.lines.map((l,k)=>{const it=items.find(i=>i.id===l.to);return `<div class="oline${l.on?'':' off'}" style="--c:${ci(it?it.cat:l.cat)[1]}"><input type="checkbox" aria-label="${esc(l.name)}"${l.on?' checked':''} onchange="orderTick(${k},this)">
+     <div class="bn"><b>${esc(l.name)}</b><small title="${esc(l.desc)}">${esc(l.desc||l.sku)}</small></div><div class="bq">+${num(l.qty)}${it?`<small>${num(it.qty)} → ${num(it.qty+l.qty)}</small>`:''}</div>
+     <select aria-label="${t('orderPick')}: ${esc(l.name)}" onpointerdown="orderFill(this)" onfocus="orderFill(this)" onchange="O.lines[${k}].to=+this.value;renderOrder()">${it?`<option value="${it.id}" selected>${esc(it.name)}</option><option value="0">${t('orderNew')}</option>`:`<option value="0">${t('orderNew')}</option>`}</select></div>`}).join('')}</div>`,
+   foot:`<button class="btn ghost" onclick="openOrder()" title="${t('orderBack')}">${ic('file')}<span class="bl">${t('orderBack')}</span></button><span class="sp"></span><button class="btn" onclick="closeSheet()">${t('cancel')}</button><button class="btn pri" id="oGo" onclick="applyOrder()"${n?'':' disabled'}>${ic('plus')}<span>${t('orderGo',{n:num(n)},n)}</span></button>`});
+  $('shBody').scrollTop=y;
+}
+function orderTick(k,el){O.lines[k].on=el.checked;el.closest('.oline').classList.toggle('off',!el.checked);const n=orderOk().length;$('oGo').disabled=!n;$('oGo').lastElementChild.textContent=t('orderGo',{n:num(n)},n)}
+/* The list of every part is added to a row only when its menu is about to open. */
+function orderFill(s){
+  if(s.dataset.full)return;s.dataset.full=1;const have=new Set([...s.options].map(o=>o.value));
+  items.filter(i=>!have.has(String(i.id))).sort((a,b)=>a.name.localeCompare(b.name,LOC[lang])).forEach(i=>s.add(new Option(i.name,i.id)));
+}
+function applyOrder(){
+  const rate=O.cur===cur?1:readNum(O.rate,false,';'),now=Date.now(),bak=JSON.stringify(items),todo=orderOk();let id=Math.max(now,...items.map(i=>i.id+1));
+  for(const l of todo){
+    const price=l.price&&rate>0?+(l.price*rate).toFixed(5):0,it=items.find(i=>i.id===l.to);
+    if(it){applyQty(it,it.qty+l.qty);if(price)it.price=price;for(const f of['sku','url','pkg','loc','desc'])if(!it[f]&&l[f])it[f]=l[f]}
+    else items.push(migrate({id:id++,name:l.name,cat:l.cat,qty:l.qty,low:0,price,desc:l.desc,pkg:l.pkg,loc:l.loc,sku:l.sku,url:l.url,upd:now,hist:[{t:now,d:l.qty,q:l.qty}]},0));
+  }
+  O=null;if(!save())return;askPersist();closeSheet();setTab('parts');render(true);
+  toast(t('orderDone',{n:num(todo.length)},todo.length),t('undo'),()=>{items=JSON.parse(bak);save();render(true);toast(t('restored'))});
+  autoFill();
+}
+
 /* ===================== Form + fotoğraf düzenleyici ===================== */
 let F={},tm;
 function openForm(id,pre){
   const it=id?items.find(x=>x.id===id):null;
-  const d=it||{name:pre||'',cat:guess(pre||'')||'mod',qty:1,low:2,loc:'',price:'',desc:'',img:'',pkg:'',url:'',crop:DEFCROP};
+  const d=it||{name:pre||'',cat:guess(pre||'')||'mod',qty:1,low:2,loc:'',price:'',desc:'',img:'',pkg:'',sku:'',url:'',crop:DEFCROP};
   F={id:it?it.id:null,img:safeImg(d.img),crop:{...DEFCROP,...d.crop},autoImg:'',catTouched:!!it,noAuto:false,cleared:false};
   showSheet({kind:'form',id:F.id||0,wide:true,title:`${ic(it?'edit':'plus')}<span>${it?t('editTitle'):t('newPart')}</span>`,
   body:`<div class="f"><label for="f_name">${t('f_name')}</label><input id="f_name" value="${esc(d.name)}" placeholder="${t('f_namePh')}" oninput="onName()" autocomplete="off" required enterkeyhint="done"><div class="hint" id="dupe"></div></div>
@@ -1365,6 +1503,7 @@ function openForm(id,pre){
   <div class="row"><div class="f"><label for="f_loc">${t('location')}</label><input id="f_loc" value="${esc(d.loc)}" placeholder="${t('locPh')}" list="locList"><datalist id="locList">${[...new Set(items.map(i=>i.loc).filter(Boolean))].map(l=>`<option value="${esc(l)}">`).join('')}</datalist></div>
    <div class="f"><label for="f_pkg">${t('package')}</label><input id="f_pkg" value="${esc(d.pkg)}" placeholder="${t('pkgPh')}"></div></div>
   <div class="row"><div class="f" style="max-width:170px"><label for="f_price">${t('priceL',{c:CURS[cur]})}</label><input id="f_price" type="number" min="0" step="0.01" inputmode="decimal" value="${d.price||''}"></div>
+   <div class="f" style="max-width:170px"><label for="f_sku">${t('skuL')}</label><input id="f_sku" value="${esc(d.sku)}" placeholder="${t('skuPh')}" autocomplete="off"></div>
    <div class="f"><label for="f_url">${t('link')}</label><input id="f_url" type="url" value="${esc(d.url)}" placeholder="https://…"></div></div>
   <div class="f"><label for="f_desc">${t('descL')}</label><textarea id="f_desc" placeholder="${t('descPh')}">${esc(d.desc)}</textarea></div>`,
   foot:`<span class="sp"></span><button class="btn" onclick="closeSheet()">${t('cancel')}</button><button class="btn pri" onclick="saveForm()">${ic(it?'check':'plus')}${it?t('save'):t('add')}</button>`});
@@ -1469,7 +1608,7 @@ function readImg(f){
 function saveForm(){
   const name=$('f_name').value.trim();if(!name){toast(t('nameReq'));$('f_name').focus();$('f_name').setAttribute('aria-invalid','true');return}
   const o={name,cat:$('f_cat').value,qty:Math.max(0,parseInt($('f_qty').value)||0),low:Math.max(0,parseInt($('f_low').value)||0),loc:$('f_loc').value.trim(),
-    pkg:$('f_pkg').value.trim(),price:parseFloat($('f_price').value)||0,url:$('f_url').value.trim(),desc:$('f_desc').value.trim(),img:F.img,crop:{...F.crop}};
+    pkg:$('f_pkg').value.trim(),sku:$('f_sku').value.trim(),price:parseFloat($('f_price').value)||0,url:$('f_url').value.trim(),desc:$('f_desc').value.trim(),img:F.img,crop:{...F.crop}};
   const id=F.id;
   if(id){
     const it=items.find(x=>x.id===id);if(!it)return;
@@ -1781,6 +1920,7 @@ function palCommands(){
     {ic:'plus',l:t('newPart'),k:'N',run:()=>openForm()},
     {ic:'folder',l:t('newProject'),run:newProject},
     {ic:'cart',l:t('shop'),run:shopList},
+    {ic:'download',l:t('orderT'),run:()=>openOrder()},
     {ic:'grid',l:t('goParts'),run:()=>setTab('parts')},
     {ic:'folder',l:t('goProjects'),run:()=>setTab('projects')},
     {ic:'alert',l:t('filterLow'),run:setF('low')},
