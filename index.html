@@ -192,7 +192,7 @@ mark{background:rgba(242,169,59,.28);color:inherit;border-radius:3px;padding:0 1
 .nm{font-size:14.5px;font-weight:600;letter-spacing:-.01em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--tx2);min-height:18px}
 .cat{display:inline-flex;align-items:center;gap:6px}
-.code{font:600 10.5px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:3px 5px;border:1px solid var(--line2);border-radius:4px;color:var(--tx2);background:var(--s2);white-space:nowrap}
+.code{font:600 10.5px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:3px 5px;border:1px solid var(--line2);border-radius:4px;color:var(--tx2);background:var(--s2);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .sti{display:none;align-items:center;gap:6px}
 .ds{font-size:12.5px;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lvl{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;height:4px;margin-top:3px}
@@ -400,6 +400,13 @@ mark{background:rgba(242,169,59,.28);color:inherit;border-radius:3px;padding:0 1
 .buy .bn b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .buy .bn small{font-size:12px;color:var(--tx3);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .buy .bq{text-align:right;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lrow{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line);padding-left:calc(var(--l)*22px)}
+.lgo{flex:1;min-width:0;display:flex;align-items:center;gap:9px;padding:11px 0;text-align:left;background:none;border:0;color:inherit;font:inherit;cursor:pointer}
+.lgo .i{color:var(--tx3);flex:none}
+.lgo b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lgo small{margin-left:auto;padding-left:8px;white-space:nowrap;color:var(--tx3);font-size:12px;font-variant-numeric:tabular-nums}
+@media (hover:hover){.lgo:hover b{color:var(--acc-tx)}}
+.chip.loc .i{width:14px;height:14px}
 .cam{position:relative;border-radius:var(--r,12px);overflow:hidden;background:#000;aspect-ratio:4/3;margin-bottom:12px}
 .cam[hidden]{display:none}
 .cam video{width:100%;height:100%;object-fit:cover;display:block}
@@ -538,6 +545,7 @@ button,a,.chip,.tab,.seg button{-webkit-touch-callout:none}
   .q .qn{width:38px}
   .grid.list .lvl,.grid.list .price{display:none}
   .toolbar .search{flex-basis:100%}
+  #selBtn span{display:none}
   .sheet,.sheet.wide{top:auto;left:0;width:100%;height:calc(100dvh - 40px);border-left:0;border-top:1px solid var(--line2);border-radius:16px 16px 0 0;transform:translateY(100%)}
   .sheet.open{transform:none}
   .sh-head{padding-top:14px;position:relative}
@@ -661,8 +669,9 @@ button,a,.chip,.tab,.seg button{-webkit-touch-callout:none}
       <select id="stf" onchange="grid(true);stats()" data-it="status"></select>
       <select id="srt" onchange="grid(true)" data-it="sortBy"></select>
       <div class="seg" role="group" data-it="view"><button data-v="grid" onclick="setView('grid')" data-it="gridView"><svg class="i"><use href="#i-grid"/></svg></button><button data-v="list" onclick="setView('list')" data-it="listView"><svg class="i"><use href="#i-list"/></svg></button></div>
+      <button class="btn" id="locBtn" onclick="openLocs()"><svg class="i"><use href="#i-pin"/></svg><span data-i="locs"></span></button>
       <button class="btn" id="scanBtn" onclick="openScan()"><svg class="i"><use href="#i-qr"/></svg><span data-i="scan"></span></button>
-      <button class="btn" id="selBtn" onclick="toggleSelect()" aria-pressed="false"><svg class="i"><use href="#i-select"/></svg><span data-i="select"></span></button>
+      <button class="btn" id="selBtn" data-it="select" onclick="toggleSelect()" aria-pressed="false"><svg class="i"><use href="#i-select"/></svg><span data-i="select"></span></button>
     </div>
     <div class="rcount" id="rcount" aria-live="polite"></div>
     <div class="grid" id="grid"></div>
@@ -729,12 +738,13 @@ noNet:'You are offline. Photo search comes back when you reconnect; you can stil
 photoFail:'Couldn’t load this photo',nPhotos:'{n} photos found. Pick the one that matches.',upload:'Upload',urlPh:'or paste an image URL: https://…',webSearch:'Search Google Images',
 dragHint:'Drag to center · scroll or slider to zoom · double-click to reset · Ctrl+V to paste',
 fitCover:'Fill',fitContain:'Fit',bgw:'White backdrop',bgd:'Dark backdrop',bgn:'Tinted backdrop',reset:'Center',rotate:'Rotate 90°',removePhoto:'Remove photo',dropHere:'Drop the photo here',
-uploaded:'Photo added. Drag to adjust it.',lowL:'Alert at',valueL:'Value',bandsL:'Colour bands',capCodeL:'Code',col_black:'black',col_brown:'brown',col_red:'red',col_orange:'orange',col_yellow:'yellow',col_green:'green',col_blue:'blue',col_violet:'violet',col_grey:'grey',col_white:'white',col_gold:'gold',col_silver:'silver',locPh:'e.g. Drawer A',priceL:'Unit price ({c})',pkgPh:'e.g. DIP-8, SMD 0805',
+uploaded:'Photo added. Drag to adjust it.',lowL:'Alert at',valueL:'Value',bandsL:'Colour bands',capCodeL:'Code',col_black:'black',col_brown:'brown',col_red:'red',col_orange:'orange',col_yellow:'yellow',col_green:'green',col_blue:'blue',col_violet:'violet',col_grey:'grey',col_white:'white',col_gold:'gold',col_silver:'silver',locPh:'e.g. Cabinet A / Drawer 3',priceL:'Unit price ({c})',pkgPh:'e.g. DIP-8, SMD 0805',
 link:'Link (shop or datasheet)',descL:'Notes',descPh:'Specs, where you bought it, which project…',
 cancel:'Cancel',save:'Save',add:'Add part',nameReq:'Give the part a name',saved:'Saved',added:'{n} added',auto:'auto',
 exists:'“{n}” is already in your vault ({q} pcs).',openIt:'Open it',duplicated:'Duplicate created',copySuffix:' (copy)',
 orderT:'Import an order',orderIn:'Export your order as CSV from the shop (LCSC, DigiKey, Mouser and others), or copy the rows from Excel and paste them here. Quantities are added to your stock.',orderFile:'Choose a CSV file',orderPaste:'Or paste the rows, column names included',orderRead:'Read the rows',orderNone:'No parts found. The rows need a column with part numbers and one with quantities.',orderXls:'This is an Excel file. Save it as CSV, or copy the cells and paste them here.',orderCols:'Columns',orderSkip:'(none)',orderCur:'Prices are in',orderRate:'1 {a} in {b}',orderNoRate:'Without a rate, prices are left out.',orderNew:'New part',orderPick:'Add to',orderAll:'{n} rows, {a} new, {b} already in your vault',orderGo:'Add {n} parts to stock',orderGo_1:'Add 1 part to stock',orderDone:'{n} parts added to stock',orderDone_1:'1 part added to stock',orderBack:'Other file',skuL:'Shop part no.',skuPh:'e.g. C25804','r_name':'Part number','r_qty':'Quantity','r_price':'Unit price','r_desc':'Description','r_sku':'Shop part no.','r_pkg':'Package',
 scan:'Scan',scanT:'Scan a code',scanHint:'Point the camera at a label printed here, or at the square code on an LCSC, DigiKey or Mouser bag.',scanNo:'This browser can’t read codes with the camera. Your phone’s own camera app opens the labels you print here; the text of a bag code can go in the box below.',scanCam:'The camera didn’t open. Check that this page may use it.',scanBox:'Or enter the code or part number',scanGo:'Find',scanUnknown:'No part matches “{q}”.',scanHave:'In stock',scanAdd:'Add to stock',scanQty:'Pieces to add',scanNext:'Scan another',
+locs:'Locations',locsHint:'Write “ / ” between levels to nest them: Cabinet A / Drawer 3.',locNone:'No location',locKinds:'{n} types, {m} pcs',locKinds_1:'1 type, {m} pcs',locLabels:'Labels for all',locRename:'Rename',locNew:'New name for “{n}”. Parts inside move along.',locMoved:'“{n}” renamed',locClear:'Show all locations',locEmpty:'No locations yet. Give a part a location and it appears here.',locLabelsHint:'{n} location labels for A4 sheets (3 × 7, 63.5 × 38.1 mm). Scanning one shows what is inside.',locLabelsHint_1:'1 location label for A4 sheets (3 × 7, 63.5 × 38.1 mm). Scanning it shows what is inside.',
 settings:'Settings',language:'Language',currency:'Currency',theme:'Theme',dark:'Dark',light:'Light',data:'Data',
 backup:'Back up (JSON)',restore:'Restore backup',csv:'Export for Excel (CSV)',clearAll:'Delete all parts',clearQ:'Delete every part? You can undo right after.',cleared:'All parts deleted',
 backupDone:'Backup downloaded',backupNudge:'Last backup {ago}. If the browser clears its data, a backup is the only copy.',backupNever:'This inventory has never been backed up. If the browser clears its data, a backup is the only copy.',lastBackup:'Last backup: {ago}',importQ:'Load {n} parts and replace the current list?',imported:'Backup restored',badFile:'That file isn’t a Komponent Depo backup',
@@ -777,12 +787,13 @@ noNet:'İnternet bağlantısı yok. Fotoğraf araması bağlanınca geri gelir; 
 photoFail:'Bu fotoğraf yüklenemedi',nPhotos:'{n} fotoğraf bulundu. Parçaya uyanı seç.',upload:'Yükle',urlPh:'veya fotoğraf adresi yapıştır: https://…',webSearch:'Google Görseller’de ara',
 dragHint:'Sürükleyerek ortala · tekerlek veya kaydırıcıyla yakınlaştır · çift tık sıfırlar · Ctrl+V ile yapıştır',
 fitCover:'Doldur',fitContain:'Sığdır',bgw:'Beyaz zemin',bgd:'Koyu zemin',bgn:'Renkli zemin',reset:'Ortala',rotate:'90° döndür',removePhoto:'Fotoğrafı kaldır',dropHere:'Fotoğrafı buraya bırak',
-uploaded:'Fotoğraf eklendi. Sürükleyerek ayarlayabilirsin.',lowL:'Uyarı eşiği',valueL:'Değer',bandsL:'Renk bantları',capCodeL:'Kod',col_black:'siyah',col_brown:'kahverengi',col_red:'kırmızı',col_orange:'turuncu',col_yellow:'sarı',col_green:'yeşil',col_blue:'mavi',col_violet:'mor',col_grey:'gri',col_white:'beyaz',col_gold:'altın',col_silver:'gümüş',locPh:'örn. Çekmece A',priceL:'Birim fiyat ({c})',pkgPh:'örn. DIP-8, SMD 0805',
+uploaded:'Fotoğraf eklendi. Sürükleyerek ayarlayabilirsin.',lowL:'Uyarı eşiği',valueL:'Değer',bandsL:'Renk bantları',capCodeL:'Kod',col_black:'siyah',col_brown:'kahverengi',col_red:'kırmızı',col_orange:'turuncu',col_yellow:'sarı',col_green:'yeşil',col_blue:'mavi',col_violet:'mor',col_grey:'gri',col_white:'beyaz',col_gold:'altın',col_silver:'gümüş',locPh:'örn. Dolap A / Çekmece 3',priceL:'Birim fiyat ({c})',pkgPh:'örn. DIP-8, SMD 0805',
 link:'Bağlantı (satıcı veya datasheet)',descL:'Notlar',descPh:'Teknik özellikler, nereden aldın, hangi projede…',
 cancel:'Vazgeç',save:'Kaydet',add:'Parçayı ekle',nameReq:'Parçaya bir ad ver',saved:'Kaydedildi',added:'{n} eklendi',auto:'otomatik',
 exists:'“{n}” zaten depoda ({q} adet).',openIt:'Onu aç',duplicated:'Kopya oluşturuldu',copySuffix:' (kopya)',
 orderT:'Siparişten parça ekle',orderIn:'Mağazadan siparişini CSV olarak indir (LCSC, DigiKey, Mouser ve diğerleri) ya da Excel’den satırları kopyalayıp buraya yapıştır. Adetler stoğuna eklenir.',orderFile:'CSV dosyası seç',orderPaste:'Ya da satırları sütun adlarıyla birlikte yapıştır',orderRead:'Satırları oku',orderNone:'Parça bulunamadı. Satırlarda parça numarası ve adet sütunu olmalı.',orderXls:'Bu bir Excel dosyası. CSV olarak kaydet ya da hücreleri kopyalayıp buraya yapıştır.',orderCols:'Sütunlar',orderSkip:'(yok)',orderCur:'Fiyatların para birimi',orderRate:'1 {a} kaç {b}',orderNoRate:'Kur yazmazsan fiyatlar alınmaz.',orderNew:'Yeni parça',orderPick:'Nereye eklensin',orderAll:'{n} satır, {a} yeni, {b} zaten depoda',orderGo:'{n} parçayı stoğa ekle',orderGo_1:'1 parçayı stoğa ekle',orderDone:'{n} parça stoğa eklendi',orderDone_1:'1 parça stoğa eklendi',orderBack:'Başka dosya',skuL:'Mağaza parça no',skuPh:'ör. C25804','r_name':'Parça numarası','r_qty':'Adet','r_price':'Birim fiyat','r_desc':'Açıklama','r_sku':'Mağaza parça no','r_pkg':'Kılıf',
 scan:'Okut',scanT:'Kod okut',scanHint:'Kamerayı buradan yazdırdığın bir etikete ya da LCSC, DigiKey veya Mouser torbasındaki kare koda tut.',scanNo:'Bu tarayıcı kamerayla kod okuyamıyor. Buradan yazdırdığın etiketleri telefonunun kendi kamera uygulaması açar; torba kodunun metnini aşağıdaki kutuya yazabilirsin.',scanCam:'Kamera açılmadı. Bu sayfanın kamera iznini kontrol et.',scanBox:'Ya da kodu veya parça numarasını yaz',scanGo:'Bul',scanUnknown:'“{q}” ile eşleşen parça yok.',scanHave:'Stokta',scanAdd:'Stoğa ekle',scanQty:'Eklenecek adet',scanNext:'Başka kod okut',
+locs:'Konumlar',locsHint:'İç içe koymak için araya “ / ” yaz: Dolap A / Çekmece 3.',locNone:'Konumu yok',locKinds:'{n} çeşit, {m} adet',locKinds_1:'1 çeşit, {m} adet',locLabels:'Hepsine etiket',locRename:'Yeniden adlandır',locNew:'“{n}” için yeni ad. İçindeki parçalar da taşınır.',locMoved:'“{n}” yeniden adlandırıldı',locClear:'Tüm konumları göster',locEmpty:'Henüz konum yok. Bir parçaya konum yazınca burada görünür.',locLabelsHint:'A4 etiket sayfası için {n} konum etiketi (3 × 7, 63,5 × 38,1 mm). Okutunca içindekiler açılır.',locLabelsHint_1:'A4 etiket sayfası için 1 konum etiketi (3 × 7, 63,5 × 38,1 mm). Okutunca içindekiler açılır.',
 settings:'Ayarlar',language:'Dil',currency:'Para birimi',theme:'Tema',dark:'Koyu',light:'Açık',data:'Veri',
 backup:'Yedekle (JSON)',restore:'Yedeği geri yükle',csv:'Excel için dışa aktar (CSV)',clearAll:'Tüm parçaları sil',clearQ:'Tüm parçalar silinsin mi? Hemen ardından geri alabilirsin.',cleared:'Tüm parçalar silindi',
 backupDone:'Yedek indirildi',backupNudge:'Son yedek {ago}. Tarayıcı verileri silerse elindeki tek kopya yedek olur.',backupNever:'Bu envanterin hiç yedeği yok. Tarayıcı verileri silerse elindeki tek kopya yedek olur.',lastBackup:'Son yedek: {ago}',importQ:'{n} parça yüklenip mevcut liste değiştirilsin mi?',imported:'Yedek geri yüklendi',badFile:'Bu dosya bir Komponent Depo yedeği değil',
@@ -825,12 +836,13 @@ noNet:'Du bist offline. Die Fotosuche funktioniert wieder, sobald du verbunden b
 photoFail:'Dieses Foto konnte nicht geladen werden',nPhotos:'{n} Fotos gefunden. Wähle das passende.',upload:'Hochladen',urlPh:'oder Bild-URL einfügen: https://…',webSearch:'In Google Bilder suchen',
 dragHint:'Ziehen zum Zentrieren · Mausrad oder Regler zum Zoomen · Doppelklick setzt zurück · Strg+V zum Einfügen',
 fitCover:'Füllen',fitContain:'Einpassen',bgw:'Weißer Hintergrund',bgd:'Dunkler Hintergrund',bgn:'Getönter Hintergrund',reset:'Zentrieren',rotate:'90° drehen',removePhoto:'Foto entfernen',dropHere:'Foto hier ablegen',
-uploaded:'Foto hinzugefügt. Zum Anpassen ziehen.',lowL:'Warnschwelle',valueL:'Wert',bandsL:'Farbringe',capCodeL:'Code',col_black:'schwarz',col_brown:'braun',col_red:'rot',col_orange:'orange',col_yellow:'gelb',col_green:'grün',col_blue:'blau',col_violet:'violett',col_grey:'grau',col_white:'weiß',col_gold:'gold',col_silver:'silber',locPh:'z. B. Schublade A',priceL:'Stückpreis ({c})',pkgPh:'z. B. DIP-8, SMD 0805',
+uploaded:'Foto hinzugefügt. Zum Anpassen ziehen.',lowL:'Warnschwelle',valueL:'Wert',bandsL:'Farbringe',capCodeL:'Code',col_black:'schwarz',col_brown:'braun',col_red:'rot',col_orange:'orange',col_yellow:'gelb',col_green:'grün',col_blue:'blau',col_violet:'violett',col_grey:'grau',col_white:'weiß',col_gold:'gold',col_silver:'silber',locPh:'z. B. Schrank A / Schublade 3',priceL:'Stückpreis ({c})',pkgPh:'z. B. DIP-8, SMD 0805',
 link:'Link (Shop oder Datenblatt)',descL:'Notizen',descPh:'Technische Daten, Bezugsquelle, Projekt…',
 cancel:'Abbrechen',save:'Speichern',add:'Teil hinzufügen',nameReq:'Gib dem Teil einen Namen',saved:'Gespeichert',added:'{n} hinzugefügt',auto:'auto',
 exists:'„{n}“ ist schon im Lager ({q} Stk.).',openIt:'Öffnen',duplicated:'Duplikat erstellt',copySuffix:' (Kopie)',
 orderT:'Bestellung importieren',orderIn:'Exportiere deine Bestellung im Shop als CSV (LCSC, DigiKey, Mouser und andere) oder kopiere die Zeilen aus Excel und füge sie hier ein. Die Mengen kommen zu deinem Bestand dazu.',orderFile:'CSV-Datei wählen',orderPaste:'Oder die Zeilen samt Spaltennamen einfügen',orderRead:'Zeilen lesen',orderNone:'Keine Teile gefunden. Die Zeilen brauchen eine Spalte mit Teilenummern und eine mit Mengen.',orderXls:'Das ist eine Excel-Datei. Speichere sie als CSV oder kopiere die Zellen und füge sie hier ein.',orderCols:'Spalten',orderSkip:'(keine)',orderCur:'Preise sind in',orderRate:'1 {a} in {b}',orderNoRate:'Ohne Kurs werden die Preise weggelassen.',orderNew:'Neues Teil',orderPick:'Hinzufügen zu',orderAll:'{n} Zeilen, {a} neu, {b} schon im Lager',orderGo:'{n} Teile einbuchen',orderGo_1:'1 Teil einbuchen',orderDone:'{n} Teile eingebucht',orderDone_1:'1 Teil eingebucht',orderBack:'Andere Datei',skuL:'Shop-Teilenr.',skuPh:'z. B. C25804','r_name':'Teilenummer','r_qty':'Menge','r_price':'Stückpreis','r_desc':'Beschreibung','r_sku':'Shop-Teilenr.','r_pkg':'Gehäuse',
 scan:'Scannen',scanT:'Code scannen',scanHint:'Halte die Kamera auf ein hier gedrucktes Etikett oder auf den quadratischen Code einer Tüte von LCSC, DigiKey oder Mouser.',scanNo:'Dieser Browser kann keine Codes mit der Kamera lesen. Hier gedruckte Etiketten öffnet die Kamera-App deines Handys; den Text eines Tütencodes kannst du unten eingeben.',scanCam:'Die Kamera ließ sich nicht öffnen. Prüfe, ob diese Seite sie benutzen darf.',scanBox:'Oder Code oder Teilenummer eingeben',scanGo:'Suchen',scanUnknown:'Kein Teil passt zu „{q}“.',scanHave:'Im Bestand',scanAdd:'Einbuchen',scanQty:'Menge zum Einbuchen',scanNext:'Weiteren Code scannen',
+locs:'Lagerorte',locsHint:'Mit „ / “ verschachtelst du Orte: Schrank A / Schublade 3.',locNone:'Ohne Lagerort',locKinds:'{n} Arten, {m} Stück',locKinds_1:'1 Art, {m} Stück',locLabels:'Etiketten für alle',locRename:'Umbenennen',locNew:'Neuer Name für „{n}“. Die Teile darin ziehen mit um.',locMoved:'„{n}“ umbenannt',locClear:'Alle Lagerorte zeigen',locEmpty:'Noch keine Lagerorte. Gib einem Teil einen Lagerort, dann erscheint er hier.',locLabelsHint:'{n} Lagerort-Etiketten für A4-Bögen (3 × 7, 63,5 × 38,1 mm). Beim Scannen siehst du den Inhalt.',locLabelsHint_1:'1 Lagerort-Etikett für A4-Bögen (3 × 7, 63,5 × 38,1 mm). Beim Scannen siehst du den Inhalt.',
 settings:'Einstellungen',language:'Sprache',currency:'Währung',theme:'Design',dark:'Dunkel',light:'Hell',data:'Daten',
 backup:'Sichern (JSON)',restore:'Backup wiederherstellen',csv:'Für Excel exportieren (CSV)',clearAll:'Alle Teile löschen',clearQ:'Alle Teile löschen? Du kannst es direkt danach rückgängig machen.',cleared:'Alle Teile gelöscht',
 backupDone:'Backup heruntergeladen',backupNudge:'Letzte Sicherung {ago}. Wenn der Browser seine Daten löscht, ist eine Sicherung die einzige Kopie.',backupNever:'Dieses Inventar wurde noch nie gesichert. Wenn der Browser seine Daten löscht, ist eine Sicherung die einzige Kopie.',lastBackup:'Letzte Sicherung: {ago}',importQ:'{n} Teile laden und die aktuelle Liste ersetzen?',imported:'Backup wiederhergestellt',badFile:'Diese Datei ist kein Bauteil-Lager-Backup',
@@ -1030,7 +1042,7 @@ function applyStatic(){
 }
 function setLang(l){
   lang=l;ls.set(K_LANG,l);applyStatic();render(true);if(tab==='projects')renderProjects();
-  const k=SH.kind;if(k==='settings')openSettings();else if(k==='shop')shopList();else if(k==='detail')detail(SH.id);else if(k==='project')openProject(SH.id);else if(k==='labels')renderLabels();else if(k)closeSheet();
+  const k=SH.kind;if(k==='settings')openSettings();else if(k==='shop')shopList();else if(k==='detail')detail(SH.id);else if(k==='project')openProject(SH.id);else if(k==='labels')renderLabels();else if(k==='locs')openLocs();else if(k)closeSheet();
 }
 function setTheme(th,init){
   document.documentElement.dataset.theme=th;
@@ -1082,16 +1094,16 @@ function chips(){
   const cats=Object.keys(CATS).filter(k=>cnt[k]);
   if(catSel&&!cnt[catSel])catSel='';
   $('catbar').innerHTML=items.length?`<div class="cbar${catSel?' sel':''}" aria-hidden="true">${cats.map(k=>`<i class="${k===catSel?'on':''}" style="--c:${ci(k)[1]};flex:${cnt[k]}"></i>`).join('')}</div>`:'';
-  $('chips').innerHTML=items.length?`<button class="chip" aria-pressed="${!catSel}" onclick="setCat('')">${t('all')}<small>${items.length}</small></button>`+
+  $('chips').innerHTML=items.length?(locSel===null?'':`<button class="chip loc" aria-pressed="true" title="${t('locClear')}" aria-label="${esc(locSel||t('locNone'))}: ${t('locClear')}" onclick="setLoc(null)">${ic('pin')}${esc(locSel||t('locNone'))}${ic('x')}</button>`)+`<button class="chip" aria-pressed="${!catSel}" onclick="setCat('')">${t('all')}<small>${items.length}</small></button>`+
     cats.map(k=>`<button class="chip" aria-pressed="${k===catSel}" style="--c:${ci(k)[1]}" onclick="setCat('${k}')"><i class="sw"></i>${esc(cn(k))}<small>${cnt[k]}</small></button>`).join(''):'';
 }
 function setCat(k){catSel=k&&catSel===k?'':k;chips();grid(true)}
-function clearFilters(){$('q').value='';$('stf').value='';catSel='';$('sw').classList.remove('has');chips();stats();grid(true)}
+function clearFilters(){locSel=null;$('q').value='';$('stf').value='';catSel='';$('sw').classList.remove('has');chips();stats();grid(true)}
 function onSearch(){$('sw').classList.toggle('has',!!$('q').value);if(tab!=='parts')setTab('parts');grid()}
 const curQ=()=>$('q').value.trim().toLowerCase();
 function filtered(){
   const q=curQ(),sf=$('stf').value,so=$('srt').value;
-  const f=items.filter(i=>(!catSel||i.cat===catSel)&&(!sf||(sf==='fav'?i.fav:stock(i)===sf))&&
+  const f=items.filter(i=>(!catSel||i.cat===catSel)&&(locSel===null||inLoc(i,locSel))&&(!sf||(sf==='fav'?i.fav:stock(i)===sf))&&
     (!q||[i.name,cn(i.cat),i.loc,i.desc,i.pkg,i.sku].some(x=>(x||'').toLowerCase().includes(q))));
   const v=i=>i.qty*(i.price||0);
   return f.sort((a,b)=>so==='az'?a.name.localeCompare(b.name,LOC[lang]):so==='qa'?a.qty-b.qty:so==='qd'?b.qty-a.qty:so==='val'?v(b)-v(a):so==='upd'?(b.upd||0)-(a.upd||0):b.id-a.id);
@@ -1260,7 +1272,7 @@ function detail(id){
    <div class="qrow s-${s}" id="dqrow"><div class="stx"><div id="dst" data-s="${s}">${stLine(i)}</div><div id="dlvl">${lvlHTML(i)}</div><small>${t('warnAt',{n:i.low||0})}</small></div>${qCtl(i)}</div>
    <dl class="dl">
     <div><dt>${t('category')}</dt><dd><span class="cat"><i class="sw"></i>${esc(cn(i.cat))}</span></dd></div>
-    <div><dt>${t('location')}</dt><dd>${i.loc?`<span class="code">${esc(i.loc)}</span>`:'—'}</dd></div>
+    <div><dt>${t('location')}</dt><dd>${i.loc?`<button class="lnk" data-l="${esc(i.loc)}" onclick="showLoc(this.dataset.l)"><span class="code">${esc(i.loc)}</span></button>`:'—'}</dd></div>
     <div><dt>${t('package')}</dt><dd>${esc(i.pkg)||'—'}</dd></div>
     <div><dt>${t('unitPrice')}</dt><dd>${i.price?money(i.price):'—'}</dd></div>
     <div><dt>${t('stockVal')}</dt><dd id="dval">${i.price?money(i.price*i.qty):'—'}</dd></div>
@@ -1484,12 +1496,43 @@ function applyOrder(){
   autoFill();
 }
 
+/* ===================== Konumlar =====================
+   A location is still one text on the part. " / " (with spaces, so "Box 1/2" stays whole) or ">" splits it into levels. */
+let locSel=null; /* null: all, '': parts without a location, otherwise a path */
+const locParts=l=>String(l||'').split(/\s+\/\s+|\s*>\s*/).map(x=>x.trim()).filter(Boolean);
+const locKey=l=>locParts(l).map(x=>x.toLocaleLowerCase(LOC[lang])).join('\n');
+function inLoc(i,l){const a=locKey(i.loc),b=locKey(l);return b?a===b||a.startsWith(b+'\n'):!a}
+function setLoc(l){locSel=l===null?null:locParts(l).join(' / ');setTab('parts');chips();grid(true)}
+function showLoc(l){closeSheet();$('q').value='';$('stf').value='';catSel='';$('sw').classList.remove('has');stats();setLoc(l)}
+function locTree(){
+  const m=new Map();
+  for(const i of items){const p=locParts(i.loc);for(let n=1,up='';n<=p.length;n++){let path=(up?up+' / ':'')+p[n-1];const k=locKey(path);path=m.get(k)?.path||path;up=path;if(!m.has(k))m.set(k,{path,name:p[n-1],lvl:n-1,n:0,q:0});const o=m.get(k);o.n++;o.q+=i.qty}}
+  const cmp=(a,b)=>{const x=a.split('\n'),y=b.split('\n');for(let k=0;k<Math.min(x.length,y.length);k++){const c=x[k].localeCompare(y[k],LOC[lang],{numeric:true});if(c)return c}return x.length-y.length};
+  return [...m].sort((a,b)=>cmp(a[0],b[0])).map(x=>x[1]);
+}
+function openLocs(){
+  const L=locTree(),no=items.filter(i=>!locKey(i.loc));
+  const row=(path,name,lvl,n,q)=>`<div class="lrow" style="--l:${Math.min(lvl,5)}" data-l="${esc(path)}"><button class="lgo" onclick="showLoc(this.parentElement.dataset.l)">${ic(path?'pin':'x')}<b>${esc(name)}</b><small>${t('locKinds',{n:num(n),m:num(q)},n)}</small></button>${path?`<button class="ibtn sm" title="${t('locRename')}" aria-label="${t('locRename')}: ${esc(path)}" onclick="renameLoc(this.parentElement.dataset.l)">${ic('edit')}</button><button class="ibtn sm" title="${t('printLabels')}" aria-label="${t('printLabels')}: ${esc(path)}" onclick="locLabels([this.parentElement.dataset.l])">${ic('qr')}</button>`:''}</div>`;
+  showSheet({kind:'locs',title:`${ic('pin')}<span>${t('locs')}</span>`,
+   body:`<p class="muted" style="margin-bottom:12px">${t(L.length?'locsHint':'locEmpty')}</p>${L.map(o=>row(o.path,o.name,o.lvl,o.n,o.q)).join('')}${no.length?row('',t('locNone'),0,no.length,no.reduce((a,i)=>a+i.qty,0)):''}`,
+   foot:`<button class="btn ghost" onclick="locLabels(locTree().map(o=>o.path))"${L.length?'':' disabled'}>${ic('qr')}${t('locLabels')}</button><span class="sp"></span><button class="btn" onclick="closeSheet()">${t('close')}</button>`});
+}
+function locLabels(l){LB.locs=l;renderLabels()}
+function renameLoc(l){
+  const old=locParts(l),v=prompt(t('locNew',{n:l}),old[old.length-1]);if(v===null)return;const to=locParts(v);if(!to.length)return;
+  const now=Date.now(),bak=[];
+  items.forEach(i=>{if(!inLoc(i,l))return;const nl=[...old.slice(0,-1),...to,...locParts(i.loc).slice(old.length)].join(' / ');if(nl!==i.loc){bak.push([i.id,i.loc]);i.loc=nl;i.upd=now}});
+  if(!bak.length)return;const was=locSel;if(was&&(locKey(was)+'\n').startsWith(locKey(l)+'\n'))locSel=[...old.slice(0,-1),...to,...locParts(was).slice(old.length)].join(' / ');
+  save();render();openLocs();
+  toast(t('locMoved',{n:l}),t('undo'),()=>{bak.forEach(([id,x])=>{const i=items.find(k=>k.id===id);if(i)i.loc=x});locSel=was;save();render();if(SH.kind==='locs')openLocs();toast(t('restored'))});
+}
+
 /* ===================== Kod okutma =====================
    Bag codes: LCSC prints {pbn:…,pc:C312270,pm:ST-1-102,qty:2,…}; DigiKey and Mouser use ISO 15434
    ("[)>" RS "06" GS, then fields split by GS: P or 30P shop number, 1P manufacturer number, Q quantity). */
 function parseCode(raw){
   const s=String(raw||'').trim();if(!s)return null;
-  if(/^https?:\/\//i.test(s)){try{const p=new URL(s).searchParams;if(p.get('q'))return{name:p.get('q'),sku:'',qty:0}}catch(e){}return null}
+  if(/^https?:\/\//i.test(s)){try{const p=new URL(s).searchParams;if(p.get('loc'))return{loc:p.get('loc')};if(p.get('q'))return{name:p.get('q'),sku:'',qty:0}}catch(e){}return null}
   let m=s.match(/^\{(.+)\}$/);
   if(m){const f={};m[1].split(',').forEach(x=>{const k=x.indexOf(':');if(k>0)f[x.slice(0,k).trim()]=x.slice(k+1).trim()});return f.pc||f.pm?{name:f.pm||f.pc,sku:f.pc||'',qty:Math.max(0,parseInt(f.qty)||0),bag:true}:null}
   if(/^>?\[\)>/.test(s)){const f={};
@@ -1519,7 +1562,8 @@ async function openScan(){
 }
 /* True when the code led somewhere, so the camera can stop. */
 function onCode(raw,typed){
-  const c=parseCode(raw),it=c&&(findPart(c.sku,c.name)||(!c.bag&&findPart('',c.name)));
+  const c=parseCode(raw);if(c?.loc){stopCam();showLoc(c.loc);return true}
+  const it=c&&(findPart(c.sku,c.name)||(!c.bag&&findPart('',c.name)));
   if(!c||(!it&&!c.bag)){if($('scanE'))$('scanE').innerHTML=(typed&&!String(raw).trim())?'':ic('alert')+esc(t('scanUnknown',{q:String(raw).replace(/[\x00-\x1f]/g,' ').trim().slice(0,60)}));return false}
   stopCam();navigator.vibrate?.(40);
   if(!it)openForm(null,{name:c.name,sku:c.sku,qty:c.qty||1,cat:guess(c.name)||'oth',url:/^C\d+$/.test(c.sku)?'https://www.lcsc.com/search?q='+c.sku:''});
@@ -1541,7 +1585,7 @@ let F={},tm;
 function openForm(id,pre){
   const it=id?items.find(x=>x.id===id):null;
   const p=typeof pre==='object'&&pre||{name:pre||''};
-  const d=it||{cat:guess(p.name)||'mod',qty:1,low:2,loc:'',price:'',desc:'',img:'',pkg:'',sku:'',url:'',crop:DEFCROP,...p};
+  const d=it||{cat:guess(p.name)||'mod',qty:1,low:2,loc:locSel||'',price:'',desc:'',img:'',pkg:'',sku:'',url:'',crop:DEFCROP,...p};
   F={id:it?it.id:null,img:safeImg(d.img),crop:{...DEFCROP,...d.crop},autoImg:'',catTouched:!!it,noAuto:false,cleared:false};
   showSheet({kind:'form',id:F.id||0,wide:true,title:`${ic(it?'edit':'plus')}<span>${it?t('editTitle'):t('newPart')}</span>`,
   body:`<div class="f"><label for="f_name">${t('f_name')}</label><input id="f_name" value="${esc(d.name)}" placeholder="${t('f_namePh')}" oninput="onName()" autocomplete="off" required enterkeyhint="done"><div class="hint" id="dupe"></div></div>
@@ -1958,17 +2002,18 @@ const qrBase=()=>/^https?:$/.test(location.protocol)?location.origin+location.pa
 function labelHTML(i,withQr){
   return `<div class="label">${withQr?qrSvg(qrBase()+'?q='+encodeURIComponent(i.name),'qr'):''}<div class="lt"><b>${esc(i.name)}</b><span>${esc(cn(i.cat))}${i.pkg?' · '+esc(i.pkg):''}</span>${i.loc?`<code>${esc(i.loc)}</code>`:''}</div></div>`;
 }
-function openLabels(ids){LB.ids=ids&&ids.length?ids.slice():filtered().map(i=>i.id);renderLabels()}
+function locLabelHTML(l,withQr){const p=locParts(l);return `<div class="label">${withQr?qrSvg(qrBase()+'?loc='+encodeURIComponent(l),'qr'):''}<div class="lt"><b>${esc(p.pop())}</b>${p.length?`<span>${esc(p.join(' / '))}</span>`:''}</div></div>`}
+function openLabels(ids){LB.locs=null;LB.ids=ids&&ids.length?ids.slice():filtered().map(i=>i.id);renderLabels()}
 function renderLabels(){
-  const list=LB.ids.map(id=>items.find(x=>x.id===id)).filter(Boolean);
+  const list=LB.locs||LB.ids.map(id=>items.find(x=>x.id===id)).filter(Boolean),one=LB.locs?locLabelHTML:labelHTML;
   showSheet({kind:'labels',wide:true,title:`${ic('qr')}<span>${t('printLabels')}</span>`,
-   body:`<p class="muted">${t('labelsHint',{n:list.length},list.length)}</p><label class="chkl" style="margin-top:12px"><input type="checkbox"${LB.qr?' checked':''} onchange="LB.qr=this.checked;renderLabels()">${t('withQr')}</label>
-   <div class="lbl-prev">${list.slice(0,48).map(i=>labelHTML(i,LB.qr)).join('')}</div>${list.length>48?`<p class="muted" style="margin-top:10px">+${list.length-48}</p>`:''}`,
+   body:`<p class="muted">${t(LB.locs?'locLabelsHint':'labelsHint',{n:list.length},list.length)}</p><label class="chkl" style="margin-top:12px"><input type="checkbox"${LB.qr?' checked':''} onchange="LB.qr=this.checked;renderLabels()">${t('withQr')}</label>
+   <div class="lbl-prev">${list.slice(0,48).map(i=>one(i,LB.qr)).join('')}</div>${list.length>48?`<p class="muted" style="margin-top:10px">+${list.length-48}</p>`:''}`,
    foot:`<span class="sp"></span><button class="btn" onclick="closeSheet()">${t('close')}</button><button class="btn pri" onclick="printLabels()"${list.length?'':' disabled'}>${ic('print')}${t('print')}</button>`});
 }
 function printLabels(){
-  const list=LB.ids.map(id=>items.find(x=>x.id===id)).filter(Boolean);if(!list.length)return;
-  $('printArea').innerHTML=list.map(i=>labelHTML(i,LB.qr)).join('');window.print();
+  const list=LB.locs||LB.ids.map(id=>items.find(x=>x.id===id)).filter(Boolean),one=LB.locs?locLabelHTML:labelHTML;if(!list.length)return;
+  $('printArea').innerHTML=list.map(i=>one(i,LB.qr)).join('');window.print();
 }
 addEventListener('afterprint',()=>{$('printArea').innerHTML=''});
 
@@ -1981,6 +2026,7 @@ function palCommands(){
   return [
     {ic:'plus',l:t('newPart'),k:'N',run:()=>openForm()},
     {ic:'qr',l:t('scanT'),run:openScan},
+    {ic:'pin',l:t('locs'),run:openLocs},
     {ic:'folder',l:t('newProject'),run:newProject},
     {ic:'cart',l:t('shop'),run:shopList},
     {ic:'download',l:t('orderT'),run:()=>openOrder()},
@@ -2078,8 +2124,9 @@ async function load(){
   if(!raw){save();saveProj()}
   const th=['dark','light'].includes(P.get('theme'))?P.get('theme'):ls.get(K_THEME)||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
   setTheme(th,true);
+  if(P.get('loc'))locSel=locParts(P.get('loc')).join(' / ')||null;
   if(P.get('q')){$('q').value=P.get('q');$('sw').classList.add('has')}
-  tab=P.get('tab')||(P.get('q')?'parts':ls.get(K_TAB))||'parts';
+  tab=P.get('tab')||(P.get('q')||P.get('loc')?'parts':ls.get(K_TAB))||'parts';
   applyStatic();render(true);setTab(tab);autoFill();
   setTimeout(backupNudge,4000);
   if(P.get('add'))openForm(null,P.get('add'));
