@@ -6,6 +6,7 @@ All notable changes to Komponent Depo. Dates are YYYY-MM-DD.
 
 ### Added
 - **Import an order.** Open the CSV of an LCSC, DigiKey or Mouser order, or paste the rows from Excel, and the quantities go into stock. Parts you already have are matched by shop part number or name and topped up; the rest become new parts with description, package and price. You see every row first, can untick it, send it to another part or pick other columns, and undo the whole import. Prices in another currency are converted with the rate you type, or left out.
+- **Scan codes with the camera.** *Scan* reads the labels you print here and the square codes on LCSC, DigiKey and Mouser bags. A known bag offers to add its quantity to stock; a new one opens the form already filled in. It needs a browser with a built-in code reader (Chrome on Android and macOS, for example); elsewhere the same box takes a typed part number.
 - **Shop part number** on every part (for example `C25804`), searchable and included in the CSV export.
 
 ## [2.1.0] - 2026-12-23

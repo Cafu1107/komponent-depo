@@ -400,6 +400,11 @@ mark{background:rgba(242,169,59,.28);color:inherit;border-radius:3px;padding:0 1
 .buy .bn b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .buy .bn small{font-size:12px;color:var(--tx3);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .buy .bq{text-align:right;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cam{position:relative;border-radius:var(--r,12px);overflow:hidden;background:#000;aspect-ratio:4/3;margin-bottom:12px}
+.cam[hidden]{display:none}
+.cam video{width:100%;height:100%;object-fit:cover;display:block}
+.cam i{position:absolute;inset:18% 26%;border:2px solid #fff;border-radius:12px;box-shadow:0 0 0 999px rgb(0 0 0/.35)}
+.oline.scanrow{grid-template-columns:auto minmax(0,1fr) auto}
 .oline{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(110px,150px);align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
 .oline input{width:18px;height:18px;accent-color:var(--acc)}
 .oline .bn b,.oline .bn small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -656,6 +661,7 @@ button,a,.chip,.tab,.seg button{-webkit-touch-callout:none}
       <select id="stf" onchange="grid(true);stats()" data-it="status"></select>
       <select id="srt" onchange="grid(true)" data-it="sortBy"></select>
       <div class="seg" role="group" data-it="view"><button data-v="grid" onclick="setView('grid')" data-it="gridView"><svg class="i"><use href="#i-grid"/></svg></button><button data-v="list" onclick="setView('list')" data-it="listView"><svg class="i"><use href="#i-list"/></svg></button></div>
+      <button class="btn" id="scanBtn" onclick="openScan()"><svg class="i"><use href="#i-qr"/></svg><span data-i="scan"></span></button>
       <button class="btn" id="selBtn" onclick="toggleSelect()" aria-pressed="false"><svg class="i"><use href="#i-select"/></svg><span data-i="select"></span></button>
     </div>
     <div class="rcount" id="rcount" aria-live="polite"></div>
@@ -728,6 +734,7 @@ link:'Link (shop or datasheet)',descL:'Notes',descPh:'Specs, where you bought it
 cancel:'Cancel',save:'Save',add:'Add part',nameReq:'Give the part a name',saved:'Saved',added:'{n} added',auto:'auto',
 exists:'“{n}” is already in your vault ({q} pcs).',openIt:'Open it',duplicated:'Duplicate created',copySuffix:' (copy)',
 orderT:'Import an order',orderIn:'Export your order as CSV from the shop (LCSC, DigiKey, Mouser and others), or copy the rows from Excel and paste them here. Quantities are added to your stock.',orderFile:'Choose a CSV file',orderPaste:'Or paste the rows, column names included',orderRead:'Read the rows',orderNone:'No parts found. The rows need a column with part numbers and one with quantities.',orderXls:'This is an Excel file. Save it as CSV, or copy the cells and paste them here.',orderCols:'Columns',orderSkip:'(none)',orderCur:'Prices are in',orderRate:'1 {a} in {b}',orderNoRate:'Without a rate, prices are left out.',orderNew:'New part',orderPick:'Add to',orderAll:'{n} rows, {a} new, {b} already in your vault',orderGo:'Add {n} parts to stock',orderGo_1:'Add 1 part to stock',orderDone:'{n} parts added to stock',orderDone_1:'1 part added to stock',orderBack:'Other file',skuL:'Shop part no.',skuPh:'e.g. C25804','r_name':'Part number','r_qty':'Quantity','r_price':'Unit price','r_desc':'Description','r_sku':'Shop part no.','r_pkg':'Package',
+scan:'Scan',scanT:'Scan a code',scanHint:'Point the camera at a label printed here, or at the square code on an LCSC, DigiKey or Mouser bag.',scanNo:'This browser can’t read codes with the camera. Your phone’s own camera app opens the labels you print here; the text of a bag code can go in the box below.',scanCam:'The camera didn’t open. Check that this page may use it.',scanBox:'Or enter the code or part number',scanGo:'Find',scanUnknown:'No part matches “{q}”.',scanHave:'In stock',scanAdd:'Add to stock',scanQty:'Pieces to add',scanNext:'Scan another',
 settings:'Settings',language:'Language',currency:'Currency',theme:'Theme',dark:'Dark',light:'Light',data:'Data',
 backup:'Back up (JSON)',restore:'Restore backup',csv:'Export for Excel (CSV)',clearAll:'Delete all parts',clearQ:'Delete every part? You can undo right after.',cleared:'All parts deleted',
 backupDone:'Backup downloaded',backupNudge:'Last backup {ago}. If the browser clears its data, a backup is the only copy.',backupNever:'This inventory has never been backed up. If the browser clears its data, a backup is the only copy.',lastBackup:'Last backup: {ago}',importQ:'Load {n} parts and replace the current list?',imported:'Backup restored',badFile:'That file isn’t a Komponent Depo backup',
@@ -775,6 +782,7 @@ link:'Bağlantı (satıcı veya datasheet)',descL:'Notlar',descPh:'Teknik özell
 cancel:'Vazgeç',save:'Kaydet',add:'Parçayı ekle',nameReq:'Parçaya bir ad ver',saved:'Kaydedildi',added:'{n} eklendi',auto:'otomatik',
 exists:'“{n}” zaten depoda ({q} adet).',openIt:'Onu aç',duplicated:'Kopya oluşturuldu',copySuffix:' (kopya)',
 orderT:'Siparişten parça ekle',orderIn:'Mağazadan siparişini CSV olarak indir (LCSC, DigiKey, Mouser ve diğerleri) ya da Excel’den satırları kopyalayıp buraya yapıştır. Adetler stoğuna eklenir.',orderFile:'CSV dosyası seç',orderPaste:'Ya da satırları sütun adlarıyla birlikte yapıştır',orderRead:'Satırları oku',orderNone:'Parça bulunamadı. Satırlarda parça numarası ve adet sütunu olmalı.',orderXls:'Bu bir Excel dosyası. CSV olarak kaydet ya da hücreleri kopyalayıp buraya yapıştır.',orderCols:'Sütunlar',orderSkip:'(yok)',orderCur:'Fiyatların para birimi',orderRate:'1 {a} kaç {b}',orderNoRate:'Kur yazmazsan fiyatlar alınmaz.',orderNew:'Yeni parça',orderPick:'Nereye eklensin',orderAll:'{n} satır, {a} yeni, {b} zaten depoda',orderGo:'{n} parçayı stoğa ekle',orderGo_1:'1 parçayı stoğa ekle',orderDone:'{n} parça stoğa eklendi',orderDone_1:'1 parça stoğa eklendi',orderBack:'Başka dosya',skuL:'Mağaza parça no',skuPh:'ör. C25804','r_name':'Parça numarası','r_qty':'Adet','r_price':'Birim fiyat','r_desc':'Açıklama','r_sku':'Mağaza parça no','r_pkg':'Kılıf',
+scan:'Okut',scanT:'Kod okut',scanHint:'Kamerayı buradan yazdırdığın bir etikete ya da LCSC, DigiKey veya Mouser torbasındaki kare koda tut.',scanNo:'Bu tarayıcı kamerayla kod okuyamıyor. Buradan yazdırdığın etiketleri telefonunun kendi kamera uygulaması açar; torba kodunun metnini aşağıdaki kutuya yazabilirsin.',scanCam:'Kamera açılmadı. Bu sayfanın kamera iznini kontrol et.',scanBox:'Ya da kodu veya parça numarasını yaz',scanGo:'Bul',scanUnknown:'“{q}” ile eşleşen parça yok.',scanHave:'Stokta',scanAdd:'Stoğa ekle',scanQty:'Eklenecek adet',scanNext:'Başka kod okut',
 settings:'Ayarlar',language:'Dil',currency:'Para birimi',theme:'Tema',dark:'Koyu',light:'Açık',data:'Veri',
 backup:'Yedekle (JSON)',restore:'Yedeği geri yükle',csv:'Excel için dışa aktar (CSV)',clearAll:'Tüm parçaları sil',clearQ:'Tüm parçalar silinsin mi? Hemen ardından geri alabilirsin.',cleared:'Tüm parçalar silindi',
 backupDone:'Yedek indirildi',backupNudge:'Son yedek {ago}. Tarayıcı verileri silerse elindeki tek kopya yedek olur.',backupNever:'Bu envanterin hiç yedeği yok. Tarayıcı verileri silerse elindeki tek kopya yedek olur.',lastBackup:'Son yedek: {ago}',importQ:'{n} parça yüklenip mevcut liste değiştirilsin mi?',imported:'Yedek geri yüklendi',badFile:'Bu dosya bir Komponent Depo yedeği değil',
@@ -822,6 +830,7 @@ link:'Link (Shop oder Datenblatt)',descL:'Notizen',descPh:'Technische Daten, Bez
 cancel:'Abbrechen',save:'Speichern',add:'Teil hinzufügen',nameReq:'Gib dem Teil einen Namen',saved:'Gespeichert',added:'{n} hinzugefügt',auto:'auto',
 exists:'„{n}“ ist schon im Lager ({q} Stk.).',openIt:'Öffnen',duplicated:'Duplikat erstellt',copySuffix:' (Kopie)',
 orderT:'Bestellung importieren',orderIn:'Exportiere deine Bestellung im Shop als CSV (LCSC, DigiKey, Mouser und andere) oder kopiere die Zeilen aus Excel und füge sie hier ein. Die Mengen kommen zu deinem Bestand dazu.',orderFile:'CSV-Datei wählen',orderPaste:'Oder die Zeilen samt Spaltennamen einfügen',orderRead:'Zeilen lesen',orderNone:'Keine Teile gefunden. Die Zeilen brauchen eine Spalte mit Teilenummern und eine mit Mengen.',orderXls:'Das ist eine Excel-Datei. Speichere sie als CSV oder kopiere die Zellen und füge sie hier ein.',orderCols:'Spalten',orderSkip:'(keine)',orderCur:'Preise sind in',orderRate:'1 {a} in {b}',orderNoRate:'Ohne Kurs werden die Preise weggelassen.',orderNew:'Neues Teil',orderPick:'Hinzufügen zu',orderAll:'{n} Zeilen, {a} neu, {b} schon im Lager',orderGo:'{n} Teile einbuchen',orderGo_1:'1 Teil einbuchen',orderDone:'{n} Teile eingebucht',orderDone_1:'1 Teil eingebucht',orderBack:'Andere Datei',skuL:'Shop-Teilenr.',skuPh:'z. B. C25804','r_name':'Teilenummer','r_qty':'Menge','r_price':'Stückpreis','r_desc':'Beschreibung','r_sku':'Shop-Teilenr.','r_pkg':'Gehäuse',
+scan:'Scannen',scanT:'Code scannen',scanHint:'Halte die Kamera auf ein hier gedrucktes Etikett oder auf den quadratischen Code einer Tüte von LCSC, DigiKey oder Mouser.',scanNo:'Dieser Browser kann keine Codes mit der Kamera lesen. Hier gedruckte Etiketten öffnet die Kamera-App deines Handys; den Text eines Tütencodes kannst du unten eingeben.',scanCam:'Die Kamera ließ sich nicht öffnen. Prüfe, ob diese Seite sie benutzen darf.',scanBox:'Oder Code oder Teilenummer eingeben',scanGo:'Suchen',scanUnknown:'Kein Teil passt zu „{q}“.',scanHave:'Im Bestand',scanAdd:'Einbuchen',scanQty:'Menge zum Einbuchen',scanNext:'Weiteren Code scannen',
 settings:'Einstellungen',language:'Sprache',currency:'Währung',theme:'Design',dark:'Dunkel',light:'Hell',data:'Daten',
 backup:'Sichern (JSON)',restore:'Backup wiederherstellen',csv:'Für Excel exportieren (CSV)',clearAll:'Alle Teile löschen',clearQ:'Alle Teile löschen? Du kannst es direkt danach rückgängig machen.',cleared:'Alle Teile gelöscht',
 backupDone:'Backup heruntergeladen',backupNudge:'Letzte Sicherung {ago}. Wenn der Browser seine Daten löscht, ist eine Sicherung die einzige Kopie.',backupNever:'Dieses Inventar wurde noch nie gesichert. Wenn der Browser seine Daten löscht, ist eine Sicherung die einzige Kopie.',lastBackup:'Letzte Sicherung: {ago}',importQ:'{n} Teile laden und die aktuelle Liste ersetzen?',imported:'Backup wiederhergestellt',badFile:'Diese Datei ist kein Bauteil-Lager-Backup',
@@ -1229,7 +1238,7 @@ function showSheet({title,body,foot='',kind,id=0,wide=false}){
 }
 function closeSheet(){
   const s=$('sheet');if(!s.classList.contains('open'))return;
-  s.classList.remove('open');$('scrim').classList.remove('open');SH={kind:'',id:0};document.body.classList.remove('sheet-open');
+  stopCam();s.classList.remove('open');$('scrim').classList.remove('open');SH={kind:'',id:0};document.body.classList.remove('sheet-open');
   if(lastFocus&&document.contains(lastFocus))lastFocus.focus({preventScroll:true});lastFocus=null;
 }
 function trapTab(e){
@@ -1475,11 +1484,64 @@ function applyOrder(){
   autoFill();
 }
 
+/* ===================== Kod okutma =====================
+   Bag codes: LCSC prints {pbn:…,pc:C312270,pm:ST-1-102,qty:2,…}; DigiKey and Mouser use ISO 15434
+   ("[)>" RS "06" GS, then fields split by GS: P or 30P shop number, 1P manufacturer number, Q quantity). */
+function parseCode(raw){
+  const s=String(raw||'').trim();if(!s)return null;
+  if(/^https?:\/\//i.test(s)){try{const p=new URL(s).searchParams;if(p.get('q'))return{name:p.get('q'),sku:'',qty:0}}catch(e){}return null}
+  let m=s.match(/^\{(.+)\}$/);
+  if(m){const f={};m[1].split(',').forEach(x=>{const k=x.indexOf(':');if(k>0)f[x.slice(0,k).trim()]=x.slice(k+1).trim()});return f.pc||f.pm?{name:f.pm||f.pc,sku:f.pc||'',qty:Math.max(0,parseInt(f.qty)||0),bag:true}:null}
+  if(/^>?\[\)>/.test(s)){const f={};
+    s.replace(/\x1e?\x04?$/,'').split('\x1d').slice(1).forEach(x=>{const k=x.match(/^(30P|1P|P|Q)(.+)$/);if(k&&!f[k[1]])f[k[1]]=k[2].trim()});
+    const sku=f['30P']||f.P||'',name=f['1P']||sku;return name?{name,sku,qty:Math.max(0,parseInt(f.Q)||0),bag:true}:null}
+  return{name:s,sku:s,qty:0};
+}
+let CAM={stream:null,run:0};
+function stopCam(){CAM.run++;CAM.stream?.getTracks().forEach(x=>x.stop());CAM.stream=null}
+async function scanFormats(){try{return'BarcodeDetector'in window&&navigator.mediaDevices?(await BarcodeDetector.getSupportedFormats()).filter(f=>/^(qr_code|data_matrix)$/.test(f)):[]}catch(e){return[]}}
+async function openScan(){
+  stopCam();const run=CAM.run;
+  showSheet({kind:'scan',title:`${ic('qr')}<span>${t('scanT')}</span>`,
+   body:`<div class="cam" id="cam" hidden><video id="camV" playsinline muted></video><i aria-hidden="true"></i></div><p class="muted" id="scanMsg"></p>
+   <div class="f" style="margin-top:18px"><label for="scanQ">${t('scanBox')}</label><div class="urlrow"><input id="scanQ" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" onkeydown="if(event.key==='Enter')onCode(this.value,true)"><button class="btn" onclick="onCode($('scanQ').value,true)">${t('scanGo')}</button></div><div class="hint" id="scanE" role="alert"></div></div>`});
+  const fm=await scanFormats(),live=()=>CAM.run===run&&SH.kind==='scan'&&$('camV');if(!live())return;
+  if(!fm.length){$('scanMsg').textContent=t('scanNo');$('scanQ').focus();return}
+  $('scanMsg').textContent=t('scanHint');
+  let st;try{st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280}}})}catch(e){if(live())$('scanMsg').textContent=t('scanCam');return}
+  if(!live()){st.getTracks().forEach(x=>x.stop());return}
+  CAM.stream=st;const v=$('camV'),det=new BarcodeDetector({formats:fm});v.srcObject=st;$('cam').hidden=false;v.play().catch(()=>{});
+  const tick=async()=>{
+    if(CAM.run!==run)return;if(!live())return stopCam();
+    if(v.readyState>=2)try{for(const c of await det.detect(v)){if(!live())break;if(onCode(c.rawValue))return}}catch(e){}
+    setTimeout(tick,180);
+  };tick();
+}
+/* True when the code led somewhere, so the camera can stop. */
+function onCode(raw,typed){
+  const c=parseCode(raw),it=c&&(findPart(c.sku,c.name)||(!c.bag&&findPart('',c.name)));
+  if(!c||(!it&&!c.bag)){if($('scanE'))$('scanE').innerHTML=(typed&&!String(raw).trim())?'':ic('alert')+esc(t('scanUnknown',{q:String(raw).replace(/[\x00-\x1f]/g,' ').trim().slice(0,60)}));return false}
+  stopCam();navigator.vibrate?.(40);
+  if(!it)openForm(null,{name:c.name,sku:c.sku,qty:c.qty||1,cat:guess(c.name)||'oth',url:/^C\d+$/.test(c.sku)?'https://www.lcsc.com/search?q='+c.sku:''});
+  else if(!c.bag)detail(it.id);
+  else showSheet({kind:'scanned',id:it.id,title:`${ic('qr')}<span>${esc(it.name)}</span>`,
+    body:`<div class="oline scanrow">${thumb(it)}<div class="bn"><b>${esc(it.name)}</b><small>${esc([c.sku,it.loc].filter(Boolean).join(' · '))}</small></div><div class="bq"><small>${t('scanHave')}</small>${num(it.qty)}</div></div>
+    <div class="f" style="max-width:170px;margin-top:18px"><label for="scanN">${t('scanQty')}</label><input id="scanN" type="number" min="1" inputmode="numeric" value="${c.qty||1}" onkeydown="if(event.key==='Enter')$('scanOk').click()"></div>`,
+    foot:`<button class="btn ghost" onclick="openScan()">${ic('qr')}${t('scanNext')}</button><span class="sp"></span><button class="btn pri" id="scanOk" data-sku="${esc(c.sku)}" onclick="addScanned(${it.id},this.dataset.sku)">${ic('plus')}${t('scanAdd')}</button>`});
+  return true;
+}
+function addScanned(id,sku){
+  const it=items.find(i=>i.id===id),n=Math.round(+$('scanN').value);if(!it||!(n>0))return $('scanN').focus();
+  const q=it.qty,had=it.sku;applyQty(it,q+n);if(!it.sku)it.sku=sku;save();render();openScan();
+  toast(t('boughtToast',{n:it.name}),t('undo'),()=>{applyQty(it,q);it.sku=had;save();render();toast(t('restored'))});
+}
+
 /* ===================== Form + fotoğraf düzenleyici ===================== */
 let F={},tm;
 function openForm(id,pre){
   const it=id?items.find(x=>x.id===id):null;
-  const d=it||{name:pre||'',cat:guess(pre||'')||'mod',qty:1,low:2,loc:'',price:'',desc:'',img:'',pkg:'',sku:'',url:'',crop:DEFCROP};
+  const p=typeof pre==='object'&&pre||{name:pre||''};
+  const d=it||{cat:guess(p.name)||'mod',qty:1,low:2,loc:'',price:'',desc:'',img:'',pkg:'',sku:'',url:'',crop:DEFCROP,...p};
   F={id:it?it.id:null,img:safeImg(d.img),crop:{...DEFCROP,...d.crop},autoImg:'',catTouched:!!it,noAuto:false,cleared:false};
   showSheet({kind:'form',id:F.id||0,wide:true,title:`${ic(it?'edit':'plus')}<span>${it?t('editTitle'):t('newPart')}</span>`,
   body:`<div class="f"><label for="f_name">${t('f_name')}</label><input id="f_name" value="${esc(d.name)}" placeholder="${t('f_namePh')}" oninput="onName()" autocomplete="off" required enterkeyhint="done"><div class="hint" id="dupe"></div></div>
@@ -1918,6 +1980,7 @@ function palCommands(){
   const setF=f=>()=>{setTab('parts');$('stf').value=f;grid(true);stats()};
   return [
     {ic:'plus',l:t('newPart'),k:'N',run:()=>openForm()},
+    {ic:'qr',l:t('scanT'),run:openScan},
     {ic:'folder',l:t('newProject'),run:newProject},
     {ic:'cart',l:t('shop'),run:shopList},
     {ic:'download',l:t('orderT'),run:()=>openOrder()},
