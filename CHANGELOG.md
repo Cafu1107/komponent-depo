@@ -4,6 +4,8 @@ All notable changes to Komponent Depo. Dates are YYYY-MM-DD.
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-23
+
 ### Added
 - **Works offline and installs as an app.** A small service worker keeps the page for offline use (network first, so updates still arrive), with a web app manifest and icons. Photo search says plainly when you are offline.
 - **Reads resistor and capacitor values.** A part named `4k7`, `220R`, `2M2` or `10 kΩ` shows its value and the matching colour bands (4 bands at 5%, 5 bands at 1%), with the colours also written out. Capacitors named `100nF`, `4n7` or `104` show the value in µF / nF / pF and the three-digit code. Short names like `4k7` or `4n7` now pick the right category by themselves; `1N4148` is no longer mistaken for a capacitor.
@@ -44,6 +46,7 @@ All notable changes to Komponent Depo. Dates are YYYY-MM-DD.
 
 First public version: parts with photos found by name, photo editor, shopping list, stock history, three languages.
 
-[Unreleased]: https://github.com/Cafu1107/komponent-depo/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/Cafu1107/komponent-depo/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/Cafu1107/komponent-depo/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/Cafu1107/komponent-depo/releases/tag/v2.0.0
 [1.0.0]: https://github.com/Cafu1107/komponent-depo/commits/549b6d7
