@@ -109,6 +109,7 @@ No server, no account. Everything is saved in your browser. Back up to **JSON**,
 
 | | |
 |---|---|
+| ⚡ **Resistor calculator** | Finds the resistor for an LED, or two resistors that lower 5 V to 3.3 V, looking in your own stock first |
 | 🟢 **Stock lights** | Every part shows *in stock* / *low* / *out* at a glance; a 10-cell level bar shows how full the drawer is |
 | ⚡ **Fast counting** | Hold − / + and the count speeds up, <kbd>Shift</kbd> changes it by 10, or type the number |
 | 📈 **Stock history** | Every change is logged with a time, and each part lists the projects that use it |
@@ -222,6 +223,7 @@ Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBU
 - 📥 **Siparişten parça ekleme.** LCSC, DigiKey veya Mouser siparişinin CSV dosyasını aç ya da satırları Excel’den yapıştır; adetler stoğa eklenir, yeni parçalar kendiliğinden oluşur.
 - 📷 **Kod okutma.** Kendi etiketlerini ve LCSC, DigiKey, Mouser torbalarındaki kodları kamerayla okut; adet stoğa eklenir ya da yeni parça formu dolu açılır. Tarayıcının kod okuyabilmesi gerekir (örneğin Android’de Chrome).
 - 🗄️ **İç içe konumlar.** `Dolap A / Çekmece 3` yaz; dolabı ve çekmeceleri ağaç gibi gez, her çekmeceye QR etiket bas. Okutunca içindekiler açılır.
+- ⚡ **Direnç hesaplayıcı.** LED için gereken direnci ya da 5 V’u 3,3 V’a düşüren iki direnci, önce stoğundakilere bakarak bulur.
 - 🔒 **Verin sende kalır.** Sunucu yok, hesap yok; her şey tarayıcında saklanır. JSON yedek, başka cihaza geri yükleme ve Excel (CSV) dışa aktarma var.
 
 ### 🚀 Kullanım
