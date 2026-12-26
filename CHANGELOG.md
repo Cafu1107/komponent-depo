@@ -4,6 +4,9 @@ All notable changes to Komponent Depo. Dates are YYYY-MM-DD.
 
 ## [Unreleased]
 
+### Added
+- Pin drawings: the sheet of a common part (555, op-amps, 74HC and CD40 logic, L293D, ULN2003, ATmega328P, BC547, IRFZ44N, LM7805, LM317, DS18B20 and more) shows which leg is which. Nothing to fill in, the part is recognised by its name. Modules and packages with another pin order get no drawing, and parts sold with two orders say so.
+
 ## [2.2.0] - 2026-12-23
 
 ### Added

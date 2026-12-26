@@ -334,6 +334,14 @@ mark{background:rgba(242,169,59,.28);color:inherit;border-radius:3px;padding:0 1
 .rbody i.tol{margin-left:9px}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .desc{color:var(--tx2);line-height:1.6;max-width:65ch;white-space:pre-wrap;margin-top:14px}
+.pinfig{margin:0;border:1px solid var(--line);border-radius:var(--r);padding:12px;display:grid;gap:8px;justify-items:center}
+.pinfig figcaption{font-size:12px;color:var(--tx3);text-align:center;max-width:46ch}
+.pinfig b{color:var(--tx);font-weight:600}
+.pins{width:100%;max-width:340px;height:auto;font-size:12px;fill:var(--tx)}
+.pins rect,.pins path,.pins circle{fill:var(--tx3)}
+.pins .bd{fill:#26282c;stroke:var(--line);stroke-width:1}.pins .tb{fill:#9a9ea4}.pins .nt{fill:var(--bg)}
+.pins .no{font-size:10px;fill:#d5d8dc}
+.pins .pw rect{fill:#d8483b}.pins .gn rect{fill:#3b7ddd}
 .hist .hr{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px;font-variant-numeric:tabular-nums}
 .hist .hr:last-child{border-bottom:0}
 .hist .hr span{color:var(--tx3)}
@@ -717,7 +725,7 @@ button,a,.chip,.tab,.seg button{-webkit-touch-callout:none}
 <script>
 /* ===================== Diller ===================== */
 const I18N={
-en:{app:'Component Vault',tagline:'Count, find and restock your parts',skip:'Skip to content',parts:'Parts',projects:'Projects',shop:'Shopping list',newPart:'New part',newProject:'New project',
+en:{pinsL:'Pins',pinsDip:'Seen from above, notch at the top.',pinsTo92:'Flat, printed side facing you, legs down.',pinsTo:'Printed side facing you, legs down.',pinsNote:'Makers sometimes change the order, so check the datasheet before you connect power.',pinsTwo:'This part is sold with two different orders (E-B-C and C-B-E). Test yours with a multimeter first.',app:'Component Vault',tagline:'Count, find and restock your parts',skip:'Skip to content',parts:'Parts',projects:'Projects',shop:'Shopping list',newPart:'New part',newProject:'New project',
 cmdPh:'Search or run a command…',searchPh:'Search parts, categories, locations, notes…',sortBy:'Sort',view:'View',status:'Status',
 allStock:'All stock',st_ok:'In stock',st_low:'Low stock',st_out:'Out of stock',favs:'Favorites',
 sort_new:'Newest',sort_upd:'Recently updated',sort_az:'Name A–Z',sort_qa:'Qty: low → high',sort_qd:'Qty: high → low',sort_val:'Stock value (high)',
@@ -766,7 +774,7 @@ shortcuts:'Shortcuts',kSearch:'search',kCmd:'commands',kNew:'new',kEsc:'close',k
 demoProj:'Obstacle-avoiding robot',demoProjNote:'Arduino drives two motors; the ultrasonic sensor stops it before walls.',
 c_cap:'Capacitor',c_res:'Resistor',c_tr:'Transistor',c_ic:'IC / Chip',c_led:'LED / Display',c_sen:'Sensor',c_mod:'Module / Board',c_cab:'Cable / Connector',c_pwr:'Power',c_mot:'Motor / Relay',c_tool:'Tool / Equipment',c_oth:'Other',
 d1:'ATmega328P development board. 14 digital I/O, 6 analog inputs, USB programming.',d2:'Dual-core microcontroller with WiFi + Bluetooth.',d3:'1/4W carbon film, 5% tolerance. For pull-up / pull-down.',d4:'Digital temperature (-40~80°C) and humidity (0-100%) sensor.',d5:'Standard 5mm red LED, 20mA.',d6:'Distance sensor, 2–400 cm, 5V.',l1:'Shelf 1',l2:'Drawer A',l3:'Box 3',l4:'Drawer B'},
-tr:{app:'Komponent Depo',tagline:'Parçalarını say, bul, eksikleri gör',skip:'İçeriğe geç',parts:'Parçalar',projects:'Projeler',shop:'Alınacaklar',newPart:'Yeni parça',newProject:'Yeni proje',
+tr:{pinsL:'Bacaklar',pinsDip:'Üstten görünüş, çentik yukarıda.',pinsTo92:'Yazılı düz yüzü sana bakıyor, bacaklar aşağıda.',pinsTo:'Yazılı yüzü sana bakıyor, bacaklar aşağıda.',pinsNote:'Üreticiler bazen sırayı değiştirir; güç vermeden önce datasheet\'e bak.',pinsTwo:'Bu parça iki farklı sırayla satılıyor (E-B-C ve C-B-E). Önce multimetreyle ölç.',app:'Komponent Depo',tagline:'Parçalarını say, bul, eksikleri gör',skip:'İçeriğe geç',parts:'Parçalar',projects:'Projeler',shop:'Alınacaklar',newPart:'Yeni parça',newProject:'Yeni proje',
 cmdPh:'Ara veya komut çalıştır…',searchPh:'Parça, kategori, konum veya not ara…',sortBy:'Sırala',view:'Görünüm',status:'Durum',
 allStock:'Tüm stoklar',st_ok:'Yeterli',st_low:'Az stok',st_out:'Tükendi',favs:'Favoriler',
 sort_new:'En yeni',sort_upd:'Son güncellenen',sort_az:'Ada göre A–Z',sort_qa:'Adet: azdan çoğa',sort_qd:'Adet: çoktan aza',sort_val:'Stok değeri (yüksek)',
@@ -815,7 +823,7 @@ shortcuts:'Kısayollar',kSearch:'ara',kCmd:'komutlar',kNew:'yeni',kEsc:'kapat',k
 demoProj:'Engelden kaçan robot',demoProjNote:'Arduino iki motoru sürer; ultrasonik sensör duvara çarpmadan durdurur.',
 c_cap:'Kapasitör',c_res:'Direnç',c_tr:'Transistör',c_ic:'Entegre (IC)',c_led:'LED / Ekran',c_sen:'Sensör',c_mod:'Modül / Kart',c_cab:'Kablo / Konnektör',c_pwr:'Güç',c_mot:'Motor / Röle',c_tool:'Alet / Ekipman',c_oth:'Diğer',
 d1:'ATmega328P tabanlı geliştirme kartı. 14 dijital I/O, 6 analog giriş, USB ile programlama.',d2:'WiFi + Bluetooth destekli çift çekirdekli mikrodenetleyici.',d3:'1/4W karbon film, %5 tolerans. Pull-up / pull-down için.',d4:'Dijital sıcaklık (-40~80°C) ve nem (%0-100) sensörü.',d5:'Standart 5mm kırmızı LED, 20mA.',d6:'Mesafe ölçer, 2–400 cm, 5V.',l1:'Raf 1',l2:'Çekmece A',l3:'Kutu 3',l4:'Çekmece B'},
-de:{app:'Bauteil-Lager',tagline:'Teile zählen, finden und nachkaufen',skip:'Zum Inhalt springen',parts:'Teile',projects:'Projekte',shop:'Einkaufsliste',newPart:'Neues Teil',newProject:'Neues Projekt',
+de:{pinsL:'Anschlüsse',pinsDip:'Von oben gesehen, Kerbe oben.',pinsTo92:'Flache, bedruckte Seite zu dir, Beine nach unten.',pinsTo:'Bedruckte Seite zu dir, Beine nach unten.',pinsNote:'Hersteller ändern manchmal die Reihenfolge. Sieh vor dem Einschalten im Datenblatt nach.',pinsTwo:'Dieses Teil gibt es mit zwei Reihenfolgen (E-B-C und C-B-E). Miss es zuerst mit einem Multimeter.',app:'Bauteil-Lager',tagline:'Teile zählen, finden und nachkaufen',skip:'Zum Inhalt springen',parts:'Teile',projects:'Projekte',shop:'Einkaufsliste',newPart:'Neues Teil',newProject:'Neues Projekt',
 cmdPh:'Suchen oder Befehl ausführen…',searchPh:'Teile, Kategorien, Orte, Notizen suchen…',sortBy:'Sortieren',view:'Ansicht',status:'Status',
 allStock:'Alle Bestände',st_ok:'Vorrätig',st_low:'Knapp',st_out:'Leer',favs:'Favoriten',
 sort_new:'Neueste',sort_upd:'Zuletzt geändert',sort_az:'Name A–Z',sort_qa:'Menge: aufsteigend',sort_qd:'Menge: absteigend',sort_val:'Lagerwert (hoch)',
@@ -971,6 +979,73 @@ function valueHTML(i){
   const code=r.code||capCode(r.v),alt=[siFmt(r.v,'F')];
   for(const[m,p]of[[1e-6,'µ'],[1e-9,'n'],[1e-12,'p']]){const x=clean(r.v/m);if(x>=0.001&&x<1e6){const s=`${num(x)} ${p}F`;if(!alt.includes(s))alt.push(s)}}
   return `<dl class="val"><div><dt>${t('valueL')}</dt><dd>${alt.slice(0,3).join(' = ')}</dd></div>${code?`<div><dt>${t('capCodeL')}</dt><dd><span class="code">${code}</span></dd></div>`:''}</dl>`;
+}
+/* Common parts: pin order checked against the KiCad 9 symbol library. ~ in front of a name = active low.
+   DIP is numbered from the notch, TO packages from left to right with the printed side facing you. */
+const PINS=[
+ [/^(NE|SE|NA|LM|TLC|ICM7)555/,'dip','GND TRIG OUT ~RESET CTRL THR DIS VCC'],
+ [/^(LM[1-3]58|LM2904|TL0[678]2|NE5532|RC4558|JRC4558|MCP6002|LM393|LM2903)/,'dip','OUT1 IN1− IN1+ V− IN2+ IN2− OUT2 V+'],
+ [/^(LM324|LM2902|TL0[678]4)/,'dip','OUT1 IN1− IN1+ V+ IN2+ IN2− OUT2 OUT3 IN3− IN3+ V− IN4+ IN4− OUT4'],
+ [/^(LM|UA)741/,'dip','NULL IN− IN+ V− NULL OUT V+ NC'],
+ [/^(SN|MC|CD)?74(HC|HCT|LS)?595/,'dip',"QB QC QD QE QF QG QH GND QH' ~SRCLR SRCLK RCLK ~OE SER QA VCC"],
+ [/^(SN|MC|CD)?74(HC|HCT|LS)?(00|08|32|86)(?!\d)/,'dip','1A 1B 1Y 2A 2B 2Y GND 3Y 3A 3B 4Y 4A 4B VCC'],
+ [/^(SN|MC|CD)?74(HC|HCT|LS)?02(?!\d)/,'dip','1Y 1A 1B 2Y 2A 2B GND 3A 3B 3Y 4A 4B 4Y VCC'],
+ [/^(SN|MC|CD)?74(HC|HCT|LS)?(04|14)(?!\d)/,'dip','1A 1Y 2A 2Y 3A 3Y GND 4Y 4A 5Y 5A 6Y 6A VCC'],
+ [/^(SN|MC|CD)?74(HC|HCT|LS)?74(?!\d)/,'dip','~1CLR 1D 1CLK ~1PRE 1Q ~1Q GND ~2Q 2Q ~2PRE 2CLK 2D ~2CLR VCC'],
+ [/^(CD|HEF|HCF|MC1)?4017/,'dip','Q5 Q1 Q0 Q2 Q6 Q7 Q3 GND Q8 Q4 Q9 CO CKEN CLK RST VDD'],
+ [/^(CD|HEF|HCF|MC1)?4051/,'dip','X4 X6 COM X7 X5 INH VEE VSS C B A X3 X0 X1 X2 VDD'],
+ [/^L293D?(?!\d)/,'dip','EN1,2 1A 1Y GND GND 2Y 2A VMOT EN3,4 3A 3Y GND GND 4Y 4A VCC'],
+ [/^ULN200[2-4]/,'dip','IN1 IN2 IN3 IN4 IN5 IN6 IN7 GND COM OUT7 OUT6 OUT5 OUT4 OUT3 OUT2 OUT1'],
+ [/^ULN280[2-4]/,'dip','IN1 IN2 IN3 IN4 IN5 IN6 IN7 IN8 GND COM OUT8 OUT7 OUT6 OUT5 OUT4 OUT3 OUT2 OUT1'],
+ [/^(EL|PC)817/,'dip','A K E C'],
+ [/^4N(25|26|35|36|37)/,'dip','A K NC E C B'],
+ [/^ATTINY[248]5/,'dip','~RESET/PB5 PB3 PB4 GND PB0 PB1 PB2 VCC'],
+ [/^ATMEGA(48|88|168|328)P?/,'dip','~RESET/PC6 PD0/RX PD1/TX PD2 PD3 PD4 VCC GND PB6/XTAL1 PB7/XTAL2 PD5 PD6 PD7 PB0 PB1 PB2 PB3/MOSI PB4/MISO PB5/SCK AVCC AREF GND PC0/A0 PC1/A1 PC2/A2 PC3/A3 PC4/SDA PC5/SCL'],
+ [/^BC(327|328|337|338|54[5-9]|55[6-9])/,'to92','C B E'],
+ [/^(PN|2N|P2N)2222|^S?S8[05]50/,'to92','E B C',1],
+ [/^2N390[46]/,'to92','E B C'],
+ [/^2N7000/,'to92','S G D'],
+ [/^BS170/,'to92','D G S'],
+ [/^(LM|L|MC|UA)?78L\d\d/,'to92','OUT GND IN'],
+ [/^LM35(?!\d)/,'to92','VS VOUT GND'],
+ [/^DS18B20/,'to92','GND DQ VDD'],
+ [/^TL431/,'to92','REF A K'],
+ [/^BD1(35|36|37|38|39|40)/,'to126','E C B'],
+ [/^TIP(29|30|31|32|41|42|120|121|122|125|126|127)(?!\d)/,'to220','B C E'],
+ [/^IRL?F?Z?(Z44|Z34|Z24|F520|F530|F540|F9540|F9530|510|520|530|540)(?!\d)/,'to220','G D S'],
+ [/^(LM|L|UA|MC|KA|KIA)?78M?(05|06|08|09|10|12|15|18|24)(?!\d)/,'to220','IN GND OUT'],
+ [/^(LM|L|UA|MC|KA|KIA)?79M?(05|06|08|09|12|15|18|24)(?!\d)/,'to220','GND IN OUT'],
+ [/^LM317(?!L|\d)/,'to220','ADJ OUT IN'],
+ [/^(AMS|LM|AZ)1117/,'sot223','GND/ADJ OUT IN']];
+/** {pk,pins,two} for a part whose legs are known, else null. Boards, and packages with another pin order, get no drawing. */
+function pinout(i){
+  const s=`${i.name} ${i.pkg||''}`.toUpperCase().replace(/İ/g,'I');
+  if(/MOD[UÜ]L|SHIELD|\bKIT\b|BOARD|\bKART|BREAKOUT|PLATINE|TQFP|QFN|PLCC|TSSOP|TO-?18\b|-(AU|MU|AUR|MUR)\b/.test(s))return null;
+  const smd=/SOT-?23|SOT-?89|TO-?25[12]|TO-?263|D2?PAK|SMD|SOIC|\bSO-?\d/.test(s);
+  for(const w of i.name.toUpperCase().replace(/İ/g,'I').split(/[\s,;:()/]+/).map(w=>w==='555'&&(i.cat==='ic'||/TIMER/.test(s))?'NE555':w))for(const[re,pk,p,two]of PINS)
+    if(re.test(w))return(pk==='sot223'?/SOT-?89/.test(s):pk!=='dip'&&smd)?null:{pk,pins:p.split(' '),two:!!two};
+  return null;
+}
+function pinSvg({pk,pins}){
+  const n=pins.length,kind=p=>/^(VCC|VDD|V\+|VS|VMOT|AVCC|IN)$/.test(p)?'pw':/^(GND|VSS|V−)$/.test(p)?'gn':'',
+    lbl=(p,x,y,a)=>`<text x="${x}" y="${y}" text-anchor="${a}"${p[0]==='~'?' text-decoration="overline"':''}>${esc(p.replace('~',''))}</text>`,
+    al=esc(pins.map((p,k)=>`${k+1} ${p.replace('~','')}`).join(', '));
+  if(pk==='dip'){
+    const h=n/2,H=h*22+16;let o='';
+    pins.forEach((p,k)=>{const L=k<h,y=19+(L?k:n-1-k)*22;
+      o+=`<g class="${kind(p)}"><rect x="${L?106:188}" y="${y-4}" width="16" height="8" rx="1.5"/><text class="no" x="${L?129:181}" y="${y+4}" text-anchor="${L?'start':'end'}">${k+1}</text>${lbl(p,L?100:210,y+4,L?'end':'start')}</g>`});
+    return `<svg class="pins" viewBox="0 0 310 ${H}" role="img" aria-label="${al}"><rect class="bd" x="122" y="4" width="66" height="${H-8}" rx="5"/><path class="nt" d="M147 4a8 8 0 0 0 16 0"/>${o}</svg>`;
+  }
+  const body={to92:'<path class="bd" d="M107 62V26q0-18 18-18h60q18 0 18 18v36z"/>',
+    to126:'<rect class="bd" x="107" y="6" width="96" height="56" rx="4"/><circle class="nt" cx="155" cy="22" r="8"/>',
+    to220:'<rect class="tb" x="107" y="2" width="96" height="26" rx="3"/><circle class="nt" cx="155" cy="14" r="7"/><rect class="bd" x="107" y="24" width="96" height="38" rx="3"/>',
+    sot223:'<rect class="tb" x="125" y="2" width="60" height="16" rx="2"/><rect class="bd" x="107" y="14" width="96" height="48" rx="4"/>'}[pk];
+  return `<svg class="pins" viewBox="0 0 310 122" role="img" aria-label="${al}">${pins.map((p,k)=>{const x=121+k*34,a=['end','middle','start'][k],tx=x+[8,0,-8][k];
+    return `<g class="${kind(p)}"><rect x="${x-4}" y="58" width="8" height="36" rx="1.5"/><text class="no" x="${x}" y="54" text-anchor="middle">${k+1}</text>${lbl(p,tx,114,a)}</g>`}).join('')}${body}${pins.map((p,k)=>`<text class="no" x="${121+k*34}" y="54" text-anchor="middle">${k+1}</text>`).join('')}</svg>`;
+}
+function pinHTML(i){
+  const p=pinout(i);if(!p)return '';
+  return `<div class="sec">${ic('c-ic')}${t('pinsL')}</div><figure class="pinfig">${pinSvg(p)}<figcaption>${t(p.pk==='dip'?'pinsDip':p.pk==='to92'?'pinsTo92':'pinsTo')} ${p.two?`<b>${t('pinsTwo')}</b>`:t('pinsNote')}</figcaption></figure>`;
 }
 function cropCss(c){c={...DEFCROP,...c};return `object-fit:${c.fit};transform:translate(${c.x}%,${c.y}%) rotate(${c.r}deg) scale(${c.z})`}
 function hl(s,q){s=String(s??'');if(!q)return esc(s);const lo=s.toLowerCase();if(lo.length!==s.length)return esc(s);let o='',i=0,j;while((j=lo.indexOf(q,i))>-1){o+=esc(s.slice(i,j))+'<mark>'+esc(s.slice(j,j+q.length))+'</mark>';i=j+q.length}return o+esc(s.slice(i))}
@@ -1280,6 +1355,7 @@ function detail(id){
     ${i.sku?`<div><dt>${t('skuL')}</dt><dd>${esc(i.sku)}</dd></div>`:''}
    </dl>
    ${valueHTML(i)}
+   ${pinHTML(i)}
    ${i.desc?`<p class="desc">${esc(i.desc)}</p>`:''}
    <div class="sec">${ic('link')}${t('openLink')}</div>
    <div class="links">${u?`<a class="btn sm" target="_blank" rel="noopener" href="${esc(u)}">${ic('ext')}${t('openLink')}</a>`:''}
