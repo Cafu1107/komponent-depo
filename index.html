@@ -329,6 +329,12 @@ mark{background:rgba(242,169,59,.28);color:inherit;border-radius:3px;padding:0 1
 .val dd small{color:var(--tx3);font-weight:450;margin-left:4px}
 .val .bands{display:flex;align-items:center;gap:10px;font-weight:450}
 .bands small{font-size:11.5px;color:var(--tx2)}
+.cseg{width:max-content;max-width:100%}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0 14px;margin-top:16px}
+.cres b{color:var(--tx);font-size:17px}
+.cfit>div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}
+.cfit small{flex:none;color:var(--tx2);font-variant-numeric:tabular-nums}
+#calcOut>p:last-child{margin-top:16px}
 .rbody{display:inline-flex;gap:5px;align-items:stretch;height:20px;padding:0 12px;border-radius:7px;background:#e3cfa3;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12);width:max-content}
 .rbody i{width:7px;border-radius:1px;box-shadow:0 0 0 .5px rgba(0,0,0,.25)}
 .rbody i.tol{margin-left:9px}
@@ -679,6 +685,7 @@ button,a,.chip,.tab,.seg button{-webkit-touch-callout:none}
       <div class="seg" role="group" data-it="view"><button data-v="grid" onclick="setView('grid')" data-it="gridView"><svg class="i"><use href="#i-grid"/></svg></button><button data-v="list" onclick="setView('list')" data-it="listView"><svg class="i"><use href="#i-list"/></svg></button></div>
       <button class="btn" id="locBtn" onclick="openLocs()"><svg class="i"><use href="#i-pin"/></svg><span data-i="locs"></span></button>
       <button class="btn" id="scanBtn" onclick="openScan()"><svg class="i"><use href="#i-qr"/></svg><span data-i="scan"></span></button>
+      <button class="btn" id="calcBtn" data-it="calcT" onclick="openCalc()"><svg class="i"><use href="#i-bolt"/></svg><span data-i="calc"></span></button>
       <button class="btn" id="selBtn" data-it="select" onclick="toggleSelect()" aria-pressed="false"><svg class="i"><use href="#i-select"/></svg><span data-i="select"></span></button>
     </div>
     <div class="rcount" id="rcount" aria-live="polite"></div>
@@ -746,6 +753,7 @@ noNet:'You are offline. Photo search comes back when you reconnect; you can stil
 photoFail:'Couldn’t load this photo',nPhotos:'{n} photos found. Pick the one that matches.',upload:'Upload',urlPh:'or paste an image URL: https://…',webSearch:'Search Google Images',
 dragHint:'Drag to center · scroll or slider to zoom · double-click to reset · Ctrl+V to paste',
 fitCover:'Fill',fitContain:'Fit',bgw:'White backdrop',bgd:'Dark backdrop',bgn:'Tinted backdrop',reset:'Center',rotate:'Rotate 90°',removePhoto:'Remove photo',dropHere:'Drop the photo here',
+calc:'Calculate',calcT:'Resistor calculator',calcLed:'LED resistor',calcDiv:'Lower a voltage',cSupply:'Supply (V)',cColor:'LED colour',cOther:'other',cVf:'LED voltage (V)',cMa:'Current (mA)',cSeries:'LEDs in a row',cNeed:'Exact value',cUse:'Use this',cCur:'Current',cHeat:'Heat',cHeatBig:'too hot for a ¼ W resistor, take {w} W or more',cStock:'In your stock',cStd:'If you buy new ones',cNoRes:'Nothing in stock fits. Only resistors with a readable value in their name, like 330R or 4k7, are found.',cNoLed:'{v} V is not enough for {n} LEDs in a row at {f} V each.',cNoLed_1:'{v} V is not enough for an LED that needs {f} V.',cBad:'Fill in all the boxes with numbers above zero.',cVin:'Voltage you have (V)',cVout:'Voltage you want (V)',cBadDiv:'The voltage you want has to be lower than the one you have.',cGives:'gives {v} V',cPair:'{a} on top, {b} to GND',cDivNote:'Good for a signal into a pin. Do not power a module or motor this way: the voltage drops as soon as it draws current.',cLedNote:'LED voltages differ a little by maker. 10 mA is bright enough for most LEDs.',cAdd:'Add {v} to the list',
 uploaded:'Photo added. Drag to adjust it.',lowL:'Alert at',valueL:'Value',bandsL:'Colour bands',capCodeL:'Code',col_black:'black',col_brown:'brown',col_red:'red',col_orange:'orange',col_yellow:'yellow',col_green:'green',col_blue:'blue',col_violet:'violet',col_grey:'grey',col_white:'white',col_gold:'gold',col_silver:'silver',locPh:'e.g. Cabinet A / Drawer 3',priceL:'Unit price ({c})',pkgPh:'e.g. DIP-8, SMD 0805',
 link:'Link (shop or datasheet)',descL:'Notes',descPh:'Specs, where you bought it, which project…',
 cancel:'Cancel',save:'Save',add:'Add part',nameReq:'Give the part a name',saved:'Saved',added:'{n} added',auto:'auto',
@@ -795,6 +803,7 @@ noNet:'İnternet bağlantısı yok. Fotoğraf araması bağlanınca geri gelir; 
 photoFail:'Bu fotoğraf yüklenemedi',nPhotos:'{n} fotoğraf bulundu. Parçaya uyanı seç.',upload:'Yükle',urlPh:'veya fotoğraf adresi yapıştır: https://…',webSearch:'Google Görseller’de ara',
 dragHint:'Sürükleyerek ortala · tekerlek veya kaydırıcıyla yakınlaştır · çift tık sıfırlar · Ctrl+V ile yapıştır',
 fitCover:'Doldur',fitContain:'Sığdır',bgw:'Beyaz zemin',bgd:'Koyu zemin',bgn:'Renkli zemin',reset:'Ortala',rotate:'90° döndür',removePhoto:'Fotoğrafı kaldır',dropHere:'Fotoğrafı buraya bırak',
+calc:'Hesapla',calcT:'Direnç hesaplayıcı',calcLed:'LED direnci',calcDiv:'Gerilim düşür',cSupply:'Besleme (V)',cColor:'LED rengi',cOther:'diğer',cVf:'LED gerilimi (V)',cMa:'Akım (mA)',cSeries:'Art arda LED',cNeed:'Tam değer',cUse:'Bunu kullan',cCur:'Akım',cHeat:'Isı',cHeatBig:'¼ W direnç için fazla sıcak, {w} W ya da üstünü al',cStock:'Stoğunda olanlar',cStd:'Yeni alacaksan',cNoRes:'Stokta uygun direnç yok. Yalnızca adında değeri okunabilen dirençler bulunur, örneğin 330R ya da 4k7.',cNoLed:'{v} V, art arda {n} LED için yetmez; her biri {f} V ister.',cNoLed_1:'{v} V, {f} V isteyen bir LED için yetmez.',cBad:'Bütün kutulara sıfırdan büyük sayılar yaz.',cVin:'Elindeki gerilim (V)',cVout:'İstediğin gerilim (V)',cBadDiv:'İstediğin gerilim elindekinden düşük olmalı.',cGives:'{v} V verir',cPair:'üstte {a}, GND tarafında {b}',cDivNote:'Bir bacağa giden sinyal için uygundur. Modül ya da motoru bununla besleme: akım çekildiği anda gerilim düşer.',cLedNote:'LED gerilimi üreticiye göre biraz değişir. Çoğu LED için 10 mA yeterince parlaktır.',cAdd:'{v} parçasını listeye ekle',
 uploaded:'Fotoğraf eklendi. Sürükleyerek ayarlayabilirsin.',lowL:'Uyarı eşiği',valueL:'Değer',bandsL:'Renk bantları',capCodeL:'Kod',col_black:'siyah',col_brown:'kahverengi',col_red:'kırmızı',col_orange:'turuncu',col_yellow:'sarı',col_green:'yeşil',col_blue:'mavi',col_violet:'mor',col_grey:'gri',col_white:'beyaz',col_gold:'altın',col_silver:'gümüş',locPh:'örn. Dolap A / Çekmece 3',priceL:'Birim fiyat ({c})',pkgPh:'örn. DIP-8, SMD 0805',
 link:'Bağlantı (satıcı veya datasheet)',descL:'Notlar',descPh:'Teknik özellikler, nereden aldın, hangi projede…',
 cancel:'Vazgeç',save:'Kaydet',add:'Parçayı ekle',nameReq:'Parçaya bir ad ver',saved:'Kaydedildi',added:'{n} eklendi',auto:'otomatik',
@@ -844,6 +853,7 @@ noNet:'Du bist offline. Die Fotosuche funktioniert wieder, sobald du verbunden b
 photoFail:'Dieses Foto konnte nicht geladen werden',nPhotos:'{n} Fotos gefunden. Wähle das passende.',upload:'Hochladen',urlPh:'oder Bild-URL einfügen: https://…',webSearch:'In Google Bilder suchen',
 dragHint:'Ziehen zum Zentrieren · Mausrad oder Regler zum Zoomen · Doppelklick setzt zurück · Strg+V zum Einfügen',
 fitCover:'Füllen',fitContain:'Einpassen',bgw:'Weißer Hintergrund',bgd:'Dunkler Hintergrund',bgn:'Getönter Hintergrund',reset:'Zentrieren',rotate:'90° drehen',removePhoto:'Foto entfernen',dropHere:'Foto hier ablegen',
+calc:'Berechnen',calcT:'Widerstandsrechner',calcLed:'LED-Widerstand',calcDiv:'Spannung senken',cSupply:'Versorgung (V)',cColor:'LED-Farbe',cOther:'andere',cVf:'LED-Spannung (V)',cMa:'Strom (mA)',cSeries:'LEDs in Reihe',cNeed:'Genauer Wert',cUse:'Nimm diesen',cCur:'Strom',cHeat:'Wärme',cHeatBig:'zu heiß für einen ¼-W-Widerstand, nimm {w} W oder mehr',cStock:'In deinem Bestand',cStd:'Wenn du neue kaufst',cNoRes:'Nichts im Bestand passt. Gefunden werden nur Widerstände mit lesbarem Wert im Namen, etwa 330R oder 4k7.',cNoLed:'{v} V reichen nicht für {n} LEDs in Reihe mit je {f} V.',cNoLed_1:'{v} V reichen nicht für eine LED, die {f} V braucht.',cBad:'Fülle alle Felder mit Zahlen über null aus.',cVin:'Vorhandene Spannung (V)',cVout:'Gewünschte Spannung (V)',cBadDiv:'Die gewünschte Spannung muss niedriger sein als die vorhandene.',cGives:'ergibt {v} V',cPair:'oben {a}, nach GND {b}',cDivNote:'Gut für ein Signal an einem Pin. Versorge damit kein Modul und keinen Motor: Die Spannung bricht ein, sobald Strom fließt.',cLedNote:'LED-Spannungen unterscheiden sich je nach Hersteller etwas. 10 mA sind für die meisten LEDs hell genug.',cAdd:'{v} zur Liste hinzufügen',
 uploaded:'Foto hinzugefügt. Zum Anpassen ziehen.',lowL:'Warnschwelle',valueL:'Wert',bandsL:'Farbringe',capCodeL:'Code',col_black:'schwarz',col_brown:'braun',col_red:'rot',col_orange:'orange',col_yellow:'gelb',col_green:'grün',col_blue:'blau',col_violet:'violett',col_grey:'grau',col_white:'weiß',col_gold:'gold',col_silver:'silber',locPh:'z. B. Schrank A / Schublade 3',priceL:'Stückpreis ({c})',pkgPh:'z. B. DIP-8, SMD 0805',
 link:'Link (Shop oder Datenblatt)',descL:'Notizen',descPh:'Technische Daten, Bezugsquelle, Projekt…',
 cancel:'Abbrechen',save:'Speichern',add:'Teil hinzufügen',nameReq:'Gib dem Teil einen Namen',saved:'Gespeichert',added:'{n} hinzugefügt',auto:'auto',
@@ -968,13 +978,14 @@ function capCode(f){
   for(let e=0;e<=6;e++){const d=pf/10**e;if(d>=10&&d<100&&Number.isInteger(d))return `${d}${e}`}
   return '';
 }
+const bandDiv=b=>`<div><dt>${t('bandsL')}</dt><dd class="bands"><span class="rbody" aria-hidden="true">${b.map((x,k)=>`<i style="background:${x[1]}"${k===b.length-1?' class="tol"':''}></i>`).join('')}</span><small>${esc(b.map(x=>t('col_'+x[0])).join(' · '))}</small></dd></div>`;
+const bandRow=ohm=>{const b=bands(ohm);return b?`<dl class="val">${bandDiv(b)}</dl>`:''};
 function valueHTML(i){
   const r=readValue(i.name,i.cat);if(!r)return '';
   if(r.kind==='res'){
     const b=bands(r.v),tol=b&&b.length===5?'±1%':'±5%';
-    const names=b?b.map(x=>t('col_'+x[0])).join(' · '):'';
     return `<dl class="val"><div><dt>${t('valueL')}</dt><dd>${siFmt(r.v,'Ω')}${b?` <small>${tol}</small>`:''}</dd></div>
-     ${b?`<div><dt>${t('bandsL')}</dt><dd class="bands"><span class="rbody" aria-hidden="true">${b.map((x,k)=>`<i style="background:${x[1]}"${k===b.length-1?' class="tol"':''}></i>`).join('')}</span><small>${esc(names)}</small></dd></div>`:''}</dl>`;
+     ${b?bandDiv(b):''}</dl>`;
   }
   const code=r.code||capCode(r.v),alt=[siFmt(r.v,'F')];
   for(const[m,p]of[[1e-6,'µ'],[1e-9,'n'],[1e-12,'p']]){const x=clean(r.v/m);if(x>=0.001&&x<1e6){const s=`${num(x)} ${p}F`;if(!alt.includes(s))alt.push(s)}}
@@ -1117,7 +1128,7 @@ function applyStatic(){
 }
 function setLang(l){
   lang=l;ls.set(K_LANG,l);applyStatic();render(true);if(tab==='projects')renderProjects();
-  const k=SH.kind;if(k==='settings')openSettings();else if(k==='shop')shopList();else if(k==='detail')detail(SH.id);else if(k==='project')openProject(SH.id);else if(k==='labels')renderLabels();else if(k==='locs')openLocs();else if(k)closeSheet();
+  const k=SH.kind;if(k==='settings')openSettings();else if(k==='shop')shopList();else if(k==='detail')detail(SH.id);else if(k==='project')openProject(SH.id);else if(k==='labels')renderLabels();else if(k==='locs')openLocs();else if(k==='calc')openCalc();else if(k)closeSheet();
 }
 function setTheme(th,init){
   document.documentElement.dataset.theme=th;
@@ -1364,6 +1375,63 @@ function detail(id){
    ${used.length?`<div class="sec">${ic('folder')}${t('usedIn')}</div><div class="plist">${used.map(p=>`<button onclick="openProject(${p.id})">${ic('folder')}<span>${esc(p.name)}</span><small>× ${p.parts.find(r=>r.id===i.id).qty}</small></button>`).join('')}</div>`:''}
    <div class="sec">${ic('history')}${t('history')}</div><div class="hist" id="dhist">${histHTML(i)}</div></div>`,
    foot:`<button class="btn ghost danger" onclick="del(${i.id})">${ic('trash')}<span class="bl">${t('del')}</span></button><span class="sp"></span><button class="btn" onclick="openLabels([${i.id}])" title="${t('labels')}">${ic('qr')}<span class="bl">${t('labels')}</span></button><button class="btn" onclick="dup(${i.id})" title="${t('dup')}">${ic('copy')}<span class="bl">${t('dup')}</span></button><button class="btn pri" onclick="openForm(${i.id})">${ic('edit')}${t('edit')}</button>`});
+}
+
+/* ===================== Direnç hesaplayıcı ===================== */
+const CALC={mode:'led',v:5,col:'red',vf:2,n:1,ma:10,vin:5,vout:3.3};
+const LEDV={red:2,yellow:2.1,green:3,blue:3.1,white:3.1};
+const E12=[10,12,15,18,22,27,33,39,47,56,68,82];
+/** Next common value up, so the current never ends up higher than asked for. */
+function e12up(r){const d=10**(Math.floor(Math.log10(r)+1e-9)-1);for(const x of E12)if(x*d>=r*0.9999)return clean(x*d);return clean(100*d)}
+function ledCalc({v,vf,n,ma}){
+  if(![v,vf,n,ma].every(x=>x>0))return{err:'cBad'};
+  const left=v-vf*n;if(left<=0.05)return{err:'cNoLed'};
+  const r=left/(ma/1000),use=e12up(r),i=left/use;
+  return{left,r:clean(r),use,ma:i*1000,w:i*i*use};
+}
+/** Resistors in stock whose value can be read from the name, lowest first. */
+const stockRes=()=>items.filter(i=>i.qty>0&&i.cat==='res').map(it=>({it,r:readValue(it.name,'res')?.v})).filter(x=>x.r).sort((a,b)=>a.r-b.r);
+/** Best pairs for a divider. list: [{r,qty}]; one part used twice needs two pieces. 1 kΩ - 200 kΩ in total: less wastes current, more is noisy. */
+function divPairs(vin,vout,list){
+  const seen=new Map(),k=vout/vin;
+  for(const a of list)for(const b of list){
+    const sum=a.r+b.r;if(sum<1e3||sum>2e5||a===b&&a.qty<2)continue;
+    const v=vin*b.r/sum;if(Math.abs(v/vin-k)>0.05)continue;
+    const key=a.r+'/'+b.r,o={a,b,v,d:Math.abs(v-vout)+Math.abs(Math.log10(sum/2e4))*vin*1e-3};
+    if(!seen.has(key))seen.set(key,o);
+  }
+  return[...seen.values()].sort((x,y)=>x.d-y.d).slice(0,3);
+}
+const sig=(x,n=3)=>num(+x.toPrecision(n));
+function calcOut(){
+  const C=CALC,own=stockRes(),part=it=>`<button class="lnk" onclick="detail(${it.id})">${esc(it.name)}</button>${it.loc?` <span class="code">${esc(it.loc)}</span>`:''}`;
+  if(C.mode==='led'){
+    const R=ledCalc(C);if(R.err)return `<p class="hint">${ic('alert')}${t(R.err,{v:num(C.v),n:C.n,f:num(C.vf)},C.n)}</p>`;
+    const need=[.25,.5,1,2,5,10].find(w=>w>=R.w*2)||Math.ceil(R.w*2);
+    const fit=own.filter(x=>x.r>=R.r*.95&&x.r<=R.r*3).slice(0,3);
+    return `<dl class="val cres"><div><dt>${t('cUse')}</dt><dd><b>${siFmt(R.use,'Ω')}</b></dd></div><div><dt>${t('cNeed')}</dt><dd>${siFmt(+R.r.toPrecision(3),'Ω')}</dd></div><div><dt>${t('cCur')}</dt><dd>${sig(R.ma)} mA</dd></div><div><dt>${t('cHeat')}</dt><dd>${siFmt(+R.w.toPrecision(2),'W')}${need>.25?` <small class="outc">${t('cHeatBig',{w:num(need)})}</small>`:''}</dd></div></dl>
+    ${bandRow(R.use)}
+    <div class="sec">${ic('layers')}${t('cStock')}</div>${fit.length?`<div class="cfit">${fit.map(x=>`<div><span>${part(x.it)}</span><small>${sig(R.left/x.r*1000)} mA</small></div>`).join('')}</div>`:`<p class="muted">${t('cNoRes')}</p><button class="btn sm" style="margin-top:10px" onclick="openForm(0,{name:'${ohmName(R.use)}',cat:'res'})">${ic('plus')}${t('cAdd',{v:siFmt(R.use,'Ω')})}</button>`}
+    <p class="muted">${t('cLedNote')}</p>`;
+  }
+  if(!(C.vin>0&&C.vout>0))return `<p class="hint">${ic('alert')}${t('cBad')}</p>`;
+  if(C.vout>=C.vin)return `<p class="hint">${ic('alert')}${t('cBadDiv')}</p>`;
+  const row=(p,a,b)=>`<div><span>${t('cPair',{a,b})}</span><small>${t('cGives',{v:sig(p.v)})}</small></div>`;
+  const mine=divPairs(C.vin,C.vout,own.map(x=>({r:x.r,qty:x.it.qty,it:x.it}))),std=divPairs(C.vin,C.vout,[1e3,1e4].flatMap(m=>E12.map(x=>({r:clean(x*m/10),qty:2}))));
+  return `<div class="sec">${ic('layers')}${t('cStock')}</div>${mine.length?`<div class="cfit">${mine.map(p=>row(p,part(p.a.it),part(p.b.it))).join('')}</div>`:`<p class="muted">${t('cNoRes')}</p>`}
+  ${std.length?`<div class="sec">${ic('cart')}${t('cStd')}</div><div class="cfit">${std.slice(0,2).map(p=>row(p,`<b>${siFmt(p.a.r,'Ω')}</b>`,`<b>${siFmt(p.b.r,'Ω')}</b>`)).join('')}</div>`:''}
+  <p class="muted">${t('cDivNote')}</p>`;
+}
+const ohmName=r=>r>=1e6?`${+(r/1e6).toPrecision(3)}M`:r>=1e3?`${+(r/1e3).toPrecision(3)}k`:`${+r.toPrecision(3)}R`;
+function calcSet(k,v){CALC[k]=k==='col'?v:+v;if(k==='col'&&LEDV[v]){CALC.vf=LEDV[v];$('c_vf').value=CALC.vf}if(k==='vf')$('c_col').value=CALC.col=Object.keys(LEDV).find(c=>LEDV[c]===+v)||'';$('calcOut').innerHTML=calcOut()}
+function openCalc(mode){
+  if(mode)CALC.mode=mode;const C=CALC;
+  const inp=(k,l,min,max,step)=>`<div class="f"><label for="c_${k}">${t(l)}</label><input id="c_${k}" type="number" inputmode="decimal" min="${min}" max="${max}" step="${step}" value="${C[k]}" oninput="calcSet('${k}',this.value)"></div>`;
+  showSheet({kind:'calc',title:`${ic('bolt')}<span>${t('calcT')}</span>`,
+   body:`<div class="seg cseg" role="group" aria-label="${t('calcT')}">${[['led','calcLed'],['div','calcDiv']].map(([m,l])=>`<button aria-pressed="${C.mode===m}" onclick="openCalc('${m}');$('shBody').querySelector('.cseg [aria-pressed=true]').focus()">${t(l)}</button>`).join('')}</div>
+   <div class="cgrid">${C.mode==='led'?`${inp('v','cSupply',0,400,.1)}<div class="f"><label for="c_col">${t('cColor')}</label><select id="c_col" onchange="calcSet('col',this.value)">${Object.keys(LEDV).map(c=>`<option value="${c}"${c===C.col?' selected':''}>${t('col_'+c)}</option>`).join('')}<option value=""${C.col?'':' selected'}>${t('cOther')}</option></select></div>${inp('vf','cVf',0,50,.1)}${inp('n','cSeries',1,50,1)}${inp('ma','cMa',0,1000,1)}`:`${inp('vin','cVin',0,400,.1)}${inp('vout','cVout',0,400,.1)}`}</div>
+   <div id="calcOut" aria-live="polite">${calcOut()}</div>`,
+   foot:`<span class="sp"></span><button class="btn" onclick="closeSheet()">${t('close')}</button>`});
 }
 
 /* ===================== Alışveriş listesi ===================== */
@@ -2105,6 +2173,7 @@ function palCommands(){
     {ic:'pin',l:t('locs'),run:openLocs},
     {ic:'folder',l:t('newProject'),run:newProject},
     {ic:'cart',l:t('shop'),run:shopList},
+    {ic:'bolt',l:t('calcT'),run:()=>openCalc()},
     {ic:'download',l:t('orderT'),run:()=>openOrder()},
     {ic:'grid',l:t('goParts'),run:()=>setTab('parts')},
     {ic:'folder',l:t('goProjects'),run:()=>setTab('projects')},
